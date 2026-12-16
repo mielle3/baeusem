@@ -20,7 +20,7 @@ export function AreaSelect({ areas, value, dong, id = 'area', compact = false }:
   useEffect(() => {
     if (value) return;
     try {
-      const saved = JSON.parse(localStorage.getItem('eduieum:area') ?? 'null') as { o: string; z: string; d: string } | null;
+      const saved = JSON.parse(localStorage.getItem('baeusem:area') ?? 'null') as { o: string; z: string; d: string } | null;
       if (saved?.o && areas.some((a) => a.office === saved.o)) { setOffice(saved.o); setZone(saved.z ?? ''); setD(saved.d ?? ''); }
     } catch { /* 저장소 없음 */ }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -28,15 +28,15 @@ export function AreaSelect({ areas, value, dong, id = 'area', compact = false }:
   useEffect(() => {
     const sync = () => {
       try {
-        const v = JSON.parse(localStorage.getItem('eduieum:area') ?? 'null') as { o: string; z: string; d: string } | null;
+        const v = JSON.parse(localStorage.getItem('baeusem:area') ?? 'null') as { o: string; z: string; d: string } | null;
         setOffice(v?.o ?? ''); setZone(v?.z ?? ''); setD(v?.d ?? '');
       } catch { /* 저장소 없음 */ }
     };
-    window.addEventListener('eduieum:area-external', sync);
-    return () => window.removeEventListener('eduieum:area-external', sync);
+    window.addEventListener('baeusem:area-external', sync);
+    return () => window.removeEventListener('baeusem:area-external', sync);
   }, []);
   useEffect(() => {
-    try { if (office) localStorage.setItem('eduieum:area', JSON.stringify({ o: office, z: zone, d })); else localStorage.removeItem('eduieum:area'); window.dispatchEvent(new Event('eduieum:area')); } catch { /* 저장소 없음 */ }
+    try { if (office) localStorage.setItem('baeusem:area', JSON.stringify({ o: office, z: zone, d })); else localStorage.removeItem('baeusem:area'); window.dispatchEvent(new Event('baeusem:area')); } catch { /* 저장소 없음 */ }
   }, [office, zone, d]);
   const area = sorted.find((a) => a.office === office);
   const zoneEntry = area?.zones.find((z) => z.zone === zone);

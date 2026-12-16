@@ -23,10 +23,10 @@ const MORE_GROUPS = [...new Set(MORE.map((s) => s.group!))];
 const manwon = (v: number) => `${(v / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}`;
 
 function readArea(): { o: string; z: string } {
-  try { const a = JSON.parse(localStorage.getItem('eduieum:area') ?? 'null'); return { o: a?.o ?? '', z: a?.z ?? '' }; } catch { return { o: '', z: '' }; }
+  try { const a = JSON.parse(localStorage.getItem('baeusem:area') ?? 'null'); return { o: a?.o ?? '', z: a?.z ?? '' }; } catch { return { o: '', z: '' }; }
 }
 function saveArea(o: string, z: string) {
-  try { localStorage.setItem('eduieum:area', JSON.stringify({ o, z, d: '' })); window.dispatchEvent(new Event('eduieum:area')); } catch { /* 저장 못 해도 화면은 그대로 */ }
+  try { localStorage.setItem('baeusem:area', JSON.stringify({ o, z, d: '' })); window.dispatchEvent(new Event('baeusem:area')); } catch { /* 저장 못 해도 화면은 그대로 */ }
 }
 
 /**

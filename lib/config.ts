@@ -21,7 +21,7 @@ export const siteConfig = {
   policyEffectiveDate: env('POLICY_EFFECTIVE_DATE') || '2026-12-01',
   /** true 인 항목은 화면에 [예시] 표시 */
   example: {
-    siteUrl: false, // baeusem.com (2026-11-18 eduieum.com 에서 이전)
+    siteUrl: false, // baeusem.com
     contactEmail: !env('CONTACT_EMAIL'),
     operatorName: !env('OPERATOR_NAME'),
     policyEffectiveDate: !env('POLICY_EFFECTIVE_DATE'),

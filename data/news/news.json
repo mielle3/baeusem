@@ -1,14 +1,6 @@
 {
- "fetchedAt": "2026-12-16T00:31:14.801Z",
+ "fetchedAt": "2026-12-16T00:45:57.658Z",
  "items": [
-  {
-   "id": "g-1yiqy83",
-   "title": "고교학점제, 선택과 경쟁 사이",
-   "source": "뉴스통",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNnhKM0l2NURvenZjdW91Q252a1ZYeTc1TXdtNVU1M2FVcHpyeW0xNkhpSDJwNFk5U1dMMk55WmVPVHVOZk5MQXRGbklscUZMME1DdWlaWjI0NGpYcDNvUG1tTFhIT2FNcXRvM1NjdkpIYmdQTVp1VFhSUUhobEE5QkVHblh2RlNBdU43QmRnaUNUUG1nVkF3cXVhdUpWQlFpbHFyd3ZVRHI2ZU1LYkNXTXFXSlVjVFVYV0k5Vk4weGl0WWM?oc=5",
-   "date": "2026-12-16",
-   "cat": "admission"
-  },
   {
    "id": "g-10b0p2h",
    "title": "[대입 내비게이션] 모든 전형 수능 100% 선발 … 글로벌바이오 & 비즈니스융합학부 신설",
@@ -58,30 +50,6 @@
    "cat": "admission"
   },
   {
-   "id": "g-k26apj",
-   "title": "안성시, 하반기 ‘찾아가는 평생학습 강좌’ 성료",
-   "source": "경인경제",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9selZfWHpuNG84XzY3QUZLQTFGN3BGaTFaU1g0NTVGZ2NzeHRNQ2xsajlJQjJjS3A0TXltMVFDWDg5NnVjMUFPdFhIYS1qYm84V01MUmdZbk1OWjhjVE8wY3pxS29UMnJEenc?oc=5",
-   "date": "2026-12-16",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-yh1091",
-   "title": "파주시 평생학습관, 2027년 제1기 정규강좌 수강생 모집",
-   "source": "서프라이즈뉴스",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9zSE1UNWpvQW5HWUhaSzg4d3pYRjU5a3NvWTBudHV1eU9TcmFVSWdyRlp5RHBubnR3YUN6Z2tpRVJ1ZlRsMWx0NF9QaUJqTlpNaFlxRmN1aEpRYmVtN2dqUnpVR3QtemgxMHh4N2t3?oc=5",
-   "date": "2026-12-16",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-73gokn",
-   "title": "안성시, 2027년 제1기 평생학습관 수강생 모집",
-   "source": "경인경제",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1nYWFlai1vMWp3S3d3cDFzWTlsdElrMk94WGl5Qm9welVRb1ZVVDRVdjhQNl8wRTRxSk9HZGtFSzJYc1NnNnBpeEVQeXJ4S0Q0R2R0UlJoWGVMeldkWklPMGRQOGZMaHMtTVE?oc=5",
-   "date": "2026-12-16",
-   "cat": "lifelong"
-  },
-  {
    "id": "g-1eerkcb",
    "title": "치매·근감소증 막는 ‘달크로즈 교수법’ 현장 이식… 한세대가 찾은 초고령사회 지역 돌봄 해법",
    "source": "지이코노미",
@@ -122,26 +90,42 @@
    "cat": "lifelong"
   },
   {
-   "id": "moe-156793807",
-   "title": "삼국유사 최초 영문 주석 완역부터 뇌 기억 원리 규명까지, 2026년 교육부 학술연구지원사업 우수성과 50선 선정",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793807",
-   "date": "2026-12-15",
-   "cat": "moe"
+   "id": "g-1yiqy83",
+   "title": "고교학점제, 선택과 경쟁 사이",
+   "source": "뉴스통",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNnhKM0l2NURvenZjdW91Q252a1ZYeTc1TXdtNVU1M2FVcHpyeW0xNkhpSDJwNFk5U1dMMk55WmVPVHVOZk5MQXRGbklscUZMME1DdWlaWjI0NGpYcDNvUG1tTFhIT2FNcXRvM1NjdkpIYmdQTVp1VFhSUUhobEE5QkVHblh2RlNBdU43QmRnaUNUUG1nVkF3cXVhdUpWQlFpbHFyd3ZVRHI2ZU1LYkNXTXFXSlVjVFVYV0k5Vk4weGl0WWM?oc=5",
+   "date": "2026-12-16",
+   "cat": "admission"
   },
   {
-   "id": "moe-156793805",
-   "title": "「지방교육재정교부금법 시행령 및 시행규칙」 일부개정령 공포",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793805",
-   "date": "2026-12-15",
-   "cat": "moe"
+   "id": "g-k26apj",
+   "title": "안성시, 하반기 ‘찾아가는 평생학습 강좌’ 성료",
+   "source": "경인경제",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9selZfWHpuNG84XzY3QUZLQTFGN3BGaTFaU1g0NTVGZ2NzeHRNQ2xsajlJQjJjS3A0TXltMVFDWDg5NnVjMUFPdFhIYS1qYm84V01MUmdZbk1OWjhjVE8wY3pxS29UMnJEenc?oc=5",
+   "date": "2026-12-16",
+   "cat": "lifelong"
   },
   {
-   "id": "moe-156793806",
-   "title": "다양성을 존중하고 함께 성장하는 학교, 다문화교육의 성과를 나누다",
+   "id": "g-yh1091",
+   "title": "파주시 평생학습관, 2027년 제1기 정규강좌 수강생 모집",
+   "source": "서프라이즈뉴스",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9zSE1UNWpvQW5HWUhaSzg4d3pYRjU5a3NvWTBudHV1eU9TcmFVSWdyRlp5RHBubnR3YUN6Z2tpRVJ1ZlRsMWx0NF9QaUJqTlpNaFlxRmN1aEpRYmVtN2dqUnpVR3QtemgxMHh4N2t3?oc=5",
+   "date": "2026-12-16",
+   "cat": "lifelong"
+  },
+  {
+   "id": "g-73gokn",
+   "title": "안성시, 2027년 제1기 평생학습관 수강생 모집",
+   "source": "경인경제",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1nYWFlai1vMWp3S3d3cDFzWTlsdElrMk94WGl5Qm9welVRb1ZVVDRVdjhQNl8wRTRxSk9HZGtFSzJYc1NnNnBpeEVQeXJ4S0Q0R2R0UlJoWGVMeldkWklPMGRQOGZMaHMtTVE?oc=5",
+   "date": "2026-12-16",
+   "cat": "lifelong"
+  },
+  {
+   "id": "moe-156793738",
+   "title": "인공지능(AI) 기술로 세상을 이롭게, 디지털새싹 문제해결 경진대회 성황리에 마쳐",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793806",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793738",
    "date": "2026-12-15",
    "cat": "moe"
   },
@@ -154,12 +138,244 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156793738",
-   "title": "인공지능(AI) 기술로 세상을 이롭게, 디지털새싹 문제해결 경진대회 성황리에 마쳐",
+   "id": "moe-156793806",
+   "title": "다양성을 존중하고 함께 성장하는 학교, 다문화교육의 성과를 나누다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793738",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793806",
    "date": "2026-12-15",
    "cat": "moe"
+  },
+  {
+   "id": "moe-156793805",
+   "title": "「지방교육재정교부금법 시행령 및 시행규칙」 일부개정령 공포",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793805",
+   "date": "2026-12-15",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156793807",
+   "title": "삼국유사 최초 영문 주석 완역부터 뇌 기억 원리 규명까지, 2026년 교육부 학술연구지원사업 우수성과 50선 선정",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793807",
+   "date": "2026-12-15",
+   "cat": "moe"
+  },
+  {
+   "id": "g-njutyo",
+   "title": "(기획취재)성남 `올패스`, 37억 전액 삭감 위기",
+   "source": "일간경인",
+   "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE42Ty1CRmlvYWtiY2dBdzJmaDV3eHBPR2VqbmlkNkdOQmJPUDhMRmF1d2lLVlFZUWUzVWZObE5JR0dEUEk0?oc=5",
+   "date": "2026-12-15",
+   "cat": "hagwon"
+  },
+  {
+   "id": "g-vonb3n",
+   "title": "\"청년 구직이 정치보다 먼저\"…성남시의회 김보석 행정교육위원장, 올패스 예산 복원 촉구",
+   "source": "경기타임스 e",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByY3hpZE1YYVNZV1ZHQWcwZ092U3ZCOE8tenRBYW1VLWJ2OWlpUnNTRnd2ckJTU0FsTkd3MmoxaTBGaGVlX3VCLUx4MW1YbG9JSjc5MFdpZ3pidThNZmp5QzRkRzY2WVZrYW5scA?oc=5",
+   "date": "2026-12-15",
+   "cat": "hagwon"
+  },
+  {
+   "id": "g-1q026j5",
+   "title": "김보석 성남시의원, 올패스 예산 전액 삭감 비판…“청년 구직 지원 이어가야”",
+   "source": "하나뉴스",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9jUVJvUlVfYVpYNzVxR2I3QlgtOEpheFhOV1dXUXp0bE5zYlpRajdrYmJNbWZsU3RZVjlia0xZRFJkbjFjeUkwU1o2TTQxbDBva0FyVEJ4MmFrdERteTJXTDhtT2F4ZjNVVGJNZWhR?oc=5",
+   "date": "2026-12-15",
+   "cat": "hagwon"
+  },
+  {
+   "id": "g-y4m41f",
+   "title": "성남시 청년지원사업 ‘올패스’ 중단 위기…내년 예산 37억9000만원 삭감 논란",
+   "source": "하나뉴스",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8wRmJTQk80RTFNamxWTjFlb08yTjdkdFVXZURod2g4Tk4wWTQ3WWJVR0o1cXJSV0lSMUhRckdvbVRTRkFBWU1MRm9XcG1GdmdnMWRyVVRWamNsYVRfeG1BcmVvVTFMN0M5U2liSHBB?oc=5",
+   "date": "2026-12-15",
+   "cat": "hagwon"
+  },
+  {
+   "id": "g-1l7uv45",
+   "title": "전남광주교육청·전남대, 지역책임 대입전형 도입 추진",
+   "source": "호남교육신문",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83TUd5UWNEZ3hKcU1MaTRzYlhNcTV5VF9JV0xXbDNROFh3S2tHSVdQLXYtci1MVFBGUm9YZUZqdmFnSy01NWhPUHpHWm1jb3E5ckFqZG85UWZNMm9Sdm5UczhGQ05hTkUyNGtacg?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-qj7orr",
+   "title": "전남광주교육청-전남대, '지역책임 대입전형' 도입 맞손…반도체 50% 선발 검토",
+   "source": "CNB뉴스",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5vQnhPWFhOQUdmWUdwQlhURXA3cTVHRnpnU1ZpNlBjdjBSZXNfNFVjRHdjZDNTaGpDNUtjeWwtSS1BNmk1d3hJV004eGo4bzJqbXY0d0Qwb2RWcXVkSHROb0ozdWZGOVdYMlJB?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-zc97f7",
+   "title": "전북교육청, 2027학년도 정시 지원 전략 발표…도내 의예과 398~400점 전망",
+   "source": "아시아투데이",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qRkdlTjh1MjRBQ1dEdV9Ud25aVGNQYzlFX2pxeG95RzM4aE9ucHlvcGt0SUlrb1RKbF9yM2JuUUZxYjlNMV83ZERoUTZQRmtsQU1TOVBHWE44MnRjXzFPOEREQ3UtQmFscDhvNWR3?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-dslw3p",
+   "title": "고려대 면접 1,500명 급증, 서류 100% 시대의 균열... 2027·2028 대입, ‘AI 질문’과 ‘꼬리질문’이 판을 바꾼다",
+   "source": "교육을 비추다",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5jRmtXcVliWWFuVzRxUWR6UVZDSmpUeFJoOFhQUzFrUHRHZVNMbkJCVmdhd25kb2pRQklKdzQ3TTkwVFpDRnVsQmJMSmtqWXRiazRTYXQ0WnNrSDB1NnRRdG5nbmJiQQ?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-b62fhm",
+   "title": "2027학년도 정시 ‘수학·탐구’가 당락 변수…전북교육청, 지원전략 발표",
+   "source": "이투데이",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1uaXhwVnduYWg1NjdZUzA3WUQ0bDJjZVd5cE5HdC1mSmR4aThzZUI1UV9XVGdxZDlGYVpFSExXSE5TY3dNQlZxLXRhQU1pc2Q3NEQ4Rg?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-1xmnamf",
+   "title": "전남광주교육청·전남대, 지역인재전형 확대 추진",
+   "source": "대로미디어",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5KRW1BYUZiQzk5SHd3Q3JwQm9fZG5nRHFkb3F0ZGs4cUtROUlyU2pwOFNleDBiWWRLbW5JeGtVLVM5dGtKYko0cVRJalRPejFaMERRd0dyRmdXRlAwVXdkR3Nwb1NaZU1UaV9V?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-1dad8jb",
+   "title": "의예과 398~400점… 전북교육청, 정시 지원선 발표",
+   "source": "완주신문",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1NRzZzYUtKWEhvbk5tMFFjM3dZbDJfU3A0bGVENThXRVNnc0M4UW1icFIzYmxKSG9WOFVLMWljLXp5MTViQjVGTU53azNaVEpKTVZZbUdteGllQVU1bXBB?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-18r7zny",
+   "title": "전남대 반도체 전공 지역인재전형 확대 논의…정원 50% 검토",
+   "source": "남도일보",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBSNzdDSDhGOC1wN21Ia1IzYVByZl9tb3kya1lkZF9NQ1RXUEVmR2h4SmNadWVJVmFHWjVnTFhDTzU2SnZFOWg5MUthWUIzNW13SjdsX3NFOXpRX29PVXVFdkxYRVdLNjhKWkJmV9IBcEFVX3lxTE9EdmZHYTFmZ1lhRzlYRV83ZGo5bXpTdnF4V3ZDaDlxMzVTZzlCdlZpVnpQeWxuUmJuRE5yeGRXTmZXbF9MLWpRd1lQWXU5RVpoRnVhVmtRSFAxZ043RW9rRkk2SVJKM1I2YTlkNjZiQTU?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-1u7nbn0",
+   "title": "시험부터 연구까지…제주대, AI 부정행위 방지 종합 대책 수립",
+   "source": "뉴스N제주",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5CNTRvVXdrVXlXaEJUN1BNbjdGSzBJZXY1el9HVXJjV1FjZUVnTjRCRktGTjFKSUtJQVlaLVJPLWtINU4td3l4d3dXUDhRc01IbGMweDI1cFhDQUs2SllCWnZGM0ZuSzA?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-pbzfhn",
+   "title": "수능 성적표 나온 12월, 검정고시생의 단계별 대응과 자퇴생의 ‘내년 수능’ 설계법",
+   "source": "유스연합",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9rOXh1cVlrTXA0V3dheHpudDZLdkVTYUJkLVBjT29MMFVxZHhyMktHWXZicE50TElDWjFpMXNuRjZoUjd5ZXpRbEVTVVZJWHI3Qmg0?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-1nuszhk",
+   "title": "도내 주요 대학·학과 지원 가능점수 및 정시 지원전략 발표",
+   "source": "무진장뉴스i",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fb2J2NXQ1Z3JSN2hUcHFkbDlfemxJYUFoWFVrVWNfbko1aUpydU9uLWdiU040dlg5WmllU2kwSTFvX2VoQmN5WnZ0VUE5RDh2VFZJbEJheXhGdw?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-18ijqto",
+   "title": "전북교육청, 정시 지원 가능 점수 발표…의예과 일반 398~400점",
+   "source": "국제뉴스",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Bd1BXOFpfWGx0dHVrV0FCXzhJa1c1T1BrbjZYSzFjbGJIbVR3RnlUQ3dxUnFIUkhSVnc5ZXpQMkQ5UjR4b3ZXZG5rSDZlUDhld0lpYzRzNFhBNzM3YTdVYlJMWWZwV1gtNkQ4TnNR?oc=5",
+   "date": "2026-12-15",
+   "cat": "admission"
+  },
+  {
+   "id": "g-114pvbm",
+   "title": "구리남양주교육지원청, 온동네 초등돌봄·교육 우수사례 2년 연속 선정",
+   "source": "인천일보",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5OTnZWbExSZndQaDJoZUZleHhRcUZ6amdDal9fdlBGTmhrS2Y5eEFzbVVma01aaHgtRS05cmIzeDljV1JmdWV4VmVxai1EdkdjRVA1UlpJaVZja0FDdnJMc2wzaEdCZC1wOGluVTJUTQ?oc=5",
+   "date": "2026-12-15",
+   "cat": "child"
+  },
+  {
+   "id": "g-e9vrut",
+   "title": "대구시교육청, 10개 공공도서관 늘봄프로그램 운영",
+   "source": "경남포스트",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5nWHNrSjZPLVFMY3JiUjB4a21NdjdZQTFrQ3J4R1FUMFp1TWVZZUZReXhKekNJd1R5UkVKWThFNG9GYlg5R3hHUVpxVFktc1Vn?oc=5",
+   "date": "2026-12-15",
+   "cat": "child"
+  },
+  {
+   "id": "g-7j30fo",
+   "title": "구리남양주교육지원청, 학교 담장 허문 ‘온동네 돌봄’…2년 연속 교육부장관상 쾌거",
+   "source": "경기일보",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VcVJqY3NpNXZYUjVOZHUxUnM1eTRROGdvNThiQXB4dVZ1aDRuLWpja0k5UTJMT250NWxCMWRXcWxxWkhqZkdudHhINTFjS1J6VXRZVE1TVmRxQlU?oc=5",
+   "date": "2026-12-15",
+   "cat": "child"
+  },
+  {
+   "id": "g-jo4um3",
+   "title": "[대구소식]HS화성, 브랜딩북 '어울려 이룬 삶' 발간 등",
+   "source": "뉴시스",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBKWDJ4WVA3eENLR1FKYWZDUHpSY2xQNWRwbFFfcndjQy1CRTloU2Y3a1p4MHlxaEl6QUxQUGMwU1FkWjc5c2ktNHVIRkJUbnFEcXktOWVickxZZ3BzbmRSZFZjcWwyREdxNmlXalRQcGN5OUdfUlZOMdIBeEFVX3lxTFBKWDJ4WVA3eENLR1FKYWZDUHpSY2xQNWRwbFFfcndjQy1CRTloU2Y3a1p4MHlxaEl6QUxQUGMwU1FkWjc5c2ktNHVIRkJUbnFEcXktOWVickxZZ3BzbmRSZFZjcWwyREdxNmlXalRQcGN5OUdfUlZOMQ?oc=5",
+   "date": "2026-12-15",
+   "cat": "child"
+  },
+  {
+   "id": "g-1ydylmy",
+   "title": "구리남양주교육지원청, 전국단위 초등 돌봄·교육 우수사례 2년 연속 수상",
+   "source": "일간투데이",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBUbzRKbktVRzNsYWh0MDVqbXBLaGhCeDN3OHd0YTRDT1Rzc1ZSNmFweDBMaXozS1I5ZWNmeFFCZDQyOFkwLUVQUnJCUC03WjQ1SW1aSG4xMjU0QnItRnFuVExTYk5yS1QzTFpv?oc=5",
+   "date": "2026-12-15",
+   "cat": "child"
+  },
+  {
+   "id": "g-1tsfmvd",
+   "title": "충남대학교, 초등돌봄·교육 우수기관 선정…교육부장관 표창 수상",
+   "source": "한국강사신문",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4wQ0hpdUpJNXQ4R3JyR2dJNnVHd3FWYURCM3gyTjZfM2RhLWdTbWJwUVFmWUt0bW5VUmdXVTd6WEtZTDVicTFhZW9fcXFrTTc4N3YzbHVSTHdYeVJscndQUmo0RmtMT1JNME5RR0V5YkQ?oc=5",
+   "date": "2026-12-15",
+   "cat": "child"
+  },
+  {
+   "id": "g-qno4yw",
+   "title": "한세대학교, 국제 공동연구로 시니어 웰니스 교육모델 모색",
+   "source": "뉴스파워",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBYUktYbGtEZ0hhV1ZRZ29sRXZtS2lpQTY3NlpKTFFabHNXUnpPYkJma1Q5UDgtVGVyNlJvcG9pZW5TYzNUR2t6VTZlSC1DMnFkNkZKcQ?oc=5",
+   "date": "2026-12-15",
+   "cat": "lifelong"
+  },
+  {
+   "id": "g-1acrgz7",
+   "title": "한세대 앵커사업단 지역시니어웰니스증진사업부 국제 공동연구 연계 시니어 웰니스 교육모델 모색.. '복지관/너싱홈 현장 적용'",
+   "source": "베리타스알파",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8yYjZadzFWRW1SUzFuQkhwSGhzOXNiZ2RMdHBUeWN3OVNVM0stU1F6N3BJVm9zTWdqVjRwblZYdzhHZVRNM0ZTVjkzLVhOTFcwdUVsTVEzMVhWNkhudmlEb2h3c25Idm1adzZUQg?oc=5",
+   "date": "2026-12-15",
+   "cat": "lifelong"
+  },
+  {
+   "id": "g-k1oezw",
+   "title": "유원대 충북앵커사업단 실버다문화에듀케어센터 영동 행복가득노인교실과 '시니어 힐링 정서지원 프로그램' 마무리.. 뇌파검사로 효과 확인",
+   "source": "베리타스알파",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1VbmpGS3NWMl9WaS1GWnRCb0pJU0VEbHdnVVBWbDl4c3BYQWUyOHMwQnFqUWZ2XzhzWFpZbHJtM2p4akktZEhfNUpWMnR5MnJHbXlCYkx1MjJ6cndtQ2lMaHZSSG1iRnAtNzV0cg?oc=5",
+   "date": "2026-12-15",
+   "cat": "lifelong"
+  },
+  {
+   "id": "g-pogsv",
+   "title": "대한노인회 양평분회, ‘2026년 노인지도자 역량강화 교육’ 개최",
+   "source": "뉴스미터",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE42VjQ3MzJUSE1kTHM4dHkzMndIbzBrNWc2aU1pUEpfaEMzbGZkNFJTRktRcXpmQlJSLTA3VDJtcEoydG90dEJwVEowVXNsVVZs?oc=5",
+   "date": "2026-12-15",
+   "cat": "lifelong"
+  },
+  {
+   "id": "g-zergus",
+   "title": "[미래 직업 칼럼] 국립유언문학도서관 사서",
+   "source": "강건문화뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE9ES29pTnZGSGJ5a2g2RjJLa0J0ZW5Nb2FWb2MwTVM0ZWZSdjVvc2I4Q19KX3VmNGxpQWpweWR3?oc=5",
+   "date": "2026-12-15",
+   "cat": "lifelong"
   },
   {
    "id": "g-s289ei",
@@ -238,94 +454,6 @@
    "title": "안성교육지원청, 남해해성고 교육과정 사례 살펴··안성 고교 적용 방안 논의",
    "source": "안성뉴스",
    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8zZ19MTEVlek1mV1VXTk5nZmhhWFRGdFAzNDVvR2w2UjlINHhpNUs0RHVqNEkwYklqR0FTOU1kaUVvQm5PUzJsTVhmTDRBbkFKYTlTSi1WTi1qS0YyLXd3UUpkU2VnUQ?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-1l7uv45",
-   "title": "전남광주교육청·전남대, 지역책임 대입전형 도입 추진",
-   "source": "호남교육신문",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE83TUd5UWNEZ3hKcU1MaTRzYlhNcTV5VF9JV0xXbDNROFh3S2tHSVdQLXYtci1MVFBGUm9YZUZqdmFnSy01NWhPUHpHWm1jb3E5ckFqZG85UWZNMm9Sdm5UczhGQ05hTkUyNGtacg?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-zc97f7",
-   "title": "전북교육청, 2027학년도 정시 지원 전략 발표…도내 의예과 398~400점 전망",
-   "source": "아시아투데이",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qRkdlTjh1MjRBQ1dEdV9Ud25aVGNQYzlFX2pxeG95RzM4aE9ucHlvcGt0SUlrb1RKbF9yM2JuUUZxYjlNMV83ZERoUTZQRmtsQU1TOVBHWE44MnRjXzFPOEREQ3UtQmFscDhvNWR3?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-dslw3p",
-   "title": "고려대 면접 1,500명 급증, 서류 100% 시대의 균열... 2027·2028 대입, ‘AI 질문’과 ‘꼬리질문’이 판을 바꾼다",
-   "source": "교육을 비추다",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5jRmtXcVliWWFuVzRxUWR6UVZDSmpUeFJoOFhQUzFrUHRHZVNMbkJCVmdhd25kb2pRQklKdzQ3TTkwVFpDRnVsQmJMSmtqWXRiazRTYXQ0WnNrSDB1NnRRdG5nbmJiQQ?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-b62fhm",
-   "title": "2027학년도 정시 ‘수학·탐구’가 당락 변수…전북교육청, 지원전략 발표",
-   "source": "이투데이",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1uaXhwVnduYWg1NjdZUzA3WUQ0bDJjZVd5cE5HdC1mSmR4aThzZUI1UV9XVGdxZDlGYVpFSExXSE5TY3dNQlZxLXRhQU1pc2Q3NEQ4Rg?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-1xmnamf",
-   "title": "전남광주교육청·전남대, 지역인재전형 확대 추진",
-   "source": "대로미디어",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5KRW1BYUZiQzk5SHd3Q3JwQm9fZG5nRHFkb3F0ZGs4cUtROUlyU2pwOFNleDBiWWRLbW5JeGtVLVM5dGtKYko0cVRJalRPejFaMERRd0dyRmdXRlAwVXdkR3Nwb1NaZU1UaV9V?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-1dad8jb",
-   "title": "의예과 398~400점… 전북교육청, 정시 지원선 발표",
-   "source": "완주신문",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1NRzZzYUtKWEhvbk5tMFFjM3dZbDJfU3A0bGVENThXRVNnc0M4UW1icFIzYmxKSG9WOFVLMWljLXp5MTViQjVGTU53azNaVEpKTVZZbUdteGllQVU1bXBB?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-1nuszhk",
-   "title": "도내 주요 대학·학과 지원 가능점수 및 정시 지원전략 발표",
-   "source": "무진장뉴스i",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fb2J2NXQ1Z3JSN2hUcHFkbDlfemxJYUFoWFVrVWNfbko1aUpydU9uLWdiU040dlg5WmllU2kwSTFvX2VoQmN5WnZ0VUE5RDh2VFZJbEJheXhGdw?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-18r7zny",
-   "title": "전남대 반도체 전공 지역인재전형 확대 논의…정원 50% 검토",
-   "source": "남도일보",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBSNzdDSDhGOC1wN21Ia1IzYVByZl9tb3kya1lkZF9NQ1RXUEVmR2h4SmNadWVJVmFHWjVnTFhDTzU2SnZFOWg5MUthWUIzNW13SjdsX3NFOXpRX29PVXVFdkxYRVdLNjhKWkJmV9IBcEFVX3lxTE9EdmZHYTFmZ1lhRzlYRV83ZGo5bXpTdnF4V3ZDaDlxMzVTZzlCdlZpVnpQeWxuUmJuRE5yeGRXTmZXbF9MLWpRd1lQWXU5RVpoRnVhVmtRSFAxZ043RW9rRkk2SVJKM1I2YTlkNjZiQTU?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-pbzfhn",
-   "title": "수능 성적표 나온 12월, 검정고시생의 단계별 대응과 자퇴생의 ‘내년 수능’ 설계법",
-   "source": "유스연합",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9rOXh1cVlrTXA0V3dheHpudDZLdkVTYUJkLVBjT29MMFVxZHhyMktHWXZicE50TElDWjFpMXNuRjZoUjd5ZXpRbEVTVVZJWHI3Qmg0?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-1u7nbn0",
-   "title": "시험부터 연구까지…제주대, AI 부정행위 방지 종합 대책 수립",
-   "source": "뉴스N제주",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5CNTRvVXdrVXlXaEJUN1BNbjdGSzBJZXY1el9HVXJjV1FjZUVnTjRCRktGTjFKSUtJQVlaLVJPLWtINU4td3l4d3dXUDhRc01IbGMweDI1cFhDQUs2SllCWnZGM0ZuSzA?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
-   "id": "g-18ijqto",
-   "title": "전북교육청, 정시 지원 가능 점수 발표…의예과 일반 398~400점",
-   "source": "국제뉴스",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Bd1BXOFpfWGx0dHVrV0FCXzhJa1c1T1BrbjZYSzFjbGJIbVR3RnlUQ3dxUnFIUkhSVnc5ZXpQMkQ5UjR4b3ZXZG5rSDZlUDhld0lpYzRzNFhBNzM3YTdVYlJMWWZwV1gtNkQ4TnNR?oc=5",
    "date": "2026-12-15",
    "cat": "admission"
   },
@@ -448,70 +576,6 @@
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aa0hVbjZENGV4R3Jld3dqemNFYXpGX1F1a1Y3bGFSQnFydXlVUHFtaXJYVG9MbVppMGt0MjlNOXozVHNwX2VmNzR1TDZfMlZ0NlFUWWlxanNDb1I2SUpKeFFWYUNldjJ4QXFSLU8ySTNNQQ?oc=5",
    "date": "2026-12-15",
    "cat": "lifelong"
-  },
-  {
-   "id": "g-qno4yw",
-   "title": "한세대학교, 국제 공동연구로 시니어 웰니스 교육모델 모색",
-   "source": "뉴스파워",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBYUktYbGtEZ0hhV1ZRZ29sRXZtS2lpQTY3NlpKTFFabHNXUnpPYkJma1Q5UDgtVGVyNlJvcG9pZW5TYzNUR2t6VTZlSC1DMnFkNkZKcQ?oc=5",
-   "date": "2026-12-15",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-1acrgz7",
-   "title": "한세대 앵커사업단 지역시니어웰니스증진사업부 국제 공동연구 연계 시니어 웰니스 교육모델 모색.. '복지관/너싱홈 현장 적용'",
-   "source": "베리타스알파",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8yYjZadzFWRW1SUzFuQkhwSGhzOXNiZ2RMdHBUeWN3OVNVM0stU1F6N3BJVm9zTWdqVjRwblZYdzhHZVRNM0ZTVjkzLVhOTFcwdUVsTVEzMVhWNkhudmlEb2h3c25Idm1adzZUQg?oc=5",
-   "date": "2026-12-15",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-k1oezw",
-   "title": "유원대 충북앵커사업단 실버다문화에듀케어센터 영동 행복가득노인교실과 '시니어 힐링 정서지원 프로그램' 마무리.. 뇌파검사로 효과 확인",
-   "source": "베리타스알파",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1VbmpGS3NWMl9WaS1GWnRCb0pJU0VEbHdnVVBWbDl4c3BYQWUyOHMwQnFqUWZ2XzhzWFpZbHJtM2p4akktZEhfNUpWMnR5MnJHbXlCYkx1MjJ6cndtQ2lMaHZSSG1iRnAtNzV0cg?oc=5",
-   "date": "2026-12-15",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-pogsv",
-   "title": "대한노인회 양평분회, ‘2026년 노인지도자 역량강화 교육’ 개최",
-   "source": "뉴스미터",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE42VjQ3MzJUSE1kTHM4dHkzMndIbzBrNWc2aU1pUEpfaEMzbGZkNFJTRktRcXpmQlJSLTA3VDJtcEoydG90dEJwVEowVXNsVVZs?oc=5",
-   "date": "2026-12-15",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-zergus",
-   "title": "[미래 직업 칼럼] 국립유언문학도서관 사서",
-   "source": "강건문화뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE9ES29pTnZGSGJ5a2g2RjJLa0J0ZW5Nb2FWb2MwTVM0ZWZSdjVvc2I4Q19KX3VmNGxpQWpweWR3?oc=5",
-   "date": "2026-12-15",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-vonb3n",
-   "title": "\"청년 구직이 정치보다 먼저\"…성남시의회 김보석 행정교육위원장, 올패스 예산 복원 촉구",
-   "source": "경기타임스 e",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByY3hpZE1YYVNZV1ZHQWcwZ092U3ZCOE8tenRBYW1VLWJ2OWlpUnNTRnd2ckJTU0FsTkd3MmoxaTBGaGVlX3VCLUx4MW1YbG9JSjc5MFdpZ3pidThNZmp5QzRkRzY2WVZrYW5scA?oc=5",
-   "date": "2026-12-15",
-   "cat": "hagwon"
-  },
-  {
-   "id": "g-y4m41f",
-   "title": "성남시 청년지원사업 ‘올패스’ 중단 위기…내년 예산 37억9000만원 삭감 논란",
-   "source": "하나뉴스",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8wRmJTQk80RTFNamxWTjFlb08yTjdkdFVXZURod2g4Tk4wWTQ3WWJVR0o1cXJSV0lSMUhRckdvbVRTRkFBWU1MRm9XcG1GdmdnMWRyVVRWamNsYVRfeG1BcmVvVTFMN0M5U2liSHBB?oc=5",
-   "date": "2026-12-15",
-   "cat": "hagwon"
-  },
-  {
-   "id": "g-1q026j5",
-   "title": "김보석 성남시의원, 올패스 예산 전액 삭감 비판…“청년 구직 지원 이어가야”",
-   "source": "하나뉴스",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9jUVJvUlVfYVpYNzVxR2I3QlgtOEpheFhOV1dXUXp0bE5zYlpRajdrYmJNbWZsU3RZVjlia0xZRFJkbjFjeUkwU1o2TTQxbDBva0FyVEJ4MmFrdERteTJXTDhtT2F4ZjNVVGJNZWhR?oc=5",
-   "date": "2026-12-15",
-   "cat": "hagwon"
   },
   {
    "id": "g-zp9uve",
@@ -760,46 +824,6 @@
    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SZ0g3dndqM0dyQkkzeS1WdUF1ZGNHa2VDREhoYW5oT1lKSzh6ZW1wTXZ6TmxFWkpMWXhJSDJPeU53UTVISG9rQXB2VHp2bHFBejB2Mmo0SWk0dEljRjB2MDVMOWQ5QQ?oc=5",
    "date": "2026-12-15",
    "cat": "admission"
-  },
-  {
-   "id": "g-jo4um3",
-   "title": "[대구소식]HS화성, 브랜딩북 '어울려 이룬 삶' 발간 등",
-   "source": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBKWDJ4WVA3eENLR1FKYWZDUHpSY2xQNWRwbFFfcndjQy1CRTloU2Y3a1p4MHlxaEl6QUxQUGMwU1FkWjc5c2ktNHVIRkJUbnFEcXktOWVickxZZ3BzbmRSZFZjcWwyREdxNmlXalRQcGN5OUdfUlZOMdIBeEFVX3lxTFBKWDJ4WVA3eENLR1FKYWZDUHpSY2xQNWRwbFFfcndjQy1CRTloU2Y3a1p4MHlxaEl6QUxQUGMwU1FkWjc5c2ktNHVIRkJUbnFEcXktOWVickxZZ3BzbmRSZFZjcWwyREdxNmlXalRQcGN5OUdfUlZOMQ?oc=5",
-   "date": "2026-12-15",
-   "cat": "child"
-  },
-  {
-   "id": "g-7j30fo",
-   "title": "구리남양주교육지원청, 학교 담장 허문 ‘온동네 돌봄’…2년 연속 교육부장관상 쾌거",
-   "source": "경기일보",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VcVJqY3NpNXZYUjVOZHUxUnM1eTRROGdvNThiQXB4dVZ1aDRuLWpja0k5UTJMT250NWxCMWRXcWxxWkhqZkdudHhINTFjS1J6VXRZVE1TVmRxQlU?oc=5",
-   "date": "2026-12-15",
-   "cat": "child"
-  },
-  {
-   "id": "g-114pvbm",
-   "title": "구리남양주교육지원청, 온동네 초등돌봄·교육 우수사례 2년 연속 선정",
-   "source": "인천일보",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5OTnZWbExSZndQaDJoZUZleHhRcUZ6amdDal9fdlBGTmhrS2Y5eEFzbVVma01aaHgtRS05cmIzeDljV1JmdWV4VmVxai1EdkdjRVA1UlpJaVZja0FDdnJMc2wzaEdCZC1wOGluVTJUTQ?oc=5",
-   "date": "2026-12-15",
-   "cat": "child"
-  },
-  {
-   "id": "g-1tsfmvd",
-   "title": "충남대학교, 초등돌봄·교육 우수기관 선정…교육부장관 표창 수상",
-   "source": "한국강사신문",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4wQ0hpdUpJNXQ4R3JyR2dJNnVHd3FWYURCM3gyTjZfM2RhLWdTbWJwUVFmWUt0bW5VUmdXVTd6WEtZTDVicTFhZW9fcXFrTTc4N3YzbHVSTHdYeVJscndQUmo0RmtMT1JNME5RR0V5YkQ?oc=5",
-   "date": "2026-12-15",
-   "cat": "child"
-  },
-  {
-   "id": "g-d1s1go",
-   "title": "대구시교육청, 10개 공공도서관 늘봄프로그램 운영",
-   "source": "뉴스미터",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5GaW9NdGxZYkV2TkpZOHc0VzJkcVhLTlZ1NnJlOWhJV1NmdGhBYlZQYUpMRWtuMVlkNC1kLTgyQzVIVE0tQlV1ZWdGcjlpN091?oc=5",
-   "date": "2026-12-15",
-   "cat": "child"
   },
   {
    "id": "g-6ozmm1",
@@ -1058,14 +1082,6 @@
    "cat": "lifelong"
   },
   {
-   "id": "g-15s53hr",
-   "title": "대학 마다 기준 천차만별…복잡해진 정시 셈법",
-   "source": "매일신문",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1DLU8zb0dDcjduTDZ5TDZkdjROVDZRTnVSMlJQVkR0cWZEcVZITnJzbjk2UmVTZ3hNbjJxZl9jTWcyZ1E4LXI0dU5DSS1KMkw3VHNsV1NnNGVPaFd0RmVHczN3?oc=5",
-   "date": "2026-12-15",
-   "cat": "admission"
-  },
-  {
    "id": "g-xdkkgj",
    "title": "단양군, 2026년 평생학습 통합성과공유회 개최",
    "source": "한국장애인신문",
@@ -1130,10 +1146,10 @@
    "cat": "lifelong"
   },
   {
-   "id": "moe-156793625",
-   "title": "5단계 두뇌한국(BK)21 사업 기본계획 시안 공청회 개최",
+   "id": "moe-156793626",
+   "title": "학생이 만드는 안전한 학교, 함께 실천하는 디지털 성폭력 예방",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793625",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793626",
    "date": "2026-12-14",
    "cat": "moe"
   },
@@ -1146,10 +1162,10 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156793626",
-   "title": "학생이 만드는 안전한 학교, 함께 실천하는 디지털 성폭력 예방",
+   "id": "moe-156793625",
+   "title": "5단계 두뇌한국(BK)21 사업 기본계획 시안 공청회 개최",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793626",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793625",
    "date": "2026-12-14",
    "cat": "moe"
   },
@@ -1162,12 +1178,92 @@
    "cat": "hagwon"
   },
   {
+   "id": "g-1hz2qfj",
+   "title": "전주시, 저소득층 초·중학생 학원비 지원 접수",
+   "source": "SK브로드밴드 회사소개",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5pRUZWRlJKd1dpUG9rd2Z4OVJVZ0JHRVljT3B4Q3NNN0w2SkZzbFk3Um1Ea1A2S3FmOFlzUGJEM3VoNldjWldMLUFPNERVcWxKUmNBXzR3MV9HUFdhYk5odUtpdUc2Q1NyYzc0OGt1Sjk?oc=5",
+   "date": "2026-12-14",
+   "cat": "hagwon"
+  },
+  {
    "id": "g-bgeydh",
    "title": "해운대교육지원청, 입시ㆍ컨설팅학원 특별점검",
    "source": "문화매일신문",
    "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5fTTRTTEZ4LWJKSnAxNFJUNm8zenRob1Qtanp1LUNsMmc3NFhvZ2wxb25BYmN1V0ZlWlFFbllENE9mN2h2S2VaQmhB?oc=5",
    "date": "2026-12-14",
    "cat": "hagwon"
+  },
+  {
+   "id": "g-1yd1gts",
+   "title": "전주시, 2027 열린교육바우처 323명 모집…수강료·교재비 지원",
+   "source": "한국사회복지저널",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzX1hOY1FNSEdFUUVybng2VXE3RlNtUkNfRHhEcFp1SWZzUW9zLTB1VUhKMnFfaF9mYi00TUFtMHJlRVN0cW9pWFctN0VfR19lWGhkeUt2UzQwZnFCa3VtOEtaOVYtRXN4RWlQZw?oc=5",
+   "date": "2026-12-14",
+   "cat": "hagwon"
+  },
+  {
+   "id": "g-127362b",
+   "title": "전주시 열린교육바우처 지원 대상자 모집",
+   "source": "경남포스트",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrV1UwS1JQT1VQM2VDZGdwbHM0N0RKNVZyd28tSVRaZkJxTC1oZE1NdU5tQmFqT3pLOEpoeGk5eVVUSk5sOEFacC1TenMtX0Z4?oc=5",
+   "date": "2026-12-14",
+   "cat": "hagwon"
+  },
+  {
+   "id": "g-112hugd",
+   "title": "서경대 문화예술센터 교육돌봄 강사 역량강화 교육.. '늘봄학교 전문 강사 양성'",
+   "source": "베리타스알파",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1PeHNLTkFSWWxMM0R5WmxhY1plMThBOEJDNUdHbmFfNkNqV3NGcWtZU19LWlU3em54Mm1EdWFUTGczR2FpNWdqeW4xbnFueUdESFFGQk14MDR4bUJwWHgtdHFhSlBVRUo0NlA4QQ?oc=5",
+   "date": "2026-12-14",
+   "cat": "child"
+  },
+  {
+   "id": "g-15kdrfb",
+   "title": "서경대, 교육돌봄 강사 역량 강화 교육 마무리…늘봄학교 전문인력 양성",
+   "source": "Usline(유스라인)",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5hdjMzZGpKRWo3enhPY0l5dUZ5LUFhY2s2b3BiaDZiNGpvNlBuU29sOVIyS3lialc4UE9ZbmhoVHpnVnBpdE5vbmxLQi1YMlFRMC1tdWVlOS1tSDkyZHB3SVlPTmJid9IBaEFVX3lxTFBlNlVsMXc3VHd5RnJjektSQUt6cm04TG01dVFlbzZGdHVFdTJmYS1zUFdHQ3pZYWd1ckNoUEMxOS1CUVhKSm9XNmxNbzE4WWppTlRFSEVQUXhIM1RhdlEyeGZ6cGk3R0Fp?oc=5",
+   "date": "2026-12-14",
+   "cat": "child"
+  },
+  {
+   "id": "g-168ksu4",
+   "title": "서경대, 교육돌봄 전문인력 강사 양성 박차",
+   "source": "대학저널",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DUmZ1NmhzZTRTYUk0UGpKOEt6dnByVllKaWVGU1BzUGY4LVN6a3VCd19FUTZZVjNDU2xGcTFlZDBOclpwRkZ5NXdGbU00VFJXUXgxcGIwRDVnQUHSAWpBVV95cUxNUWw1Mk9JWTBkSnVWbHZnOGFMVFp6cXZBNXhMS0xzWkE1dGF4ZWgwckJZQ0lGeHVlVWE2QU5wYjh1MkpUbWNMMjd4OUd1M0tkSHFGdEp6SEdwZE5aZlNPMEtXOUpoQ1J4Mzdn?oc=5",
+   "date": "2026-12-14",
+   "cat": "child"
+  },
+  {
+   "id": "g-12mv61h",
+   "title": "한세대, 국제공동 시니어 웰니스 교육모델 구축 추진",
+   "source": "뉴시스",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5YU29EWE55TTlnS1FUd1NCVU5DMTZNanJUUTdOWGd0aXFEMENMQXZOdE1yalVfNlNZWDV4SURsbDNrY2pfYlBnbzloemk4M1F6ck5IekNwMk9lVDJNSVI2ZHNqSFVWR2pLM2xmOEZDMnNIVmh2YnRNStIBeEFVX3lxTE5YU29EWE55TTlnS1FUd1NCVU5DMTZNanJUUTdOWGd0aXFEMENMQXZOdE1yalVfNlNZWDV4SURsbDNrY2pfYlBnbzloemk4M1F6ck5IekNwMk9lVDJNSVI2ZHNqSFVWR2pLM2xmOEZDMnNIVmh2YnRNSg?oc=5",
+   "date": "2026-12-14",
+   "cat": "lifelong"
+  },
+  {
+   "id": "g-14xp0ae",
+   "title": "한세대, 국제 공동연구로 시니어 웰니스 교육모델 모색",
+   "source": "한국대학신문",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1aVk9yeHRYZmZFa20yLW9mUGRtU2tENW05Y0dFXzZwYXZZVEg4LVV1eV82RlpGNW5fWnNKZEcwUFpIQmdfSlN5eEdQUjNvUXZxV3pYZVJOVnNOUWFFVGE4X3g1Zk0wUQ?oc=5",
+   "date": "2026-12-14",
+   "cat": "lifelong"
+  },
+  {
+   "id": "g-1jgdwis",
+   "title": "[캠퍼스 현장] 초고령사회 해법, ‘음악과 움직임’서 찾다…한세대, 글로벌 연구 접목한 시니어 웰니스 모델 구축",
+   "source": "인천일보",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE40Z0tYZXhCTVhMbEVJS2hGMmJVMHA5Uy1CVnVUWUctZTI0SXAwQVd2a1p2djFyQzRYcXFzQVBYeEV4ZzU1c3U5WVZ3ZVlRX1hJZER0SF9PVThjV3JuMGdKaXpxTUVxS3JHazZtVGtva0M?oc=5",
+   "date": "2026-12-14",
+   "cat": "lifelong"
+  },
+  {
+   "id": "g-19gxjsg",
+   "title": "이천시노인종합복지관, 제30기 장수대학 수료식 개최",
+   "source": "매일일보",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5vTUtQdkpmdDJwNUFBb1NOcGhXckRfcFNlTmhqMllES3hiaWw1UXltcEQtRW1UczRBTEZ4VXVGMktHckhETDdhZ0tZVFdFSE5GNXo4dUhGNi1QSjZnVGY2MkhPUUU?oc=5",
+   "date": "2026-12-14",
+   "cat": "lifelong"
   },
   {
    "id": "g-1gl9oso",
@@ -1216,62 +1312,6 @@
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5YekpocEdYcVloSHJieWthRVpqaWRlNHN1RG1sc2lFNEhkMTlyNUp4c1MzMG5Ja2xENmJDWURfeURRVVJlWHVNMG5YZzBsSWJHMEZrWUpqN3FyNkE5VFlzS01NYWFRZVk4eGFtVFRmSWQ5Zw?oc=5",
    "date": "2026-12-14",
    "cat": "child"
-  },
-  {
-   "id": "g-1c7p5ab",
-   "title": "[고병휘 칼럼] AI 시대 평생교육 대전환, 읍·면·동 현장에 필요한 것은",
-   "source": "한국시민기자협회 뉴스포털1",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBKOEl6MVVDNnh3YmV6WVpzYWk0U0dDcGlJZFV0U0Zhdmx2MDFpcVdPV2NpZVVGUXJYdG1ybFdObm80SUFpV0VFMkhZcjQwbzA3bmRoZGh1NXJlaTh5NUR1anY3NTdkNUFRU2diQzJlVlF2QVHSAXdBVV95cUxOX2hURHFJWmJXWmNaNzdZM0pXb0VmaVdiSHo5a3hMUG9xS28ySW9keS05TFRoZHZWSDFhazEtQnVNQ2p2dXl0S3FIaGh1Wng2M2ttcmJKV3dfRzBkVWJkZWJXdmZObVpRUjZhNDFQSWM3YWdkeVNuSQ?oc=5",
-   "date": "2026-12-14",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-hjs877",
-   "title": "전북대 평생교육원 겨울학기 수강생 모집.. '심천학당서 민요/판소리 등 15개 강좌'",
-   "source": "베리타스알파",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9rck9xbHFTbExfQ3M1aHpvblRUN3pqSEhYNDJ2RVA4LVg5NWRuTURlMDhNZ3EzUGVGRElBUS1vNlQ1cmtlR0lhdXlCVFEycENIUnVNVEtpaHlOVG1TNE1CSkswWndRUjRNVmJueA?oc=5",
-   "date": "2026-12-14",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-16rj5s9",
-   "title": "속초시, 2026 평생학습 성과발표회 개최… 시민 300여 명 배움의 결실 공유",
-   "source": "한국미디어창업뉴스",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4yNHRsUE5YaGN0NVVGdXZmQTk2QVNjbkxiTW14RWRKTjFUTFFEUlZqMWlsOFhjeVdPVG1BV3JRS3k0NlVFVFNyNzFDSXdEekM2azhxa0s0T2lBZy1YSzlBb0ZLVlRfN3UwQjA5WtIBcEFVX3lxTE1na2pUTmY1cDVJa2txQTV2Z0ZtYnVWYnFBLWRWWTRYQmowU0t0MlNDYk1jMFNFcFk3N2FxNkJQZVNaekluMFlsaERNTndaZGp2ZnZlTVIzUW9YN21QeXIzY1RHV1lENThueTFCVWxyc3g?oc=5",
-   "date": "2026-12-14",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-12mv61h",
-   "title": "한세대, 국제공동 시니어 웰니스 교육모델 구축 추진",
-   "source": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5YU29EWE55TTlnS1FUd1NCVU5DMTZNanJUUTdOWGd0aXFEMENMQXZOdE1yalVfNlNZWDV4SURsbDNrY2pfYlBnbzloemk4M1F6ck5IekNwMk9lVDJNSVI2ZHNqSFVWR2pLM2xmOEZDMnNIVmh2YnRNStIBeEFVX3lxTE5YU29EWE55TTlnS1FUd1NCVU5DMTZNanJUUTdOWGd0aXFEMENMQXZOdE1yalVfNlNZWDV4SURsbDNrY2pfYlBnbzloemk4M1F6ck5IekNwMk9lVDJNSVI2ZHNqSFVWR2pLM2xmOEZDMnNIVmh2YnRNSg?oc=5",
-   "date": "2026-12-14",
-   "cat": "lifelong"
-  },
-  {
-   "id": "g-1hz2qfj",
-   "title": "전주시, 저소득층 초·중학생 학원비 지원 접수",
-   "source": "SK브로드밴드 회사소개",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5pRUZWRlJKd1dpUG9rd2Z4OVJVZ0JHRVljT3B4Q3NNN0w2SkZzbFk3Um1Ea1A2S3FmOFlzUGJEM3VoNldjWldMLUFPNERVcWxKUmNBXzR3MV9HUFdhYk5odUtpdUc2Q1NyYzc0OGt1Sjk?oc=5",
-   "date": "2026-12-14",
-   "cat": "hagwon"
-  },
-  {
-   "id": "g-1yd1gts",
-   "title": "전주시, 2027 열린교육바우처 323명 모집…수강료·교재비 지원",
-   "source": "한국사회복지저널",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBzX1hOY1FNSEdFUUVybng2VXE3RlNtUkNfRHhEcFp1SWZzUW9zLTB1VUhKMnFfaF9mYi00TUFtMHJlRVN0cW9pWFctN0VfR19lWGhkeUt2UzQwZnFCa3VtOEtaOVYtRXN4RWlQZw?oc=5",
-   "date": "2026-12-14",
-   "cat": "hagwon"
-  },
-  {
-   "id": "g-127362b",
-   "title": "전주시 열린교육바우처 지원 대상자 모집",
-   "source": "경남포스트",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrV1UwS1JQT1VQM2VDZGdwbHM0N0RKNVZyd28tSVRaZkJxTC1oZE1NdU5tQmFqT3pLOEpoeGk5eVVUSk5sOEFacC1TenMtX0Z4?oc=5",
-   "date": "2026-12-14",
-   "cat": "hagwon"
   },
   {
    "id": "g-ut6r7s",
@@ -1328,30 +1368,6 @@
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5sUmNtaUQwRHNaXzNUc0pJaFk0RW1idTVhTHdMSVVWeXRYNk9TNExjT2NwbklKb0lwd21Ba2NwNjlRRHlEVFFMdmF3N01YNHQtVkZtbjBnY1lheG1uZDdUeTM2anNhd1pDWVJzSWJvMW5oaVZtWjY5cg?oc=5",
    "date": "2026-12-14",
    "cat": "hagwon"
-  },
-  {
-   "id": "g-112hugd",
-   "title": "서경대 문화예술센터 교육돌봄 강사 역량강화 교육.. '늘봄학교 전문 강사 양성'",
-   "source": "베리타스알파",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1PeHNLTkFSWWxMM0R5WmxhY1plMThBOEJDNUdHbmFfNkNqV3NGcWtZU19LWlU3em54Mm1EdWFUTGczR2FpNWdqeW4xbnFueUdESFFGQk14MDR4bUJwWHgtdHFhSlBVRUo0NlA4QQ?oc=5",
-   "date": "2026-12-14",
-   "cat": "child"
-  },
-  {
-   "id": "g-15kdrfb",
-   "title": "서경대, 교육돌봄 강사 역량 강화 교육 마무리…늘봄학교 전문인력 양성",
-   "source": "Usline(유스라인)",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5hdjMzZGpKRWo3enhPY0l5dUZ5LUFhY2s2b3BiaDZiNGpvNlBuU29sOVIyS3lialc4UE9ZbmhoVHpnVnBpdE5vbmxLQi1YMlFRMC1tdWVlOS1tSDkyZHB3SVlPTmJid9IBaEFVX3lxTFBlNlVsMXc3VHd5RnJjektSQUt6cm04TG01dVFlbzZGdHVFdTJmYS1zUFdHQ3pZYWd1ckNoUEMxOS1CUVhKSm9XNmxNbzE4WWppTlRFSEVQUXhIM1RhdlEyeGZ6cGk3R0Fp?oc=5",
-   "date": "2026-12-14",
-   "cat": "child"
-  },
-  {
-   "id": "g-168ksu4",
-   "title": "서경대, 교육돌봄 전문인력 강사 양성 박차",
-   "source": "대학저널",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DUmZ1NmhzZTRTYUk0UGpKOEt6dnByVllKaWVGU1BzUGY4LVN6a3VCd19FUTZZVjNDU2xGcTFlZDBOclpwRkZ5NXdGbU00VFJXUXgxcGIwRDVnQUHSAWpBVV95cUxNUWw1Mk9JWTBkSnVWbHZnOGFMVFp6cXZBNXhMS0xzWkE1dGF4ZWgwckJZQ0lGeHVlVWE2QU5wYjh1MkpUbWNMMjd4OUd1M0tkSHFGdEp6SEdwZE5aZlNPMEtXOUpoQ1J4Mzdn?oc=5",
-   "date": "2026-12-14",
-   "cat": "child"
   },
   {
    "id": "g-1970wbo",
@@ -1466,14 +1482,6 @@
    "cat": "moe"
   },
   {
-   "id": "g-129lwkp",
-   "title": "경기도교육청, ‘2027학년도 정시 대학입학정보박람회’ 성료",
-   "source": "경기시사투데이",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE84eTVXS2NJbm51Y3dUemp0ai1oT0trNm1ZeU41ME1EMXpIdlkyU254S2JVaTFjamx0WUxoM3BlQnQ4eXVqUGMybXd1ems3dy0wNmNSc0daR2ZiSVltSW5yanBWWkdmOENZVkE?oc=5",
-   "date": "2026-12-13",
-   "cat": "hagwon"
-  },
-  {
    "id": "g-1g0ve3t",
    "title": "대구 늘봄학교에 지역 대학 10곳 참여···초등 1·2학년 프로그램 71종",
    "source": "대구MBC",
@@ -1498,6 +1506,14 @@
    "cat": "child"
   },
   {
+   "id": "g-aosq9p",
+   "title": "금천구, 초등돌봄 우수사례 2년 연속 교육부장관상…지자체로는 유일",
+   "source": "뉴스홈(newshome)",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTUlVsLWowd2RkOG9jenZsQkYyMnJLRGtXS3dNWkgzQnBCV2twRHd5RVRhV2tCMzlGSUFlNVR1QWo4bl9JWnZBd0pkWm9LSTFIYlR2QUpjazRJTkYwdTBqN0lTN2dGbEtwME9qSnp3?oc=5",
+   "date": "2026-12-13",
+   "cat": "child"
+  },
+  {
    "id": "g-1rywfs3",
    "title": "충남대 ‘초등돌봄·교육 프로그램 우수 기관’ 교육부장관 표창",
    "source": "금강일보",
@@ -1506,12 +1522,12 @@
    "cat": "child"
   },
   {
-   "id": "g-aosq9p",
-   "title": "금천구, 초등돌봄 우수사례 2년 연속 교육부장관상…지자체로는 유일",
-   "source": "뉴스홈(newshome)",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTUlVsLWowd2RkOG9jenZsQkYyMnJLRGtXS3dNWkgzQnBCV2twRHd5RVRhV2tCMzlGSUFlNVR1QWo4bl9JWnZBd0pkWm9LSTFIYlR2QUpjazRJTkYwdTBqN0lTN2dGbEtwME9qSnp3?oc=5",
+   "id": "g-129lwkp",
+   "title": "경기도교육청, ‘2027학년도 정시 대학입학정보박람회’ 성료",
+   "source": "경기시사투데이",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE84eTVXS2NJbm51Y3dUemp0ai1oT0trNm1ZeU41ME1EMXpIdlkyU254S2JVaTFjamx0WUxoM3BlQnQ4eXVqUGMybXd1ems3dy0wNmNSc0daR2ZiSVltSW5yanBWWkdmOENZVkE?oc=5",
    "date": "2026-12-13",
-   "cat": "child"
+   "cat": "hagwon"
   },
   {
    "id": "g-1v0o5fi",
@@ -1562,6 +1578,38 @@
    "cat": "child"
   },
   {
+   "id": "g-aalvgy",
+   "title": "인천남부교육지원청, ‘옹진군 돌봄 공백 해소’ 사례로 방과후ㆍ돌봄 성과 나눠",
+   "source": "일간투데이",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oUDZzU0xSeE45dXdLc21UemlHT0ZRZ0pDa05oN0NabHJIVF9mQW90X090TmVfeTJiRmF2OWdTLTl1ejczNW8xU3djUERQOXE4NkkzNWVmQ2pQLUFTMk5LUERPSFZJQlF0Nno4?oc=5",
+   "date": "2026-12-12",
+   "cat": "child"
+  },
+  {
+   "id": "g-p38e83",
+   "title": "'운영 점검·현장 의견 수렴'…동부교육지원청, 겨울방학 초등 돌봄 우수 사례 발굴",
+   "source": "남동뉴스",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9MRkd0MzM2RkNoSHM4UkRsaDVqY0tFTjg5di1VWHdJank4dEExa3JWXzJTZFV2d0FSN1MxRTA0dkk0cjFZOFlhMTZuYUVFMG9TdnJicUFXc2FpODlLbklzQm1mNEl0VmtqcDRkZWJQc9IBc0FVX3lxTE5yNWlpWENwR25NeW5JUjFWcmF4UEc2TTdWbm9xYXY3UXAwQnpzTnJlblJCZzNzeU1Yd1RfU3l2RTAyRjZQeHFQUXUwZDlWQndEZ3Yya183cTdvdnV5Mzk5eXNNSDBydEFuS0xud0V1ZUNBZE0?oc=5",
+   "date": "2026-12-12",
+   "cat": "child"
+  },
+  {
+   "id": "g-rdxe11",
+   "title": "충남대, 초등돌봄·교육 프로그램 우수 기관 선정… 교육부장관 표창",
+   "source": "스포트라이트유",
+   "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNS0ZUQWx5TDlrdWJaSmR3RXVzWkxBSVdKQ2kySDVubVN3bHRoMjRsN2Y1Y2xESDYwODlMY2pvaENKblpHdGdESmc1ZWxPMDg1NmF6S3ZUdEw1NGdaTE1zWjkxcFA1dUo5X01KR2l3bkI1UUZoQko1R0dvLVZ3WVlvc2dPRkNrcnpZeVlNMi1wQ1RuUU5Dc05YXzBnUkw4NlFNV05mN1JNSjV5MkUwMU9FQ1lIemZiTFViWG1rRnFpbWNfX2RlaEVXRUM4VWVid2VTQTc4LXBtY08yTFhjc2NDc3o5bW14U0xsSjdVQkhvUWFpRV8xNUFJdk5DT0dnZG5MSFFSaFVLZlIzME02MFpIRmJMb2VhdmJQckJrU2otaEs3SjhnNjBjZFJsWEVSenYyV2o5OF9BNjA?oc=5",
+   "date": "2026-12-12",
+   "cat": "child"
+  },
+  {
+   "id": "g-14h6cxn",
+   "title": "[포토뉴스] 충남대, 초등돌봄·교육 우수 기관 선정…교육부장관 표창 수상",
+   "source": "데일리한국",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBKcE9ObXhrajVtVTNGYnZXQnFSSFJvcGhJM2pZN0lkQ2RObzVkMWxBX2F5ZUJxMmJUYms5R2NNWGFQMmFQbGREU09JcTFUZmNaaTVoQUgzZDB2eS1yMmdmQ2kxUjJrTEx4NjRtSV9Tb9IBc0FVX3lxTFBkUDVlWkxMZDZOblpXRzB6Q1NJdzlHOGxDNmlTb1hDVTZVY3p1d29NeVd3YXF3OFZiUUpsdG5yeFVla0loUVpDVl9XWmk5Y2gtVEFWdWhhSndTZnBycXhsQzZZYklWdlRXVl94SU5ENW9aSk0?oc=5",
+   "date": "2026-12-12",
+   "cat": "child"
+  },
+  {
    "id": "g-1m5uu7m",
    "title": "\"2030은 저축에 올인, 40대는 사교육비 반으로\"…김경필의 세대별 돈 모으는 법",
    "source": "뉴시스",
@@ -1578,38 +1626,6 @@
    "cat": "hagwon"
   },
   {
-   "id": "g-5khdmf",
-   "title": "'운영 점검·현장 의견 수렴'…동부교육지원청, 겨울방학 초등 돌봄 우수 사례 발굴",
-   "source": "남동뉴스",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5yNWlpWENwR25NeW5JUjFWcmF4UEc2TTdWbm9xYXY3UXAwQnpzTnJlblJCZzNzeU1Yd1RfU3l2RTAyRjZQeHFQUXUwZDlWQndEZ3Yya183cTdvdnV5Mzk5eXNNSDBydEFuS0xud0V1ZUNBZE3SAXNBVV95cUxOcjVpaVhDcEduTXluSVIxVnJheFBHNk03Vm5vcWF2N1FwMEJ6c05yZW5SQmczc3lNWHdUX1N5dkUwMkY2UHhxUFF1MGQ5VkJ3RGd2MmtfN3E3b3Z1eTM5OXlzTUgwcnRBbktMbndFdWVDQWRN?oc=5",
-   "date": "2026-12-12",
-   "cat": "child"
-  },
-  {
-   "id": "g-14h6cxn",
-   "title": "[포토뉴스] 충남대, 초등돌봄·교육 우수 기관 선정…교육부장관 표창 수상",
-   "source": "데일리한국",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBKcE9ObXhrajVtVTNGYnZXQnFSSFJvcGhJM2pZN0lkQ2RObzVkMWxBX2F5ZUJxMmJUYms5R2NNWGFQMmFQbGREU09JcTFUZmNaaTVoQUgzZDB2eS1yMmdmQ2kxUjJrTEx4NjRtSV9Tb9IBc0FVX3lxTFBkUDVlWkxMZDZOblpXRzB6Q1NJdzlHOGxDNmlTb1hDVTZVY3p1d29NeVd3YXF3OFZiUUpsdG5yeFVla0loUVpDVl9XWmk5Y2gtVEFWdWhhSndTZnBycXhsQzZZYklWdlRXVl94SU5ENW9aSk0?oc=5",
-   "date": "2026-12-12",
-   "cat": "child"
-  },
-  {
-   "id": "g-rdxe11",
-   "title": "충남대, 초등돌봄·교육 프로그램 우수 기관 선정… 교육부장관 표창",
-   "source": "스포트라이트유",
-   "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNS0ZUQWx5TDlrdWJaSmR3RXVzWkxBSVdKQ2kySDVubVN3bHRoMjRsN2Y1Y2xESDYwODlMY2pvaENKblpHdGdESmc1ZWxPMDg1NmF6S3ZUdEw1NGdaTE1zWjkxcFA1dUo5X01KR2l3bkI1UUZoQko1R0dvLVZ3WVlvc2dPRkNrcnpZeVlNMi1wQ1RuUU5Dc05YXzBnUkw4NlFNV05mN1JNSjV5MkUwMU9FQ1lIemZiTFViWG1rRnFpbWNfX2RlaEVXRUM4VWVid2VTQTc4LXBtY08yTFhjc2NDc3o5bW14U0xsSjdVQkhvUWFpRV8xNUFJdk5DT0dnZG5MSFFSaFVLZlIzME02MFpIRmJMb2VhdmJQckJrU2otaEs3SjhnNjBjZFJsWEVSenYyV2o5OF9BNjA?oc=5",
-   "date": "2026-12-12",
-   "cat": "child"
-  },
-  {
-   "id": "g-aalvgy",
-   "title": "인천남부교육지원청, ‘옹진군 돌봄 공백 해소’ 사례로 방과후ㆍ돌봄 성과 나눠",
-   "source": "일간투데이",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oUDZzU0xSeE45dXdLc21UemlHT0ZRZ0pDa05oN0NabHJIVF9mQW90X090TmVfeTJiRmF2OWdTLTl1ejczNW8xU3djUERQOXE4NkkzNWVmQ2pQLUFTMk5LUERPSFZJQlF0Nno4?oc=5",
-   "date": "2026-12-12",
-   "cat": "child"
-  },
-  {
    "id": "g-124q4n6",
    "title": "상주 국립낙동강생물자원관 초등 돌봄 교육 우수기관 선정",
    "source": "www.hidomin.com",
@@ -1618,34 +1634,74 @@
    "cat": "child"
   },
   {
-   "id": "g-aa8tfj",
-   "title": "\"아이들 배움은 하나\"…경북교육청, 유보통합 협력 확대",
+   "id": "g-ar3vt0",
+   "title": "인천 남부교육지원청, ‘늘봄학교’ 성과나눔회 개최",
+   "source": "경기도민일보 미디어",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1fZldMRHphWjlQWWMtaHJ1V2RJeDA4SWJjLWxGWEtSSnd4UThUeTBsYURPVWQ4a3VWT09TbkhZQ3p1TjVEVjBuRjlHYmpQdEJZbnhRZDQxbDdwXzN2aHNHS2ZXaWhDemdZVGc?oc=5",
+   "date": "2026-12-11",
+   "cat": "child"
+  },
+  {
+   "id": "g-10geomm",
+   "title": "춘해보건대 늘돌봄지원센터·울산여성인력개발센터, 협력 강화 협의회 개최",
+   "source": "부산일보",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9PbmwyNXp4WFJXT1pNc29rSmJ5MG9sd3Q2akxwcGRuemtUdWxVblFwV3VBR3JlWHNIeFVTMmhVMGxxZ0Q0T2VjTS1UZUtRMEZKY0s4ZllfQU5BaWt5OXFSMzVUaW1uZWNFRldsNVFMazZFeEx5?oc=5",
+   "date": "2026-12-11",
+   "cat": "child"
+  },
+  {
+   "id": "g-1s22mkf",
+   "title": "춘해보건대 늘돌봄지원센터 울산여성인력개발센터와 협의회.. '취약계층 부모 정서지원/2027년 늘봄학교 강사 양성 논의'",
+   "source": "베리타스알파",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5GWTRuSThReUdrUlUzWFVsOWZTdmpucW9ucmM2SUZRaHB6Z1BRaDAxT0U4RVJMUW9RZzFuZmVlRFh1dWxlb3hUdXZEeXNlTm1ENVZZRjN1Z1hZNk05SjZkcWhuOWw1S09yUDhuLQ?oc=5",
+   "date": "2026-12-11",
+   "cat": "child"
+  },
+  {
+   "id": "g-1s3sjz9",
+   "title": "전국학교비정규직노조 경기지부, 늘봄행정실무사 업무 과중 해소·고용안정 촉구",
+   "source": "신문고뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBSYUx0X1UtWHo5cGNJd3A0MmdKelplVHpuQWx6WGRLcG5ZbTZWYW9IczIxUnVvblhmMnNyTFBHb1VKUGpPNTVaNA?oc=5",
+   "date": "2026-12-11",
+   "cat": "child"
+  },
+  {
+   "id": "g-1i1wq1a",
+   "title": "충남대, 지역 초등돌봄·교육 지원 성과로 교육부장관 표창",
+   "source": "타임뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4tcVMzTUxHZGZfRHpzS3RTRWs5OUxodkl0QUlKVnFnSnMyNmh2QkxGMFFMMjIyLUotVGhoMTl5dG5kMmZUM3FGQTBnTm4zNFN2M3FWMA?oc=5",
+   "date": "2026-12-11",
+   "cat": "child"
+  },
+  {
+   "id": "g-1188ic7",
+   "title": "[교육소식]충남대, '초등돌봄·교육 우수기관' 장관표창 등",
    "source": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAxR2dsbGZvWFJYRlFxOS1WeWk1R2hFNEFwMzgzODU4YkRxYmxNejFaUTZOcEpJT0MyemNVMGpLZFpoMXpHZXlYVmZOTnJzdldIUkQ5Z2FZT2lmcGpWLVk3btIBeEFVX3lxTE5xYy1IQlBTNDJ2NEFQc1pfQ09ndjlkaEUyNVZUQmY2RV9kZ2U5bklvMXk3Z1prNzV6eHo1bUc5RXJRNWp3Z1RDUUVqT1VERXNfR0E0QVNrR1dZVjFxLWR0TXU0ME9EMW1DMUlCVmhGSFR3VXNzbzlkdA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1iS0RiVkFDdXVxUUkwQzdRVXhpNkpGZVB1YVlab09JZ1lROXJuRGFjdUcxajVKR0lZU1BGRkpqVXkwRGFDR3JzY2VhYmE0UkptSXFQcWdSWmQzbXZzdUZaN9IBeEFVX3lxTE1nRHRVektxVF9HR3gxRG5lNVc4cXpYc0tWNHJlNEEwZllmaUNEZFNwemJNZk1VTTZzeVJhVXZvOVI4ZDVjcmY5UWw3YTlZTGI3U3BoSmU0SUpyaGk2T2RUX0w0c3p5TGNoTU9qTHBkZHVzWG8tS0l0RA?oc=5",
    "date": "2026-12-11",
    "cat": "child"
   },
   {
-   "id": "g-15gf7c3",
-   "title": "충남교육청, 유보통합 지역실무협의체 성과 나눔자리 개최… 자원 지도 배부",
-   "source": "뉴스워커",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1TS1E1U01xaU5MWTl5Q3Q1QWU4aUk0X1BDMTJFcDhmRXAtZGRjbkljREF4QkMyOFBNOEZYX2xUQnk5MmNPenB3NzVudndIN0FNc1lkbC13VG9kRHZHUG5jZXVPVlhQS05OWHRLOVJVVF_SAXRBVV95cUxNeW1wOVVnTjB1SjdxLVZlaEFPMV9sVXM5MFhJVTlEcDdpeWM4S3lpbm5zOC1MaVFCbUdNYzFDSUVncUZ1VTFuY0R5aVNXWEowWVdOMmF3UmpNRUZ4NE1FN3Q1cmZQMUw5eF9yUS1SeVo2Y3hHOA?oc=5",
+   "id": "g-1pjh6x",
+   "title": "춘해보건대, 울산여성인력개발센터와 정서돌봄·교육 협력 협의회 개최",
+   "source": "한국대학신문",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBZX2xOQ1dtYjR6TUE3WkZ5ZTFYeXRRQmVSX2VBYnVEWTBia3pDMVBSSGZYMlU4NDhKcnFLb3VudVNZbTMyYVBUa3RPX040QUk1VGVndW5uV3U0WU4wNUhabGNRZ25Rdw?oc=5",
    "date": "2026-12-11",
    "cat": "child"
   },
   {
-   "id": "g-k7r846",
-   "title": "[현장스케치] '유보통합 기관 명칭 선정' 공청회 열려",
-   "source": ":: 위즈경제 ::",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5peE5hZG1fRXlPUktwZGVSaFZWelNDOTFTVWFDaldpVVJfWU5PbVJSeVk1bzdwQXJvVkREUE1SdlhfblJYczRid1B2bWtubGNPRVd1eQ?oc=5",
+   "id": "g-18a4yuz",
+   "title": "방과 후 돌봄의 빈자리, 장애 아동은 오후에도 보호받을 권리가 있다",
+   "source": "https://www.didimkorea.net/",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1RS0VZbi15VlpWUTV0RjZ3ZS1ZUnl5OTdaRW56VVA5TmhnWTZfSlVEYk5sa19jZ2Excm5Ta1c2bl9PbTllYlBMdnVJLS1mQVE?oc=5",
    "date": "2026-12-11",
    "cat": "child"
   },
   {
-   "id": "g-1fyafzn",
-   "title": "충남교육청, 유보통합 지역자원 안내지도 제작·배포",
-   "source": "국제뉴스",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVdU9JbWZXSlJvOXRlUzVRVWVZMWR6SGYwQ1ZaNlpHczFyNkZfejZ4RlFQMEdpNkhRVnR4LV9ibFpzcGdZeGVRMnd4QVE4Wld3eXNKNVFPd043S1dObmJUaFA5VXRzdTl3ZnVGMmpB?oc=5",
+   "id": "g-djsyw7",
+   "title": "석양초, ‘바윗골 어울림’ 학습발표회 개최",
+   "source": "엠뉴스",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5vNkkzUTRKd0gzMDVVZW1STW5rMWhfaXhWSkJRUGhTMGlWYy1XMW5zUnZjRFFjYUxjQUozVE1hSUQ1dFVIUGtNWUQtNjQtZ2ZpeVpFb056bnBMM1FFbmFvV2VvSjllc1E?oc=5",
    "date": "2026-12-11",
    "cat": "child"
   },
@@ -1706,54 +1762,6 @@
    "cat": "hagwon"
   },
   {
-   "id": "g-ar3vt0",
-   "title": "인천 남부교육지원청, ‘늘봄학교’ 성과나눔회 개최",
-   "source": "경기도민일보 미디어",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1fZldMRHphWjlQWWMtaHJ1V2RJeDA4SWJjLWxGWEtSSnd4UThUeTBsYURPVWQ4a3VWT09TbkhZQ3p1TjVEVjBuRjlHYmpQdEJZbnhRZDQxbDdwXzN2aHNHS2ZXaWhDemdZVGc?oc=5",
-   "date": "2026-12-11",
-   "cat": "child"
-  },
-  {
-   "id": "g-hdjsrl",
-   "title": "춘해보건대 늘돌봄지원센터·울산여성인력개발센터, 협력 강화 협의회 개최",
-   "source": "부산일보",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE92cVl2ODNDOVlZTUttM1pfX3dKejQyZGdCUHZUX0dpRUlSd2dRWlpDR2RwaU1sUnRpejRIby04MjZ1bFZoaWtESkJseVJWckoya3gxWlpJYWh4M0s3Y21uaGxhY3kwQ3dZbDRfeDB4Q3JOT0k5X3Zj?oc=5",
-   "date": "2026-12-11",
-   "cat": "child"
-  },
-  {
-   "id": "g-1s22mkf",
-   "title": "춘해보건대 늘돌봄지원센터 울산여성인력개발센터와 협의회.. '취약계층 부모 정서지원/2027년 늘봄학교 강사 양성 논의'",
-   "source": "베리타스알파",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5GWTRuSThReUdrUlUzWFVsOWZTdmpucW9ucmM2SUZRaHB6Z1BRaDAxT0U4RVJMUW9RZzFuZmVlRFh1dWxlb3hUdXZEeXNlTm1ENVZZRjN1Z1hZNk05SjZkcWhuOWw1S09yUDhuLQ?oc=5",
-   "date": "2026-12-11",
-   "cat": "child"
-  },
-  {
-   "id": "g-1i1wq1a",
-   "title": "충남대, 지역 초등돌봄·교육 지원 성과로 교육부장관 표창",
-   "source": "타임뉴스",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4tcVMzTUxHZGZfRHpzS3RTRWs5OUxodkl0QUlKVnFnSnMyNmh2QkxGMFFMMjIyLUotVGhoMTl5dG5kMmZUM3FGQTBnTm4zNFN2M3FWMA?oc=5",
-   "date": "2026-12-11",
-   "cat": "child"
-  },
-  {
-   "id": "g-1188ic7",
-   "title": "[교육소식]충남대, '초등돌봄·교육 우수기관' 장관표창 등",
-   "source": "뉴시스",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1iS0RiVkFDdXVxUUkwQzdRVXhpNkpGZVB1YVlab09JZ1lROXJuRGFjdUcxajVKR0lZU1BGRkpqVXkwRGFDR3JzY2VhYmE0UkptSXFQcWdSWmQzbXZzdUZaN9IBeEFVX3lxTE1nRHRVektxVF9HR3gxRG5lNVc4cXpYc0tWNHJlNEEwZllmaUNEZFNwemJNZk1VTTZzeVJhVXZvOVI4ZDVjcmY5UWw3YTlZTGI3U3BoSmU0SUpyaGk2T2RUX0w0c3p5TGNoTU9qTHBkZHVzWG8tS0l0RA?oc=5",
-   "date": "2026-12-11",
-   "cat": "child"
-  },
-  {
-   "id": "g-1pjh6x",
-   "title": "춘해보건대, 울산여성인력개발센터와 정서돌봄·교육 협력 협의회 개최",
-   "source": "한국대학신문",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBZX2xOQ1dtYjR6TUE3WkZ5ZTFYeXRRQmVSX2VBYnVEWTBia3pDMVBSSGZYMlU4NDhKcnFLb3VudVNZbTMyYVBUa3RPX040QUk1VGVndW5uV3U0WU4wNUhabGNRZ25Rdw?oc=5",
-   "date": "2026-12-11",
-   "cat": "child"
-  },
-  {
    "id": "g-19fvec",
    "title": "재수학원 비용 얼마나 필요할까…기숙형·통학형·독학재수 비교",
    "source": "강릉뉴스",
@@ -1810,26 +1818,10 @@
    "cat": "hagwon"
   },
   {
-   "id": "moe-156793238",
-   "title": "교육부 소관 법안 「고등교육법」 국회 본회의 통과",
+   "id": "moe-156793133",
+   "title": "2026년 방과후 돌봄·교육 시상식 개최",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793238",
-   "date": "2026-12-10",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156793174",
-   "title": "(한국교육과정평가원) 2027학년도 대학수학능력시험 채점 결과",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793174",
-   "date": "2026-12-10",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156793134",
-   "title": "인공지능·융합교육의 결실을 나눈다",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793134",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793133",
    "date": "2026-12-10",
    "cat": "moe"
   },
@@ -1842,10 +1834,26 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156793133",
-   "title": "2026년 방과후 돌봄·교육 시상식 개최",
+   "id": "moe-156793134",
+   "title": "인공지능·융합교육의 결실을 나눈다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793133",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793134",
+   "date": "2026-12-10",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156793174",
+   "title": "(한국교육과정평가원) 2027학년도 대학수학능력시험 채점 결과",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793174",
+   "date": "2026-12-10",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156793238",
+   "title": "교육부 소관 법안 「고등교육법」 국회 본회의 통과",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793238",
    "date": "2026-12-10",
    "cat": "moe"
   },
@@ -1898,18 +1906,10 @@
    "cat": "hagwon"
   },
   {
-   "id": "moe-156793060",
-   "title": "\"창업은 경험으로, 도전은 일상으로\",교육부 학교 창업교육 지원 방안 발표",
+   "id": "moe-156792911",
+   "title": "2027년 첨단산업 특성화대학 재정지원 사업 공고 안내",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793060",
-   "date": "2026-12-09",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156792910",
-   "title": "정시 합격 예측서비스(EBSi) 실시, 나에게 맞는 대입 전략을 무료로 지원한다",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792910",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792911",
    "date": "2026-12-09",
    "cat": "moe"
   },
@@ -1922,10 +1922,18 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156792911",
-   "title": "2027년 첨단산업 특성화대학 재정지원 사업 공고 안내",
+   "id": "moe-156792910",
+   "title": "정시 합격 예측서비스(EBSi) 실시, 나에게 맞는 대입 전략을 무료로 지원한다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792911",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792910",
+   "date": "2026-12-09",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156793060",
+   "title": "\"창업은 경험으로, 도전은 일상으로\",교육부 학교 창업교육 지원 방안 발표",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793060",
    "date": "2026-12-09",
    "cat": "moe"
   },
@@ -1994,18 +2002,10 @@
    "cat": "hagwon"
   },
   {
-   "id": "moe-156792728",
-   "title": "2026 보육사업 발전 유공자 포상식 개최",
+   "id": "moe-156792668",
+   "title": "기업의 문제를 직업계고 학생들이 해결하다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792728",
-   "date": "2026-12-08",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156792729",
-   "title": "2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획 공고 안내",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792729",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792668",
    "date": "2026-12-08",
    "cat": "moe"
   },
@@ -2018,10 +2018,18 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156792668",
-   "title": "기업의 문제를 직업계고 학생들이 해결하다",
+   "id": "moe-156792729",
+   "title": "2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획 공고 안내",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792668",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792729",
+   "date": "2026-12-08",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156792728",
+   "title": "2026 보육사업 발전 유공자 포상식 개최",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792728",
    "date": "2026-12-08",
    "cat": "moe"
   },
@@ -2090,18 +2098,10 @@
    "cat": "hagwon"
   },
   {
-   "id": "g-18htidi",
-   "title": "가은중, 경북교육청 교육정책 평가서 잇단 우수학교 선정",
-   "source": "www.hidomin.com",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBnbE56QU9UNmlJYng4MFVCU18zeVl4RUxnaDdlQ3VIbkgwai1iWXBCaFNaTFZEMWdfN21ZbU4tQVZudHBldE5zOTBJS2hidWc3MWRxMDlfWF9kcW1SWEJBb1RzanY3dEQxTVE?oc=5",
-   "date": "2026-12-08",
-   "cat": "hagwon"
-  },
-  {
-   "id": "moe-156792626",
-   "title": "학교 안전 강화 방안 발표",
+   "id": "moe-156792522",
+   "title": "교육부 장관 직무대행-경찰청장 학교 현장 안전점검 실시 및 간담회 개최",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792626",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792522",
    "date": "2026-12-07",
    "cat": "moe"
   },
@@ -2114,19 +2114,11 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156792522",
-   "title": "교육부 장관 직무대행-경찰청장 학교 현장 안전점검 실시 및 간담회 개최",
+   "id": "moe-156792626",
+   "title": "학교 안전 강화 방안 발표",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792522",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792626",
    "date": "2026-12-07",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156792436",
-   "title": "\"학생 마음건강, 예방부터 위기 지원까지\" 「2026년 학생 마음건강 사업 성과공유회」 개최",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792436",
-   "date": "2026-12-06",
    "cat": "moe"
   },
   {
@@ -2138,11 +2130,11 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156792347",
-   "title": "학교에서 대학까지, 교육부·과기정통부가 인공지능 인재양성을 뒷받침합니다",
+   "id": "moe-156792436",
+   "title": "\"학생 마음건강, 예방부터 위기 지원까지\" 「2026년 학생 마음건강 사업 성과공유회」 개최",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792347",
-   "date": "2026-12-04",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792436",
+   "date": "2026-12-06",
    "cat": "moe"
   },
   {
@@ -2154,18 +2146,18 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156791849",
-   "title": "세계시민교육의 미래, 학교 현장의 경험에서 찾는다",
+   "id": "moe-156792347",
+   "title": "학교에서 대학까지, 교육부·과기정통부가 인공지능 인재양성을 뒷받침합니다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791849",
-   "date": "2026-12-02",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792347",
+   "date": "2026-12-04",
    "cat": "moe"
   },
   {
-   "id": "moe-156791941",
-   "title": "지역이 만든 앵커 우수모델 공유, 초광역 협력으로 확산한다",
+   "id": "moe-156791942",
+   "title": "인공지능 시대, 인재를 다시 그리다 2026글로벌인공지능인재양성및교육토론회개최",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791941",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791942",
    "date": "2026-12-02",
    "cat": "moe"
   },
@@ -2178,18 +2170,26 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156791942",
-   "title": "인공지능 시대, 인재를 다시 그리다 2026글로벌인공지능인재양성및교육토론회개최",
+   "id": "moe-156791941",
+   "title": "지역이 만든 앵커 우수모델 공유, 초광역 협력으로 확산한다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791942",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791941",
    "date": "2026-12-02",
    "cat": "moe"
   },
   {
-   "id": "moe-156791792",
-   "title": "2027학년도 대학수학능력시험 이의신청 심사 결과 발표",
+   "id": "moe-156791849",
+   "title": "세계시민교육의 미래, 학교 현장의 경험에서 찾는다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791849",
+   "date": "2026-12-02",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156791691",
+   "title": "민관 협력 청소년 디지털 안전망 구축 '2026 디지털 세이프 토론회(포럼)' 개최",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791691",
    "date": "2026-12-01",
    "cat": "moe"
   },
@@ -2202,19 +2202,11 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156791691",
-   "title": "민관 협력 청소년 디지털 안전망 구축 '2026 디지털 세이프 토론회(포럼)' 개최",
+   "id": "moe-156791792",
+   "title": "2027학년도 대학수학능력시험 이의신청 심사 결과 발표",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791691",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791792",
    "date": "2026-12-01",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156791472",
-   "title": "초등돌봄 신청, '정부24'에서 한 번에!",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791472",
-   "date": "2026-11-30",
    "cat": "moe"
   },
   {
@@ -2226,18 +2218,18 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156791264",
-   "title": "아시아·태평양 경제협의체(APEC) 11개국 고위정책가들, 함께 교육의 미래를 논의한다",
+   "id": "moe-156791472",
+   "title": "초등돌봄 신청, '정부24'에서 한 번에!",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791264",
-   "date": "2026-11-29",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791472",
+   "date": "2026-11-30",
    "cat": "moe"
   },
   {
-   "id": "moe-156791263",
-   "title": "2026년 전국육아종합지원센터 운영 우수기관 시상 및 화합의 장 마련",
+   "id": "moe-156791265",
+   "title": "교육부 청년 실습생(청년인턴) 제도 운영 사례 발표회 개최",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791263",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791265",
    "date": "2026-11-29",
    "cat": "moe"
   },
@@ -2250,19 +2242,19 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156791265",
-   "title": "교육부 청년 실습생(청년인턴) 제도 운영 사례 발표회 개최",
+   "id": "moe-156791263",
+   "title": "2026년 전국육아종합지원센터 운영 우수기관 시상 및 화합의 장 마련",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791265",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791263",
    "date": "2026-11-29",
    "cat": "moe"
   },
   {
-   "id": "moe-156791179",
-   "title": "학교에서 시작된 인공지능(AI) 교육의 변화, 전국으로 확산한다",
+   "id": "moe-156791264",
+   "title": "아시아·태평양 경제협의체(APEC) 11개국 고위정책가들, 함께 교육의 미래를 논의한다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791179",
-   "date": "2026-11-27",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791264",
+   "date": "2026-11-29",
    "cat": "moe"
   },
   {
@@ -2274,34 +2266,18 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156791236",
-   "title": "(관계부처합동) 교원 대상 무고성 아동학대 신고 제도 개선 방안",
+   "id": "moe-156791179",
+   "title": "학교에서 시작된 인공지능(AI) 교육의 변화, 전국으로 확산한다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791236",
-   "date": "2026-11-26",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791179",
+   "date": "2026-11-27",
    "cat": "moe"
   },
   {
-   "id": "moe-156790874",
-   "title": "교육부·한국교육과정평가원, 2026년 고교학점제 성과공유회 개최",
+   "id": "moe-156790941",
+   "title": "교육부는 시도교육청과 함께 안정적 학교 운영에 만전을 기하겠습니다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790874",
-   "date": "2026-11-26",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156790959",
-   "title": "아이들의 상처 난 마음, 현장의 세심한 손길로 보듬다",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790959",
-   "date": "2026-11-26",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156790957",
-   "title": "수업을 바꾸는 교사들, 교실 너머로 변화를 나누다",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790957",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790941",
    "date": "2026-11-26",
    "cat": "moe"
   },
@@ -2314,19 +2290,35 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156790941",
-   "title": "교육부는 시도교육청과 함께 안정적 학교 운영에 만전을 기하겠습니다",
+   "id": "moe-156790957",
+   "title": "수업을 바꾸는 교사들, 교실 너머로 변화를 나누다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790941",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790957",
    "date": "2026-11-26",
    "cat": "moe"
   },
   {
-   "id": "moe-156790669",
-   "title": "교육부, 수능 부정행위 끝까지 추적 시험지 보관기간 5년으로 연장 추진",
+   "id": "moe-156790959",
+   "title": "아이들의 상처 난 마음, 현장의 세심한 손길로 보듬다",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790669",
-   "date": "2026-11-25",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790959",
+   "date": "2026-11-26",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156790874",
+   "title": "교육부·한국교육과정평가원, 2026년 고교학점제 성과공유회 개최",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790874",
+   "date": "2026-11-26",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156791236",
+   "title": "(관계부처합동) 교원 대상 무고성 아동학대 신고 제도 개선 방안",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791236",
+   "date": "2026-11-26",
    "cat": "moe"
   },
   {
@@ -2338,34 +2330,18 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156790454",
-   "title": "교육부, 제17회 학생 건강증진 교육활동 우수학교 10개교 선정",
+   "id": "moe-156790669",
+   "title": "교육부, 수능 부정행위 끝까지 추적 시험지 보관기간 5년으로 연장 추진",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790454",
-   "date": "2026-11-24",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790669",
+   "date": "2026-11-25",
    "cat": "moe"
   },
   {
-   "id": "moe-156790527",
-   "title": "중등학교 내신평가 스마트기기 활용 부정행위 대응 방안 발표",
+   "id": "moe-156790508",
+   "title": "한-아랍에미리트(UAE) 교육당국, 교육정책 교류를 통해 상호 이해와 협력 강화",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790527",
-   "date": "2026-11-24",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156790528",
-   "title": "교육부 '수능 부정행위 대응팀(TF)' 본격 가동",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790528",
-   "date": "2026-11-24",
-   "cat": "moe"
-  },
-  {
-   "id": "moe-156790526",
-   "title": "「학술진흥법 시행령」 일부개정령안 국무회의 통과",
-   "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790526",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790508",
    "date": "2026-11-24",
    "cat": "moe"
   },
@@ -2378,19 +2354,35 @@
    "cat": "moe"
   },
   {
-   "id": "moe-156790508",
-   "title": "한-아랍에미리트(UAE) 교육당국, 교육정책 교류를 통해 상호 이해와 협력 강화",
+   "id": "moe-156790526",
+   "title": "「학술진흥법 시행령」 일부개정령안 국무회의 통과",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790508",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790526",
    "date": "2026-11-24",
    "cat": "moe"
   },
   {
-   "id": "moe-156790263",
-   "title": "교육부, 「대입 허위 원서접수 신고센터 」 설치",
+   "id": "moe-156790528",
+   "title": "교육부 '수능 부정행위 대응팀(TF)' 본격 가동",
    "source": "교육부",
-   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790263",
-   "date": "2026-11-23",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790528",
+   "date": "2026-11-24",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156790527",
+   "title": "중등학교 내신평가 스마트기기 활용 부정행위 대응 방안 발표",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790527",
+   "date": "2026-11-24",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156790454",
+   "title": "교육부, 제17회 학생 건강증진 교육활동 우수학교 10개교 선정",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790454",
+   "date": "2026-11-24",
    "cat": "moe"
   },
   {
@@ -2398,6 +2390,14 @@
    "title": "신청은 미리! 등록금 걱정은 멀리! 2027학년도 1학기 국가장학금 신청하세요",
    "source": "교육부",
    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790348",
+   "date": "2026-11-23",
+   "cat": "moe"
+  },
+  {
+   "id": "moe-156790263",
+   "title": "교육부, 「대입 허위 원서접수 신고센터 」 설치",
+   "source": "교육부",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790263",
    "date": "2026-11-23",
    "cat": "moe"
   }

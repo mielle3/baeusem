@@ -5,7 +5,7 @@ import { z } from 'zod';
  * 실명·학교명·연락처는 받지 않는다(반·번호·담임 호칭은 보호자가 원하면 적음). 서버·분석 도구로 보내지 않는다.
  */
 
-export const STORAGE_KEY = 'edustep:my:v1';
+export const STORAGE_KEY = 'baeusem:my:v1';
 
 const id = z.string().min(1).max(64);
 const text = (max: number) => z.string().max(max);

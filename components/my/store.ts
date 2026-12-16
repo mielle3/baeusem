@@ -17,7 +17,7 @@ type State = { data: MyData; ready: boolean; storageOk: boolean; loadError: stri
 export type ProfileKind = 'child' | 'self';
 export interface Profile { id: string; label: string; kind: ProfileKind }
 export interface Profiles { active: string; list: Profile[] }
-const PROFILES_KEY = 'edustep:profiles:v1';
+const PROFILES_KEY = 'baeusem:profiles:v1';
 const DEFAULT_PROFILES: Profiles = { active: 'main', list: [{ id: 'main', label: '우리 아이', kind: 'child' }] };
 const keyOf = (id: string) => (id === 'main' ? STORAGE_KEY : `${STORAGE_KEY}:${id}`);
 let profiles: Profiles = DEFAULT_PROFILES;
@@ -67,8 +67,8 @@ function load() {
       if (parsed.success) data = parsed.data;
       else loadError = '저장된 기록 형식을 읽지 못했습니다. 기존 기록은 지우지 않았습니다.';
     }
-    window.localStorage.setItem('edustep:probe', '1');
-    window.localStorage.removeItem('edustep:probe');
+    window.localStorage.setItem('baeusem:probe', '1');
+    window.localStorage.removeItem('baeusem:probe');
   } catch {
     storageOk = false;
   }
@@ -199,7 +199,7 @@ export function removeActiveProfile() {
 }
 
 /* ───────── 전체 기록장 묶음 (구글 드라이브 동기화·전체 백업용) ───────── */
-export interface Bundle { app: 'eduieum'; v: 1; savedAt: string; profiles: Profiles; records: Record<string, MyData> }
+export interface Bundle { app: 'baeusem'; v: 1; savedAt: string; profiles: Profiles; records: Record<string, MyData> }
 
 export function exportBundle(): Bundle {
   loadProfiles();
@@ -213,7 +213,7 @@ export function exportBundle(): Bundle {
       records[p.id] = emptyData();
     }
   }
-  return { app: 'eduieum', v: 1, savedAt: new Date().toISOString(), profiles: { ...profiles, list: [...profiles.list] }, records };
+  return { app: 'baeusem', v: 1, savedAt: new Date().toISOString(), profiles: { ...profiles, list: [...profiles.list] }, records };
 }
 
 /** 가장 최근에 고친 기록장의 시각 (동기화 비교용) */
@@ -222,7 +222,7 @@ export function latestUpdate(b: Bundle): string {
 }
 
 export function importBundle(b: Bundle): boolean {
-  if (b?.app !== 'eduieum' || !b.profiles?.list?.length) return false;
+  if (!['baeusem', 'eduieum'].includes(b?.app) || !b.profiles?.list?.length) return false;   // 'eduieum'은 2026-12-16 이름 바꾸기 전에 내보낸 파일
   const records: Record<string, MyData> = {};
   for (const p of b.profiles.list) {
     const r = myDataSchema.safeParse(b.records?.[p.id]);

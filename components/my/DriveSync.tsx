@@ -13,12 +13,13 @@ import { fmtDateTime } from '@/lib/labels';
  * 권한은 drive.appdata(이 앱이 만든 파일만) 하나.
  */
 const SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
-const FILE = 'eduieum-records.json';
+const FILE = 'baeusem-records.json';
+const OLD_FILE = 'eduieum-records.json';   // 2026-12-16 이름 바꾸기 전 파일: 찾아서 다음 저장 때 새 이름으로 바꾼다
 const API = 'https://www.googleapis.com/drive/v3';
 const UP = 'https://www.googleapis.com/upload/drive/v3';
-const K_MODE = 'eduieum:store-mode';
-const K_LAST = 'eduieum:drive-last';
-const K_TOKEN = 'eduieum:drive-token'; // 탭을 새로 고쳐도 1시간 안에는 다시 로그인하지 않게 (sessionStorage)
+const K_MODE = 'baeusem:store-mode';
+const K_LAST = 'baeusem:drive-last';
+const K_TOKEN = 'baeusem:drive-token'; // 탭을 새로 고쳐도 1시간 안에는 다시 로그인하지 않게 (sessionStorage)
 
 type Mode = 'device' | 'drive';
 type TokenClient = { requestAccessToken: (o?: { prompt?: string }) => void };
@@ -95,7 +96,7 @@ async function call(t: string, url: string, init: RequestInit = {}) {
   return r;
 }
 async function findFile(t: string): Promise<string | null> {
-  const r = await call(t, `${API}/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${FILE}'`)}&fields=files(id)`);
+  const r = await call(t, `${API}/files?spaces=appDataFolder&q=${encodeURIComponent(`name='${FILE}' or name='${OLD_FILE}'`)}&fields=files(id)`);
   return ((await r.json()).files?.[0]?.id as string | undefined) ?? null;
 }
 function markSynced() { const now = new Date().toISOString(); ls.set(K_LAST, now); set({ last: now }); }
@@ -104,8 +105,9 @@ async function upload(t: string, b: Bundle) {
   const body = JSON.stringify(b);
   if (id) {
     await call(t, `${UP}/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
+    await call(t, `${API}/files/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: FILE }) });   // 옛 이름 파일이면 새 이름으로
   } else {
-    const bd = 'eduieum' + Date.now();
+    const bd = 'baeusem' + Date.now();
     const multi = `--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name: FILE, parents: ['appDataFolder'] })}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`;
     await call(t, `${UP}/files?uploadType=multipart`, { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${bd}` }, body: multi });
   }

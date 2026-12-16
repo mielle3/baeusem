@@ -13,7 +13,7 @@ NODE_USE_ENV_PROXY=1 npx tsx scripts/fetch-news.ts || echo '교육 소식 갱신
 npx tsx scripts/build-og.ts || echo '미리보기 그림 갱신 실패 — 저장된 그림 사용'
 node preview/build-site.mjs
 DEPLOY_DIR="${DEPLOY_DIR:-$(cd .. && pwd)/site-deploy}"
-# 배포 갈래를 받는 저장소: 이 저장소(mielle3/baeusem)의 site 갈래. 2026-12-16 eduieum에서 옮김(호규상 "옮기는 작업")
+# 배포 갈래를 받는 저장소: 이 저장소(mielle3/baeusem)의 site 갈래.
 DEPLOY_REPO="${DEPLOY_REPO:-$(git remote get-url origin)}"
 [ -d "$DEPLOY_DIR/.git" ] || git init -q -b site "$DEPLOY_DIR"
 git -C "$DEPLOY_DIR" remote set-url origin "$DEPLOY_REPO" 2>/dev/null || git -C "$DEPLOY_DIR" remote add origin "$DEPLOY_REPO"

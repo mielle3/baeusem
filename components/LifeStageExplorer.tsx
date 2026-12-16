@@ -20,14 +20,14 @@ function loadMix(o: string) {
   return mixCache.get(key)!;
 }
 function readArea(): Area {
-  try { const a = JSON.parse(localStorage.getItem('eduieum:area') ?? 'null'); return { o: a?.o ?? '', z: a?.z ?? '' }; } catch { return { o: '', z: '' }; }
+  try { const a = JSON.parse(localStorage.getItem('baeusem:area') ?? 'null'); return { o: a?.o ?? '', z: a?.z ?? '' }; } catch { return { o: '', z: '' }; }
 }
 function saveArea(a: Area) {
   try {
-    if (a.o) localStorage.setItem('eduieum:area', JSON.stringify({ o: a.o, z: a.z, d: '' }));
-    else localStorage.removeItem('eduieum:area');
-    window.dispatchEvent(new Event('eduieum:area'));
-    window.dispatchEvent(new Event('eduieum:area-external'));
+    if (a.o) localStorage.setItem('baeusem:area', JSON.stringify({ o: a.o, z: a.z, d: '' }));
+    else localStorage.removeItem('baeusem:area');
+    window.dispatchEvent(new Event('baeusem:area'));
+    window.dispatchEvent(new Event('baeusem:area-external'));
   } catch { /* 저장소 없음 */ }
 }
 /** 마지막으로 고른 지역(학원 찾기 칸과 공유)의 분야·학년대·과목별 학원 수 */
@@ -37,9 +37,9 @@ function useAreaMix() {
   useEffect(() => {
     const sync = () => setArea(readArea());
     sync();
-    window.addEventListener('eduieum:area', sync);
+    window.addEventListener('baeusem:area', sync);
     window.addEventListener('storage', sync);
-    return () => { window.removeEventListener('eduieum:area', sync); window.removeEventListener('storage', sync); };
+    return () => { window.removeEventListener('baeusem:area', sync); window.removeEventListener('storage', sync); };
   }, []);
   useEffect(() => {
     let on = true;
