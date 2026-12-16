@@ -1,0 +1,16 @@
+{
+ "N10-1000002502": {
+  "lat": 36.48459182609647,
+  "lng": 127.25249268191337,
+  "provider": "kakao-place",
+  "precision": "building",
+  "geocodedAt": "2026-11-18T07:33:40+09:00"
+ },
+ "N10-1656": {
+  "lat": 36.48953425947687,
+  "lng": 127.25774512909736,
+  "provider": "kakao-place",
+  "precision": "building",
+  "geocodedAt": "2026-11-18T07:33:40+09:00"
+ }
+}

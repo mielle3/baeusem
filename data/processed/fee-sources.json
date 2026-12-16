@@ -1,0 +1,167 @@
+{
+ "builtFrom": "data/processed/nationwide/academies-2026-11-17.json",
+ "attached": 22026,
+ "sources": [
+  {
+   "pk": "15015298",
+   "offices": [
+    "N10"
+   ],
+   "title": "충청남도교육청_학원 및 교습소 현황_20260630",
+   "page": "https://www.data.go.kr/data/15015298/fileData.do",
+   "asOf": "2026-06-30",
+   "portalUpdated": "2026-09-22",
+   "rows": 37792,
+   "fileAcademies": 3305,
+   "neisHagwon": 3478,
+   "matched": 3129,
+   "unmatched": 176,
+   "tiers": [
+    2514,
+    2,
+    614
+   ]
+  },
+  {
+   "pk": "15016662",
+   "offices": [
+    "D10"
+   ],
+   "title": "대구광역시교육청 학원 및 교습소 현황_20251231",
+   "page": "https://www.data.go.kr/data/15016662/fileData.do",
+   "asOf": "2025-12-31",
+   "portalUpdated": "2026-08-25",
+   "rows": 63693,
+   "fileAcademies": 4808,
+   "neisHagwon": 4810,
+   "matched": 4268,
+   "unmatched": 540,
+   "tiers": [
+    3382,
+    0,
+    886
+   ]
+  },
+  {
+   "pk": "15048352",
+   "offices": [
+    "R10"
+   ],
+   "title": "경상북도교육청_학원 현황_20250917",
+   "page": "https://www.data.go.kr/data/15048352/fileData.do",
+   "asOf": "2025-09-17",
+   "portalUpdated": "2026-09-21",
+   "rows": 31328,
+   "fileAcademies": 3888,
+   "neisHagwon": 3961,
+   "matched": 2962,
+   "unmatched": 926,
+   "tiers": [
+    2875,
+    2,
+    85
+   ]
+  },
+  {
+   "pk": "15053372",
+   "offices": [
+    "P10"
+   ],
+   "title": "전북특별자치도교육청_학원현황_20260630",
+   "page": "https://www.data.go.kr/data/15053372/fileData.do",
+   "asOf": "2026-06-30",
+   "portalUpdated": "2026-08-26",
+   "rows": 36257,
+   "fileAcademies": 3627,
+   "neisHagwon": 3877,
+   "matched": 3483,
+   "unmatched": 144,
+   "tiers": [
+    2793,
+    158,
+    532
+   ]
+  },
+  {
+   "pk": "15106705",
+   "offices": [
+    "K10"
+   ],
+   "title": "강원특별자치도교육청_학원현황_20260401",
+   "page": "https://www.data.go.kr/data/15106705/fileData.do",
+   "asOf": "2026-04-01",
+   "portalUpdated": "2026-08-12",
+   "rows": 60080,
+   "fileAcademies": 2380,
+   "neisHagwon": 2380,
+   "matched": 2193,
+   "unmatched": 187,
+   "tiers": [
+    1362,
+    0,
+    831
+   ]
+  },
+  {
+   "pk": "15126426",
+   "offices": [
+    "H10"
+   ],
+   "title": "울산광역시교육청_학원 및 교습소 종합정보_20251103",
+   "page": "https://www.data.go.kr/data/15126426/fileData.do",
+   "asOf": "2025-11-03",
+   "portalUpdated": "2025-11-05",
+   "rows": 24209,
+   "fileAcademies": 2568,
+   "neisHagwon": 2702,
+   "matched": 2195,
+   "unmatched": 373,
+   "tiers": [
+    1989,
+    0,
+    206
+   ]
+  },
+  {
+   "pk": "15126454",
+   "offices": [
+    "Q10",
+    "F10"
+   ],
+   "title": "전남광주통합특별시교육청_학원교습소현황_20250115",
+   "page": "https://www.data.go.kr/data/15126454/fileData.do",
+   "asOf": "2025-01-15",
+   "portalUpdated": "2026-01-29",
+   "rows": 24219,
+   "fileAcademies": 3412,
+   "neisHagwon": 6438,
+   "matched": 2501,
+   "unmatched": 911,
+   "tiers": [
+    2178,
+    0,
+    323
+   ]
+  },
+  {
+   "pk": "3044494",
+   "offices": [
+    "T10"
+   ],
+   "title": "제주특별자치도교육청_학원현황_20261020",
+   "page": "https://www.data.go.kr/data/3044494/fileData.do",
+   "asOf": "2026-10-20",
+   "portalUpdated": "2026-10-30",
+   "rows": 13534,
+   "fileAcademies": 1297,
+   "neisHagwon": 1313,
+   "matched": 1295,
+   "unmatched": 2,
+   "tiers": [
+    1295,
+    0,
+    0
+   ]
+  }
+ ]
+}

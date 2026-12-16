@@ -1,0 +1,41 @@
+[
+ {
+  "runId": "raw-7b0ed1a8fc211106",
+  "at": "2026-11-16T07:48:06+09:00",
+  "action": "apply",
+  "reasons": [],
+  "rows": 10,
+  "academies": 10,
+  "added": 10,
+  "updated": 0,
+  "missing": 0,
+  "warnings": 0,
+  "errors": []
+ },
+ {
+  "runId": "raw-23b07e3f8c0cfe51",
+  "at": "2026-11-16T09:14:05+09:00",
+  "action": "apply",
+  "reasons": [],
+  "rows": 95,
+  "academies": 95,
+  "added": 85,
+  "updated": 10,
+  "missing": 0,
+  "warnings": 0,
+  "errors": []
+ },
+ {
+  "runId": "raw-23b07e3f8c0cfe51",
+  "at": "2026-11-16T09:17:05+09:00",
+  "action": "apply",
+  "reasons": [],
+  "rows": 95,
+  "academies": 95,
+  "added": 0,
+  "updated": 77,
+  "missing": 0,
+  "warnings": 0,
+  "errors": []
+ }
+]

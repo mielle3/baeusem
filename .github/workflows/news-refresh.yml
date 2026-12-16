@@ -1,0 +1,23 @@
+# 배우셈 교육 소식: 구글 뉴스 목록을 1시간마다 받아 baeusem-news Pages 프로젝트에 올린다.
+# (구글 뉴스는 Cloudflare 서버 요청을 막아서, 운영 중 /api/news 는 이 목록을 합쳐 보여 준다)
+# 예약 실행은 기본 브랜치(main)에서 동작한다.
+# 필요한 비밀값(Settings → Secrets and variables → Actions): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+name: news refresh
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch: {}
+concurrency: { group: news-refresh, cancel-in-progress: true }
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsx scripts/fetch-news.ts --publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

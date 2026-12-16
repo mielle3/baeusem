@@ -1,0 +1,27 @@
+# 배우셈 사이트 배포: 이 갈래(site)에 만들어진 사이트 파일이 올라오면 Cloudflare Pages(baeusem)에 그대로 배포한다.
+# 사이트 파일은 작업 환경에서 만든 결과물(out). 함수(functions/)도 함께 배포된다.
+name: deploy site
+on:
+  push:
+    branches: [site]
+  workflow_dispatch: {}
+concurrency: { group: deploy-site, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Cloudflare Pages 배포
+        env:
+          CF_RAW: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          t="$CF_RAW"
+          if [[ "$t" =~ Bearer[[:space:]]+([A-Za-z0-9_-]{20,}) ]]; then t="${BASH_REMATCH[1]}"; fi
+          t="$(printf '%s' "$t" | tr -d "[:space:]\"'")"
+          echo "::add-mask::$t"
+          mkdir -p /tmp/site && rsync -a --exclude .git --exclude .github --exclude functions --exclude lib ./ /tmp/site/
+          CLOUDFLARE_API_TOKEN="$t" CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CF_ACC" | tr -d '[:space:]')" WRANGLER_SEND_METRICS=false npx -y wrangler@4 pages deploy /tmp/site --project-name baeusem --branch main --commit-dirty=true

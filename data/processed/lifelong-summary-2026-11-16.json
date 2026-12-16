@@ -1,0 +1,152 @@
+{
+ "date": "2026-11-16",
+ "fetchedAt": "2026-11-16T10:16:35+09:00",
+ "sourceTotal": 29637,
+ "source": "공공데이터포털 전국평생학습강좌표준데이터 (교육부 소관, 지방자치단체·교육청 제공)",
+ "page": "https://www.data.go.kr/data/15013110/standard.do",
+ "today": "2026-11-16",
+ "note": "대상 묶음과 분야는 원문 글자로 추정한 값입니다. 강좌 고유번호가 원천에 없습니다.",
+ "figures": {
+  "total": 29619,
+  "current": 6297,
+  "recruiting": 799,
+  "free": 14904,
+  "freeCurrent": 2170,
+  "online": 2589,
+  "providers": 354,
+  "byAudience": {
+   "elementary": 3131,
+   "disability": 1033,
+   "adult": 13972,
+   "senior": 2732,
+   "teen": 2128,
+   "parent": 864,
+   "preschool": 825,
+   "multicultural": 829,
+   "everyone": 12749,
+   "young_adult": 2366
+  },
+  "byAudienceCurrent": {
+   "disability": 89,
+   "adult": 2304,
+   "everyone": 4189,
+   "preschool": 51,
+   "senior": 389,
+   "elementary": 304,
+   "young_adult": 410,
+   "parent": 103,
+   "teen": 227,
+   "multicultural": 45
+  },
+  "byField": {
+   "liberal": 7057,
+   "arts": 15318,
+   "unknown": 3253,
+   "literacy": 535,
+   "civic": 651,
+   "vocational": 2757,
+   "academic": 48
+  },
+  "referenceRange": [
+   "2017-05-16",
+   "2026-10-30"
+  ]
+ },
+ "regions": [
+  {
+   "region": "서울",
+   "count": 2203,
+   "current": 407
+  },
+  {
+   "region": "부산",
+   "count": 1292,
+   "current": 348
+  },
+  {
+   "region": "대구",
+   "count": 2904,
+   "current": 481
+  },
+  {
+   "region": "인천",
+   "count": 2014,
+   "current": 173
+  },
+  {
+   "region": "광주",
+   "count": 1013,
+   "current": 111
+  },
+  {
+   "region": "대전",
+   "count": 581,
+   "current": 293
+  },
+  {
+   "region": "울산",
+   "count": 156,
+   "current": 56
+  },
+  {
+   "region": "세종",
+   "count": 70,
+   "current": 0
+  },
+  {
+   "region": "경기",
+   "count": 6402,
+   "current": 1317
+  },
+  {
+   "region": "강원",
+   "count": 1387,
+   "current": 200
+  },
+  {
+   "region": "충북",
+   "count": 910,
+   "current": 242
+  },
+  {
+   "region": "충남",
+   "count": 1165,
+   "current": 226
+  },
+  {
+   "region": "전북",
+   "count": 2041,
+   "current": 361
+  },
+  {
+   "region": "전남",
+   "count": 1256,
+   "current": 27
+  },
+  {
+   "region": "전남광주",
+   "count": 1197,
+   "current": 515
+  },
+  {
+   "region": "경북",
+   "count": 1437,
+   "current": 704
+  },
+  {
+   "region": "경남",
+   "count": 2654,
+   "current": 827
+  },
+  {
+   "region": "제주",
+   "count": 897,
+   "current": 9
+  },
+  {
+   "region": "온라인·주소 없음",
+   "count": 40,
+   "current": 0
+  }
+ ]
+}

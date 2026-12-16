@@ -1,0 +1,282 @@
+{
+ "date": "2026-11-16",
+ "generatedAt": "2026-11-16T11:46:43+09:00",
+ "source": "NEIS 교육정보 개방포털 학원교습소정보(acaInsTiInfo), 인증키 수집",
+ "realm": "입시.검정 및 보습",
+ "normalizationVersion": 1,
+ "officesCollected": 17,
+ "officesMissing": [],
+ "totals": {
+  "sourceTotal": 77973,
+  "rows": 77973,
+  "academies": 77973,
+  "courses": 100507,
+  "coursesWithAmount": 100233,
+  "academiesWithAmount": 16129,
+  "courseAmountRatePct": 99.7,
+  "academyAmountRatePct": 20.7,
+  "parseWarnings": 0
+ },
+ "notes": [
+  "sourceTotal = 각 교육청 응답의 list_total_count (원천 보고 건수).",
+  "rows = 실제 받은 행 수, academies = 교육청코드-지정번호로 중복 제거한 학원 수 (한 학원이 과정별 여러 행).",
+  "금액 공개율 = 교습비 원문에서 금액을 읽어 낸 과정 비율. 기간 단위·총교습시간은 원천에 없어 비교 가능성은 별도."
+ ],
+ "perOffice": [
+  {
+   "office": "B10",
+   "name": "서울",
+   "sourceTotal": 14141,
+   "rows": 14141,
+   "academies": 14141,
+   "complete": true,
+   "courses": 23190,
+   "coursesWithAmount": 23132,
+   "academiesWithAmount": 3472,
+   "status": {
+    "개원": 14141
+   },
+   "fetchedAt": "2026-11-16T11:43:44+09:00"
+  },
+  {
+   "office": "C10",
+   "name": "부산",
+   "sourceTotal": 4929,
+   "rows": 4929,
+   "academies": 4929,
+   "complete": true,
+   "courses": 7311,
+   "coursesWithAmount": 7289,
+   "academiesWithAmount": 1269,
+   "status": {
+    "개원": 4929
+   },
+   "fetchedAt": "2026-11-16T11:44:11+09:00"
+  },
+  {
+   "office": "D10",
+   "name": "대구",
+   "sourceTotal": 4856,
+   "rows": 4856,
+   "academies": 4856,
+   "complete": true,
+   "courses": 11547,
+   "coursesWithAmount": 11515,
+   "academiesWithAmount": 1651,
+   "status": {
+    "개원": 4856
+   },
+   "fetchedAt": "2026-11-16T11:44:24+09:00"
+  },
+  {
+   "office": "E10",
+   "name": "인천",
+   "sourceTotal": 4117,
+   "rows": 4117,
+   "academies": 4117,
+   "complete": true,
+   "courses": 5060,
+   "coursesWithAmount": 5057,
+   "academiesWithAmount": 714,
+   "status": {
+    "개원": 4117
+   },
+   "fetchedAt": "2026-11-16T11:44:35+09:00"
+  },
+  {
+   "office": "F10",
+   "name": "광주",
+   "sourceTotal": 2944,
+   "rows": 2944,
+   "academies": 2944,
+   "complete": true,
+   "courses": 2562,
+   "coursesWithAmount": 2562,
+   "academiesWithAmount": 478,
+   "status": {
+    "개원": 2944
+   },
+   "fetchedAt": "2026-11-16T11:44:47+09:00"
+  },
+  {
+   "office": "G10",
+   "name": "대전",
+   "sourceTotal": 2076,
+   "rows": 2076,
+   "academies": 2076,
+   "complete": true,
+   "courses": 2603,
+   "coursesWithAmount": 2595,
+   "academiesWithAmount": 451,
+   "status": {
+    "개원": 2076
+   },
+   "fetchedAt": "2026-11-16T11:44:56+09:00"
+  },
+  {
+   "office": "H10",
+   "name": "울산",
+   "sourceTotal": 2011,
+   "rows": 2011,
+   "academies": 2011,
+   "complete": true,
+   "courses": 2757,
+   "coursesWithAmount": 2756,
+   "academiesWithAmount": 456,
+   "status": {
+    "개원": 2011
+   },
+   "fetchedAt": "2026-11-16T11:45:03+09:00"
+  },
+  {
+   "office": "I10",
+   "name": "세종",
+   "sourceTotal": 944,
+   "rows": 944,
+   "academies": 944,
+   "complete": true,
+   "courses": 1107,
+   "coursesWithAmount": 1102,
+   "academiesWithAmount": 134,
+   "status": {
+    "개원": 944
+   },
+   "fetchedAt": "2026-11-16T11:45:09+09:00"
+  },
+  {
+   "office": "J10",
+   "name": "경기",
+   "sourceTotal": 22704,
+   "rows": 22704,
+   "academies": 22704,
+   "complete": true,
+   "courses": 25110,
+   "coursesWithAmount": 25025,
+   "academiesWithAmount": 4051,
+   "status": {
+    "개원": 22704
+   },
+   "fetchedAt": "2026-11-16T11:45:12+09:00"
+  },
+  {
+   "office": "K10",
+   "name": "강원",
+   "sourceTotal": 1709,
+   "rows": 1709,
+   "academies": 1709,
+   "complete": true,
+   "courses": 1744,
+   "coursesWithAmount": 1743,
+   "academiesWithAmount": 325,
+   "status": {
+    "개원": 1709
+   },
+   "fetchedAt": "2026-11-16T11:45:46+09:00"
+  },
+  {
+   "office": "M10",
+   "name": "충북",
+   "sourceTotal": 1798,
+   "rows": 1798,
+   "academies": 1798,
+   "complete": true,
+   "courses": 2087,
+   "coursesWithAmount": 2087,
+   "academiesWithAmount": 365,
+   "status": {
+    "개원": 1798
+   },
+   "fetchedAt": "2026-11-16T11:45:53+09:00"
+  },
+  {
+   "office": "N10",
+   "name": "충남",
+   "sourceTotal": 2208,
+   "rows": 2208,
+   "academies": 2208,
+   "complete": true,
+   "courses": 1469,
+   "coursesWithAmount": 1469,
+   "academiesWithAmount": 286,
+   "status": {
+    "개원": 2208
+   },
+   "fetchedAt": "2026-11-16T11:45:58+09:00"
+  },
+  {
+   "office": "P10",
+   "name": "전북",
+   "sourceTotal": 2443,
+   "rows": 2443,
+   "academies": 2443,
+   "complete": true,
+   "courses": 1292,
+   "coursesWithAmount": 1286,
+   "academiesWithAmount": 264,
+   "status": {
+    "개원": 2443
+   },
+   "fetchedAt": "2026-11-16T11:46:05+09:00"
+  },
+  {
+   "office": "Q10",
+   "name": "전남",
+   "sourceTotal": 1895,
+   "rows": 1895,
+   "academies": 1895,
+   "complete": true,
+   "courses": 1204,
+   "coursesWithAmount": 1204,
+   "academiesWithAmount": 263,
+   "status": {
+    "개원": 1895
+   },
+   "fetchedAt": "2026-11-16T11:46:12+09:00"
+  },
+  {
+   "office": "R10",
+   "name": "경북",
+   "sourceTotal": 3301,
+   "rows": 3301,
+   "academies": 3301,
+   "complete": true,
+   "courses": 3687,
+   "coursesWithAmount": 3648,
+   "academiesWithAmount": 721,
+   "status": {
+    "개원": 3301
+   },
+   "fetchedAt": "2026-11-16T11:46:18+09:00"
+  },
+  {
+   "office": "S10",
+   "name": "경남",
+   "sourceTotal": 4953,
+   "rows": 4953,
+   "academies": 4953,
+   "complete": true,
+   "courses": 6969,
+   "coursesWithAmount": 6969,
+   "academiesWithAmount": 1065,
+   "status": {
+    "개원": 4953
+   },
+   "fetchedAt": "2026-11-16T11:46:27+09:00"
+  },
+  {
+   "office": "T10",
+   "name": "제주",
+   "sourceTotal": 944,
+   "rows": 944,
+   "academies": 944,
+   "complete": true,
+   "courses": 808,
+   "coursesWithAmount": 794,
+   "academiesWithAmount": 164,
+   "status": {
+    "개원": 944
+   },
+   "fetchedAt": "2026-11-16T11:46:39+09:00"
+  }
+ ]
+}

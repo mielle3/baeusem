@@ -1,0 +1,608 @@
+{
+ "univ": {
+  "7": {
+   "src": "/assets/img/univ/7.jpg",
+   "kind": "photo",
+   "alt": "경상국립대학교 사진",
+   "credit": "GNU",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%95%84%ED%8C%9D%EB%82%98%EB%AC%B4%EC%99%80_%EC%96%B4%EC%9A%B8%EB%A6%B0_%EC%BA%A0%ED%8D%BC%EC%8A%A4.jpg",
+   "via": "위키미디어 공용"
+  },
+  "12": {
+   "src": "/assets/img/univ/12.jpg",
+   "kind": "photo",
+   "alt": "국립목포해양대학교 사진",
+   "credit": "Ubigis This photo was taken with Samsung Galaxy Note 5",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EB%A6%BD%EB%AA%A9%ED%8F%AC%ED%95%B4%EC%96%91%EB%8C%80_%EB%B3%B8%EA%B4%80.jpg",
+   "via": "위키미디어 공용"
+  },
+  "13": {
+   "src": "/assets/img/univ/13.jpg",
+   "kind": "photo",
+   "alt": "국립부경대학교 사진",
+   "credit": "Hansol Jeong",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pukyong_Natl_Univ_by_Ficell_003.jpg",
+   "via": "위키미디어 공용"
+  },
+  "14": {
+   "src": "/assets/img/univ/14.jpg",
+   "kind": "logo",
+   "alt": "부산대학교 로고",
+   "credit": "Pusan National University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pusan_national_university_logotype.svg",
+   "via": "위키미디어 공용"
+  },
+  "19": {
+   "src": "/assets/img/univ/19.jpg",
+   "kind": "logo",
+   "alt": "서울대학교 로고",
+   "credit": "Original raster image was excerpted from the source file, as specified above. Vectorized by the user User:Nudimmud .",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul_national_university_logotype.svg",
+   "via": "위키미디어 공용"
+  },
+  "20": {
+   "src": "/assets/img/univ/20.jpg",
+   "kind": "photo",
+   "alt": "국립순천대학교 사진",
+   "credit": "hyolee2",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suncheon_National_University.JPG",
+   "via": "위키미디어 공용"
+  },
+  "23": {
+   "src": "/assets/img/univ/23.jpg",
+   "kind": "logo",
+   "alt": "전남대학교 로고",
+   "credit": "Chonnam National University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chonnam_National_University_sygnature.jpg",
+   "via": "위키미디어 공용"
+  },
+  "24": {
+   "src": "/assets/img/univ/24.jpg",
+   "kind": "logo",
+   "alt": "전남대학교 로고",
+   "credit": "Chonnam National University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chonnam_National_University_sygnature.jpg",
+   "via": "위키미디어 공용"
+  },
+  "30": {
+   "src": "/assets/img/univ/30.jpg",
+   "kind": "photo",
+   "alt": "충북대학교 사진",
+   "credit": "kykoh",
+   "license": "CC BY 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChungBuk_National_Univ.jpg",
+   "via": "위키미디어 공용"
+  },
+  "31": {
+   "src": "/assets/img/univ/31.jpg",
+   "kind": "photo",
+   "alt": "한국교원대학교 사진",
+   "credit": "Clean&amp;Clear at Korean Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KNUE_campus.JPG",
+   "via": "위키미디어 공용"
+  },
+  "32": {
+   "src": "/assets/img/univ/32.jpg",
+   "kind": "photo",
+   "alt": "한국체육대학교 사진",
+   "credit": "Pectus Solentis",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%ED%95%9C%EC%B2%B4%EB%8C%80_%EC%95%BC%EA%B2%BD_02.jpg",
+   "via": "위키미디어 공용"
+  },
+  "34": {
+   "src": "/assets/img/univ/34.jpg",
+   "kind": "photo",
+   "alt": "국립한국교통대학교 사진",
+   "credit": "Knutpr",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knut20140725_155000.jpg",
+   "via": "위키미디어 공용"
+  },
+  "36": {
+   "src": "/assets/img/univ/36.jpg",
+   "kind": "photo",
+   "alt": "서울과학기술대학교 사진",
+   "credit": "A123321",
+   "license": "CC BY 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoultech.jpg",
+   "via": "위키미디어 공용"
+  },
+  "51": {
+   "src": "/assets/img/univ/51.jpg",
+   "kind": "photo",
+   "alt": "강남대학교 사진",
+   "credit": "revi",
+   "license": "CC BY 2.0 kr",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B0%95%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90_001.jpg",
+   "via": "위키미디어 공용"
+  },
+  "52": {
+   "src": "/assets/img/univ/52.jpg",
+   "kind": "photo",
+   "alt": "건국대학교 사진",
+   "credit": "Marcopolis at en.wikipedia",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Konkuk05.jpg",
+   "via": "위키미디어 공용"
+  },
+  "53": {
+   "src": "/assets/img/univ/53.jpg",
+   "kind": "logo",
+   "alt": "건국대학교(글로컬) 로고",
+   "credit": "Konkuk University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Konkuk_University_logotype.png",
+   "via": "위키미디어 공용"
+  },
+  "54": {
+   "src": "/assets/img/univ/54.jpg",
+   "kind": "photo",
+   "alt": "건양대학교 사진",
+   "credit": "Kdammers ( talk )",
+   "license": "GFDL",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KYU_-GCC_Bdg.jpg",
+   "via": "위키미디어 공용"
+  },
+  "58": {
+   "src": "/assets/img/univ/58.jpg",
+   "kind": "logo",
+   "alt": "경기대학교 로고",
+   "credit": "경기대학교",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_Kyonggi_University.svg",
+   "via": "위키미디어 공용"
+  },
+  "59": {
+   "src": "/assets/img/univ/59.jpg",
+   "kind": "photo",
+   "alt": "경남대학교 사진",
+   "credit": "hyolee2",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kyungnam_Univetsity_2.JPG",
+   "via": "위키미디어 공용"
+  },
+  "62": {
+   "src": "/assets/img/univ/62.jpg",
+   "kind": "photo",
+   "alt": "경성대학교 사진",
+   "credit": "Hansol Jeong",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kyungsung_Univ_by_Ficell_005.jpg",
+   "via": "위키미디어 공용"
+  },
+  "63": {
+   "src": "/assets/img/univ/63.jpg",
+   "kind": "photo",
+   "alt": "가천대학교 사진",
+   "credit": "Jocelyndurrey",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B0%80%EC%B2%9C%EB%8C%80%ED%95%99%EA%B5%90(1).jpg",
+   "via": "위키미디어 공용"
+  },
+  "66": {
+   "src": "/assets/img/univ/66.jpg",
+   "kind": "photo",
+   "alt": "경희대학교 사진",
+   "credit": "Kys951",
+   "license": "CC BY 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kyung_Hee_Univ._Administration_Building(Seoul_Campus).JPG",
+   "via": "위키미디어 공용"
+  },
+  "69": {
+   "src": "/assets/img/univ/69.jpg",
+   "kind": "logo",
+   "alt": "고려대학교 로고",
+   "credit": "Korea University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea_University_logotype_(English_version).svg",
+   "via": "위키미디어 공용"
+  },
+  "70": {
+   "src": "/assets/img/univ/70.jpg",
+   "kind": "logo",
+   "alt": "고려대학교(세종) 로고",
+   "credit": "Korea University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea_University_logotype_(English_version).svg",
+   "via": "위키미디어 공용"
+  },
+  "71": {
+   "src": "/assets/img/univ/71.jpg",
+   "kind": "photo",
+   "alt": "고신대학교 사진",
+   "credit": "LittleT889",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kosin_University.jpg",
+   "via": "위키미디어 공용"
+  },
+  "72": {
+   "src": "/assets/img/univ/72.jpg",
+   "kind": "photo",
+   "alt": "가톨릭관동대학교 사진",
+   "credit": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+   "license": "CC BY-SA 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea_Special_Olympics_27_(8382984068).jpg",
+   "via": "위키미디어 공용"
+  },
+  "95": {
+   "src": "/assets/img/univ/95.jpg",
+   "kind": "photo",
+   "alt": "대전대학교 사진",
+   "credit": "Exj",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daejeon_University_07_Jisan_Library.jpg",
+   "via": "위키미디어 공용"
+  },
+  "97": {
+   "src": "/assets/img/univ/97.jpg",
+   "kind": "photo",
+   "alt": "대진대학교 사진",
+   "credit": "Aspere",
+   "license": "CC0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:250207_%EB%8C%80%EC%A7%84%EB%8C%80%ED%95%99%EA%B5%90_%EB%8C%80%EB%AC%B8_(%E5%85%A7).jpg",
+   "via": "위키미디어 공용"
+  },
+  "99": {
+   "src": "/assets/img/univ/99.jpg",
+   "kind": "photo",
+   "alt": "덕성여자대학교 사진",
+   "credit": "위키미디어 공용 기여자",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duksung_Women%27s_University.jpg",
+   "via": "위키미디어 공용"
+  },
+  "100": {
+   "src": "/assets/img/univ/100.jpg",
+   "kind": "photo",
+   "alt": "동국대학교 사진",
+   "credit": "DONGGUK UNIVERSITY",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:DONGGUK_UNIVERSITY_%EB%8F%99%EA%B5%AD%EA%B4%80.jpg",
+   "via": "위키미디어 공용"
+  },
+  "105": {
+   "src": "/assets/img/univ/105.jpg",
+   "kind": "photo",
+   "alt": "동아대학교 사진",
+   "credit": "hyolee2",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dong-A_Univ_Bumin_Campus.JPG",
+   "via": "위키미디어 공용"
+  },
+  "107": {
+   "src": "/assets/img/univ/107.jpg",
+   "kind": "photo",
+   "alt": "동의대학교 사진",
+   "credit": "Deupr",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EB%8F%99%EC%9D%98%EB%8C%80%ED%95%99%EA%B5%90_%EA%B1%B4%ED%95%99%EC%9D%B4%EB%85%90%EB%B9%84.jpg",
+   "via": "위키미디어 공용"
+  },
+  "109": {
+   "src": "/assets/img/univ/109.jpg",
+   "kind": "logo",
+   "alt": "명지대학교 로고",
+   "credit": "MYONGJI UNIVERSITY",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myongji_university_logo.gif",
+   "via": "위키미디어 공용"
+  },
+  "111": {
+   "src": "/assets/img/univ/111.jpg",
+   "kind": "logo",
+   "alt": "명지대학교 로고",
+   "credit": "MYONGJI UNIVERSITY",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myongji_university_logo.gif",
+   "via": "위키미디어 공용"
+  },
+  "115": {
+   "src": "/assets/img/univ/115.jpg",
+   "kind": "photo",
+   "alt": "부산외국어대학교 사진",
+   "credit": "Donggeon",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BUFS.jpg",
+   "via": "위키미디어 공용"
+  },
+  "119": {
+   "src": "/assets/img/univ/119.jpg",
+   "kind": "photo",
+   "alt": "상지대학교 사진",
+   "credit": "상지대",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%83%81%EC%A7%80%EB%8C%80%ED%95%99%EA%B5%90_%EB%B3%B8%EA%B4%80_%EC%82%AC%EC%A7%84.jpg",
+   "via": "위키미디어 공용"
+  },
+  "120": {
+   "src": "/assets/img/univ/120.jpg",
+   "kind": "logo",
+   "alt": "서강대학교 로고",
+   "credit": "Sogang University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sogang_University_-_logotype_(en).svg",
+   "via": "위키미디어 공용"
+  },
+  "126": {
+   "src": "/assets/img/univ/126.jpg",
+   "kind": "photo",
+   "alt": "서울여자대학교 사진",
+   "credit": "Nesnad",
+   "license": "CC BY 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SWU_bahrom_education_buildings.jpg",
+   "via": "위키미디어 공용"
+  },
+  "131": {
+   "src": "/assets/img/univ/131.jpg",
+   "kind": "photo",
+   "alt": "성결대학교 사진",
+   "credit": "sungkyul university",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%84%B1%EA%B2%B0%EB%8C%80%ED%95%99%EC%88%A0%EC%A0%95%EB%B3%B4%EA%B4%80.png",
+   "via": "위키미디어 공용"
+  },
+  "133": {
+   "src": "/assets/img/univ/133.jpg",
+   "kind": "logo",
+   "alt": "성균관대학교 로고",
+   "credit": "Sungkyunkwan University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sungkyunkwan_University_-_logotype_(ko%2Ben).svg",
+   "via": "위키미디어 공용"
+  },
+  "142": {
+   "src": "/assets/img/univ/142.jpg",
+   "kind": "photo",
+   "alt": "순천향대학교 사진",
+   "credit": "Moodeapo",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EA%B5%90.jpg",
+   "via": "위키미디어 공용"
+  },
+  "143": {
+   "src": "/assets/img/univ/143.jpg",
+   "kind": "photo",
+   "alt": "숭실대학교 사진",
+   "credit": "JeongAhn",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SoongsilMainEnt070708.jpg",
+   "via": "위키미디어 공용"
+  },
+  "146": {
+   "src": "/assets/img/univ/146.jpg",
+   "kind": "photo",
+   "alt": "아주대학교 사진",
+   "credit": "Yeoncc at English Wikipedia",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:0-campus-sm-Ajou.jpg",
+   "via": "위키미디어 공용"
+  },
+  "147": {
+   "src": "/assets/img/univ/147.jpg",
+   "kind": "photo",
+   "alt": "안양대학교 사진",
+   "credit": "칼빈500",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anyang_University(AMJ).jpg",
+   "via": "위키미디어 공용"
+  },
+  "149": {
+   "src": "/assets/img/univ/149.jpg",
+   "kind": "photo",
+   "alt": "연세대학교 사진",
+   "credit": "콩가루",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yeonsei_university_2011_(16).JPG",
+   "via": "위키미디어 공용"
+  },
+  "151": {
+   "src": "/assets/img/univ/151.jpg",
+   "kind": "photo",
+   "alt": "영남대학교 사진",
+   "credit": "Nuvan ( talk )",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yeungnam_University_Central_Library.jpg",
+   "via": "위키미디어 공용"
+  },
+  "154": {
+   "src": "/assets/img/univ/154.jpg",
+   "kind": "photo",
+   "alt": "유원대학교 사진",
+   "credit": "Dittwjfsdgkvkdjg",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YD-U1.jpg",
+   "via": "위키미디어 공용"
+  },
+  "159": {
+   "src": "/assets/img/univ/159.jpg",
+   "kind": "photo",
+   "alt": "원광대학교 사진",
+   "credit": "Cec1218 ( talk )",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:WKU_Colonnade.JPG",
+   "via": "위키미디어 공용"
+  },
+  "163": {
+   "src": "/assets/img/univ/163.jpg",
+   "kind": "photo",
+   "alt": "이화여자대학교 사진",
+   "credit": "Iamin22",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EC%9D%B4%ED%99%94%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90_%EB%8C%80%EA%B0%95%EB%8B%B9.jpg",
+   "via": "위키미디어 공용"
+  },
+  "172": {
+   "src": "/assets/img/univ/172.jpg",
+   "kind": "photo",
+   "alt": "조선대학교 사진",
+   "credit": "Pioneerhj",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chosun_University_Main_Building_2.jpg",
+   "via": "위키미디어 공용"
+  },
+  "174": {
+   "src": "/assets/img/univ/174.jpg",
+   "kind": "logo",
+   "alt": "중앙대학교 로고",
+   "credit": "중앙대학교",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Logo_of_Chung-Ang_University.svg",
+   "via": "위키미디어 공용"
+  },
+  "175": {
+   "src": "/assets/img/univ/175.jpg",
+   "kind": "photo",
+   "alt": "중앙대학교 사진",
+   "credit": "Chunganguniversity",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:CAU_Main_Gate.jpg",
+   "via": "위키미디어 공용"
+  },
+  "188": {
+   "src": "/assets/img/univ/188.jpg",
+   "kind": "logo",
+   "alt": "포항공과대학교 로고",
+   "credit": "Pohang University of Science and Technology",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Postech_Logotype.svg",
+   "via": "위키미디어 공용"
+  },
+  "191": {
+   "src": "/assets/img/univ/191.jpg",
+   "kind": "photo",
+   "alt": "한국성서대학교 사진",
+   "credit": "Bigsmile20",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_Bible_University.jpg",
+   "via": "위키미디어 공용"
+  },
+  "192": {
+   "src": "/assets/img/univ/192.jpg",
+   "kind": "photo",
+   "alt": "한국외국어대학교 사진",
+   "credit": "Mylostworld",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hufs-main.jpg",
+   "via": "위키미디어 공용"
+  },
+  "196": {
+   "src": "/assets/img/univ/196.jpg",
+   "kind": "photo",
+   "alt": "한동대학교 사진",
+   "credit": "Suyeon89",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:CAMPUS-HGU.jpg",
+   "via": "위키미디어 공용"
+  },
+  "212": {
+   "src": "/assets/img/univ/212.jpg",
+   "kind": "logo",
+   "alt": "홍익대학교 로고",
+   "credit": "Hongik University",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongik_University.svg",
+   "via": "위키미디어 공용"
+  },
+  "240": {
+   "src": "/assets/img/univ/240.jpg",
+   "kind": "photo",
+   "alt": "우송대학교 사진",
+   "credit": "*Youngjin",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Woosong_University_West_Campus_20190608_A01.jpg",
+   "via": "위키미디어 공용"
+  },
+  "241": {
+   "src": "/assets/img/univ/241.jpg",
+   "kind": "photo",
+   "alt": "김천대학교 사진",
+   "credit": "Bucksup",
+   "license": "CC BY 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gimcheon-university-gate.jpg",
+   "via": "위키미디어 공용"
+  },
+  "250": {
+   "src": "/assets/img/univ/250.jpg",
+   "kind": "logo",
+   "alt": "울산과학기술원 로고",
+   "credit": "Saldagacello",
+   "license": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unist_logo.png",
+   "via": "위키미디어 공용"
+  },
+  "253": {
+   "src": "/assets/img/univ/253.jpg",
+   "kind": "photo",
+   "alt": "대구교육대학교 사진",
+   "credit": "Taken by User:Visviva and released into the public domain.",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daegu_DNUE_library.jpg",
+   "via": "위키미디어 공용"
+  },
+  "262": {
+   "src": "/assets/img/univ/262.jpg",
+   "kind": "photo",
+   "alt": "춘천교육대학교 사진",
+   "credit": "최광모 (Choe Kwangmo)",
+   "license": "CC0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20180525%EC%B6%98%EC%B2%9C%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90.jpg",
+   "via": "위키미디어 공용"
+  },
+  "273": {
+   "src": "/assets/img/univ/273.jpg",
+   "kind": "photo",
+   "alt": "한국방송통신대학교 사진",
+   "credit": "User:IRTC1015",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea_National_Open_University-Incheon_Regional_Campus.jpg",
+   "via": "위키미디어 공용"
+  },
+  "331": {
+   "src": "/assets/img/univ/331.jpg",
+   "kind": "photo",
+   "alt": "한양사이버대학교 사진",
+   "credit": "Piotrus",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanyang_Cyber_University.jpg",
+   "via": "위키미디어 공용"
+  },
+  "374": {
+   "src": "/assets/img/univ/374.jpg",
+   "kind": "photo",
+   "alt": "한국과학기술원 사진",
+   "credit": "Original uploader was Dr.aleks at en.wikipedia",
+   "license": "CC BY 2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KAIST-Symbol-01.jpg",
+   "via": "위키미디어 공용"
+  },
+  "383": {
+   "src": "/assets/img/univ/383.jpg",
+   "kind": "photo",
+   "alt": "한국예술종합학교 사진",
+   "credit": "Korea National University of Arts",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karts.gif",
+   "via": "위키미디어 공용"
+  },
+  "2660": {
+   "src": "/assets/img/univ/2660.jpg",
+   "kind": "photo",
+   "alt": "인천대학교 사진",
+   "credit": "Dailyblue",
+   "license": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Univ_of_incheon_MainBuild1_Dailyblue.jpg",
+   "via": "위키미디어 공용"
+  }
+ },
+ "academy": {}
+}

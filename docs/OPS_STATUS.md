@@ -1,0 +1,45 @@
+# 운영 등록 현황 — 배우셈 (baeusem.com)
+
+2026-11-18 사이트 이름을 에듀이음 → 배우셈으로 바꾸고 **새 Cloudflare 계정에서 새로 시작**한다.
+eduieum.com 과 기존 계정은 손대지 않는다 (이름 변경 전 배포본으로 되돌려 둠, 연결·이동 없음).
+
+**호규상에게 할 일을 적기 전에 이 표부터 본다. 여기 '완료'인 것은 다시 부탁하지 않는다**(2026-12-15 호규상 "잘 알면서 또 하라는 건 왜 그러는거야? 기억을 못해?" — 이미 끝난 사이트맵 제출·문의 메일 확인을 다시 부탁함). 사이트맵은 주소(sitemap.xml)가 같으면 내용이 늘어도 다시 제출하지 않는다(검색엔진이 다시 읽어 감).
+
+**새 세션·모바일에서 이어서 할 때는 `docs/RESUME.md` 부터.** 큰 자료는 `data-snapshot` 갈래에 있다(`bash scripts/restore-data.sh`).
+
+| 항목 | 상태 |
+|---|---|
+| 도메인 baeusem.com | 가비아에서 구입, 네임서버 → 새 Cloudflare 계정(molly·nash) 연결 완료. CNAME @·www → baeusem.pages.dev, **DNS only** (2026-11-18) |
+| Cloudflare Pages | 새 계정(6fc5a41e…)에 `baeusem`(사이트)·`baeusem-news`(구글 뉴스) 생성·배포 완료. baeusem.com·www 연결 완료 |
+| 배포 방식 | `bash preview/release.sh` → 배포 전용 갈래 `site` 에 결과물 push → GitHub Actions `deploy site` 가 Pages 에 업로드 (작업 환경에서 직접 업로드는 토큰 덮어쓰기로 막힘) |
+| GitHub 저장소 | mielle3/eduieum (Private) — 비밀값 CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID 새 계정 값으로 교체 완료 (2026-11-18) |
+| 통계 | Cloudflare Web Analytics(새 계정, JS Snippet 방식) + 구글 애널리틱스 속성 "배우셈"(구글 태그 GTM-M6CTQZ5J) 연결 완료 (2026-11-18). 운영자 기기는 https://baeusem.com/?notrack=1 로 제외 |
+| 검색 등록 | **완료, 다시 부탁하지 않음.** 2026-12-15 사이트맵을 묶음 목록으로 바꿈(같은 주소 sitemap.xml, 559쪽+학원 138,425곳) — 호규상이 서치어드바이저 재제출도 이미 함. 네이버(메타 태그, 사이트맵·RSS·수집 요청) · 구글(도메인 속성 Cloudflare 확인, 사이트맵 성공 401개) · 다음(robots PIN, 문서·RSS·사이트맵 수집 요청) 완료 (2026-11-19). 다음 웹마스터도구는 사이트 주소+PIN 로그인 방식 |
+| 구글 드라이브 동기화 | 새 구글 클라우드 프로젝트 `baeusem`: Drive API·동의 화면(배우셈, 프로덕션)·웹 클라이언트(baeusem.com·www) 완료, 사이트 반영 (2026-11-18) |
+| 애드센스 | 게시자 ca-pub-6258291609365399 — 메타 태그·ads.txt 반영 (2026-11-19). 검토 요청 후 승인 대기. 광고 표시는 승인 뒤 ADS_ENABLED=true |
+| 배경 질감 이미지 | 운영자 본인 디자인 |
+
+내부 저장 이름(eduieum:…, eduieum-records.json)은 바꾸지 않는다 — 바꾸면 기존 기록을 못 찾는다.
+
+## 문의 메일 (2026-11-19 완료, 다시 확인을 부탁하지 않음)
+- Cloudflare(새 계정) baeusem.com → Email Routing 사용: `contact@baeusem.com` → 운영자 Gmail로 전달 (규칙 Active, 받을 주소 Verified). Catch-all은 꺼 둠(Drop, Disabled).
+- 정정 요청 (2026-12-15): 학원·대학 상세 「정보가 다르면 정정 요청」 → 그 자리 입력칸 → POST /api/correction(functions/api/correction.ts) → 운영자 텔레그램. 봇 열쇠 `TELEGRAM_BOT_TOKEN`(Cloudflare Pages 비밀값, 호규상 12/16 넣기로 함) 넣기 전에는 /correction-failed가 메일(contact@baeusem.com → Gmail) 안내. 열쇠를 넣고 봇에 /start 하면 `https://baeusem.com/api/correction?setup=1`이 대화방 번호를 알려 줌 → `lib/correction.mjs` TELEGRAM_CHAT_ID에 적고 배포 → 시험 메시지.
+- 사이트 문의 주소 기본값 `contact@baeusem.com` (preview/release.sh, data-refresh.yml). 다시 설정할 것 없음.
+
+## 진행 중인 일 (2026-11-20 기준, 집·모바일에서 이어서 할 것)
+| 일 | 상태 | 다음 |
+|---|---|---|
+| eduieum.com 끄기 | **완료 (2026-11-21 확인)**: eduieum.com A 기록 없음, www.eduieum.com·eduieum.pages.dev 이름 자체가 없음(NXDOMAIN) → 사이트·옛 Pages 프로젝트 모두 내려감. 구글 서치 콘솔 접두어 삭제 요청 제출함 | 서치 콘솔·네이버·다음·빙의 eduieum.com 속성 삭제 여부는 운영자 확인(삭제 요청이 "삭제됨"이 된 뒤 지우기). 도메인은 만료까지 보유 |
+| 로고 | 의뢰서 `docs/LOGO_BRIEF.md` (운영자가 GPT로 시안 제작) | 시안 받으면 SVG로 다시 그려 머리말 로고·파비콘·홈 화면 아이콘·미리보기 그림(scripts/build-og.ts)에 반영. 지금은 파비콘 없음 |
+| 애드센스 | 운영자 말(2026-11-26): 검토 신청은 12월 1일에 할 예정 (사이트 연결·ads.txt·메타 태그는 준비됨) | 승인 메일 오면 `ADS_ENABLED=true` 로 빌드·배포. 광고 자리는 안내 글·지역 화면에만 있음. **자동 광고는 끄거나 `/academies/*` 를 제외 페이지로** (학원 상세는 교습비 미공개 곳이 많아 광고를 싣지 않는 편이 안전). 검색 제외(noindex)와 광고 정책은 별개 |
+| 블로그 | `docs/blog/` 3편 준비(숫자 3중 확인) | 운영자가 네이버 블로그에 올림. 회색 상자 2개 빼고, 사진은 편집기에서 다시 올림 |
+| 이번 주 교육부 발표 정리 | 첫 글 `moe-2026-11-3` (11.15~20) 게시. 교육 소식 화면 위에 최신 정리 글로 가는 버튼 | **매주 1편**: 정책브리핑 교육부 보도자료 첨부(HWPX·PDF)를 직접 읽고, 학부모 관련 내용만 배우셈 말로 다시 씀(문장 옮겨 싣지 않음, 원문 링크). slug `moe-YYYY-MM-주차`, group '교육부 발표 정리'. 정책브리핑은 공공누리 표시가 없어 원문 전재·자동 요약은 하지 않음 |
+
+## 자료 해석 주의 (2026-11-23 확인)
+- 나이스 학원교습소정보의 교습비(PSNBY_THCC_CNTNT)는 **교습소만** 채워져 있다. 학원 95,221곳은 비어 있음, 금액 있는 28,444곳은 모두 교습소.
+- 그래서 사이트의 교습비 숫자(지역·학년·과목별)는 모두 교습소 기준. 안내 글·지역 화면·데이터 안내·블로그·보도자료에 그렇게 표기함. 새 글을 쓸 때도 '학원 N곳'이 아니라 '교습소 N곳', '학원비'가 아니라 '교습비(교습소 기준)'로 쓴다.
+
+## eduieum 닫기 준비 (2026-12-15)
+- 지금 배포 길: `preview/release.sh` → eduieum `site` 갈래 → Actions `deploy site` → Cloudflare Pages `baeusem`. 교육 소식은 eduieum `news refresh`(매시)가 `baeusem-news`에 올린다. 12월 실행 횟수(12/15 22시 기준): deploy site 22번, news refresh 26번, data refresh 1번, 한 번에 1분 안팎.
+- 배포 저장소는 `DEPLOY_REPO` 하나로 바꾼다(`release.sh`). 새 저장소에 site 갈래가 없으면 새로 만들어 올린다.
+- 옮기는 순서: ① 새 저장소 만들기(공개 저장소면 Actions 분량을 쓰지 않음) ② 새 저장소 Actions 비밀값 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` ③ `DEPLOY_REPO=새 주소`로 배포 한 번 → baeusem.com 확인 ④ news refresh를 새 저장소로 옮김(원본 코드 필요) ⑤ eduieum 워크플로 세 개 끄기: `gh api -X PUT repos/mielle3/eduieum/actions/workflows/<id>/disable` (deploy site 423167120 · news refresh 422005084 · data refresh 422005083). 이 세션 권한으로 끌 수 있음(admin 확인).

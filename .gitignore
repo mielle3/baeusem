@@ -1,0 +1,23 @@
+.preview/
+# 전국 수집 원문·정규화 전체 (수십 MB, 커밋하지 않음). 요약 파일만 커밋
+data/raw/nationwide/
+data/processed/nationwide/
+data/processed/catalog-nationwide/
+data/raw/lifelong/
+data/processed/lifelong/
+data/raw/lifelong-files/
+data/raw/open-lectures/
+data/raw/fees/
+data/raw/colleges/
+
+data/processed/open-lectures/
+out/
+.site-build/
+
+# 의존성·빌드 산출물·로컬 설정
+node_modules/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+.cf.env

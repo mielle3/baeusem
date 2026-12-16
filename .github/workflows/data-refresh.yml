@@ -1,0 +1,74 @@
+# 배우셈 외부 자료 월 1회 자동 갱신.
+# - 예약 실행은 GitHub 규칙상 기본 브랜치(main)에 이 파일이 있을 때만 동작한다.
+# - 키는 저장소 Settings → Secrets and variables → Actions 에 넣는다: NEIS_API_KEY (필수), KAKAO_REST_API_KEY (선택)
+# - 결과: 작은 요약 파일 커밋, 정적 사이트(out)는 실행 결과물로 보관, Cloudflare 비밀값이 있으면 Pages(eduieum)에 배포 (docs/DEPLOY.md).
+# - 공개 설정값은 저장소 Variables(vars)에: INDEXING_ENABLED, SHOW_UPCOMING, OPERATOR_NAME, CONTACT_EMAIL, ADSENSE_CLIENT 등
+name: data refresh (monthly)
+on:
+  schedule:
+    - cron: '17 18 1 * *' # 매월 2일 03:17 (KST)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - name: 모든 외부 자료 다시 받기
+        run: npm run data:refresh-all
+        env:
+          NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+      - name: 시험
+        run: npm test
+      - name: 정적 사이트 만들기
+        run: npm run site:build
+        env:
+          SITE_URL: https://baeusem.com
+          # 저장소 Variables 가 없으면 운영 값(preview/release.sh 와 같음)을 쓴다 — 비어 있으면 검색 노출 꺼진 채로 배포되므로
+          INDEXING_ENABLED: ${{ vars.INDEXING_ENABLED || 'true' }}
+          SHOW_UPCOMING: ${{ vars.SHOW_UPCOMING || 'false' }}
+          OPERATOR_NAME: ${{ vars.OPERATOR_NAME || '김도현' }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'contact@baeusem.com' }}
+          POLICY_EFFECTIVE_DATE: ${{ vars.POLICY_EFFECTIVE_DATE || '2026-11-17' }}
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
+          ADS_ENABLED: ${{ vars.ADS_ENABLED }}
+          NEXT_PUBLIC_KAKAO_JS_KEY: ${{ vars.KAKAO_JS_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baeusem-site-${{ github.run_number }}
+          path: out
+          retention-days: 14
+      - name: Cloudflare Pages 배포 (비밀값이 있을 때만)
+        if: ${{ env.HAS_CF == 'true' }}
+        env:
+          CF_RAW: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # 비밀값에 시험용 curl 명령어째 넣었거나 공백이 섞여도 토큰만 꺼내 쓴다 (scripts/fetch-news.ts 와 같은 처리)
+        run: |
+          t="$CF_RAW"
+          if [[ "$t" =~ Bearer[[:space:]]+([A-Za-z0-9_-]{20,}) ]]; then t="${BASH_REMATCH[1]}"; fi
+          t="$(printf '%s' "$t" | tr -d "[:space:]\"'")"
+          echo "::add-mask::$t"
+          CLOUDFLARE_API_TOKEN="$t" CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')" npx wrangler pages deploy out --project-name baeusem --branch main
+      - name: 요약 파일 커밋
+        run: |
+          git config user.name "baeusem-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/processed/*.json data/geo/cache.json data/geo/by-id.json data/news/*.json docs/review/unclassified-courses.csv || true
+          git diff --cached --quiet || git commit -m "data: 외부 자료 월간 갱신 (${GITHUB_RUN_NUMBER})"
+          git push

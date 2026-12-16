@@ -1,0 +1,8 @@
+/* 미리보기 페이지 보정: 한 가지 밝은 화면으로 고정, 휴대폰 안전 영역·여백 */
+:root { color-scheme: light; }
+body { background: var(--bg); color: var(--ink); font-size: 16px; }
+.wrap { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 720px) { .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } }
+.hdr { top: env(safe-area-inset-top, 0px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--card); }
+.preview-note { margin: 0; background: var(--brand-wash); color: var(--brand-ink); font-size: .85rem; text-align: center; padding-block: .45rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
