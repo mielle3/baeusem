@@ -12,7 +12,7 @@ eduieum.com 과 기존 계정은 손대지 않는다 (이름 변경 전 배포�
 | 도메인 baeusem.com | 가비아에서 구입, 네임서버 → 새 Cloudflare 계정(molly·nash) 연결 완료. CNAME @·www → baeusem.pages.dev, **DNS only** (2026-11-18) |
 | Cloudflare Pages | 새 계정(6fc5a41e…)에 `baeusem`(사이트)·`baeusem-news`(구글 뉴스) 생성·배포 완료. baeusem.com·www 연결 완료 |
 | 배포 방식 | `bash preview/release.sh` → 배포 전용 갈래 `site` 에 결과물 push → GitHub Actions `deploy site` 가 Pages 에 업로드 (작업 환경에서 직접 업로드는 토큰 덮어쓰기로 막힘) |
-| GitHub 저장소 | mielle3/eduieum (Private) — 비밀값 CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID 새 계정 값으로 교체 완료 (2026-11-18) |
+| GitHub 저장소 | **mielle3/baeusem (Public, 2026-12-16 옮김)** — 옛 저장소 mielle3/eduieum(Private)은 옛 기록 보관용. 새 저장소 Actions 비밀값 CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID 넣기 전까지 배포는 eduieum에서 계속 |
 | 통계 | Cloudflare Web Analytics(새 계정, JS Snippet 방식) + 구글 애널리틱스 속성 "배우셈"(구글 태그 GTM-M6CTQZ5J) 연결 완료 (2026-11-18). 운영자 기기는 https://baeusem.com/?notrack=1 로 제외 |
 | 검색 등록 | **완료, 다시 부탁하지 않음.** 2026-12-15 사이트맵을 묶음 목록으로 바꿈(같은 주소 sitemap.xml, 559쪽+학원 138,425곳) — 호규상이 서치어드바이저 재제출도 이미 함. 네이버(메타 태그, 사이트맵·RSS·수집 요청) · 구글(도메인 속성 Cloudflare 확인, 사이트맵 성공 401개) · 다음(robots PIN, 문서·RSS·사이트맵 수집 요청) 완료 (2026-11-19). 다음 웹마스터도구는 사이트 주소+PIN 로그인 방식 |
 | 구글 드라이브 동기화 | 새 구글 클라우드 프로젝트 `baeusem`: Drive API·동의 화면(배우셈, 프로덕션)·웹 클라이언트(baeusem.com·www) 완료, 사이트 반영 (2026-11-18) |
@@ -39,7 +39,7 @@ eduieum.com 과 기존 계정은 손대지 않는다 (이름 변경 전 배포�
 - 나이스 학원교습소정보의 교습비(PSNBY_THCC_CNTNT)는 **교습소만** 채워져 있다. 학원 95,221곳은 비어 있음, 금액 있는 28,444곳은 모두 교습소.
 - 그래서 사이트의 교습비 숫자(지역·학년·과목별)는 모두 교습소 기준. 안내 글·지역 화면·데이터 안내·블로그·보도자료에 그렇게 표기함. 새 글을 쓸 때도 '학원 N곳'이 아니라 '교습소 N곳', '학원비'가 아니라 '교습비(교습소 기준)'로 쓴다.
 
-## eduieum 닫기 준비 (2026-12-15)
-- 지금 배포 길: `preview/release.sh` → eduieum `site` 갈래 → Actions `deploy site` → Cloudflare Pages `baeusem`. 교육 소식은 eduieum `news refresh`(매시)가 `baeusem-news`에 올린다. 12월 실행 횟수(12/15 22시 기준): deploy site 22번, news refresh 26번, data refresh 1번, 한 번에 1분 안팎.
-- 배포 저장소는 `DEPLOY_REPO` 하나로 바꾼다(`release.sh`). 새 저장소에 site 갈래가 없으면 새로 만들어 올린다.
-- 옮기는 순서: ① 새 저장소 만들기(공개 저장소면 Actions 분량을 쓰지 않음) ② 새 저장소 Actions 비밀값 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` ③ `DEPLOY_REPO=새 주소`로 배포 한 번 → baeusem.com 확인 ④ news refresh를 새 저장소로 옮김(원본 코드 필요) ⑤ eduieum 워크플로 세 개 끄기: `gh api -X PUT repos/mielle3/eduieum/actions/workflows/<id>/disable` (deploy site 423167120 · news refresh 422005084 · data refresh 422005083). 이 세션 권한으로 끌 수 있음(admin 확인).
+## 저장소 옮기기 (2026-12-16, 호규상 "옮기는 작업")
+- 원본을 mielle3/baeusem(공개)에 새 기록 한 커밋(2ec0564)으로 옮김. 옛 기록·옛 배포 갈래는 eduieum에 남김(공개 저장소에 옛 기록을 싣지 않음).
+- 남은 순서: ① 호규상이 baeusem 저장소에 Actions 비밀값 `CLOUDFLARE_API_TOKEN`(권한 Account / Cloudflare Pages / Edit)·`CLOUDFLARE_ACCOUNT_ID` ② baeusem의 news refresh·data refresh 다시 켜기(비밀값 전까지 꺼 둠) ③ baeusem에서 `release.sh` 배포 한 번(새 site 갈래, 빈 기록에서 시작) → baeusem.com 확인 ④ eduieum 워크플로 세 개 끄기(deploy site 423167120 · news refresh 422005084 · data refresh 422005083) ⑤ 허브 sections.json repo 바꿈(옮긴 날 함).
+- 공개 저장소라 Actions 분량을 쓰지 않는다.

@@ -13,14 +13,15 @@ NODE_USE_ENV_PROXY=1 npx tsx scripts/fetch-news.ts || echo '교육 소식 갱신
 npx tsx scripts/build-og.ts || echo '미리보기 그림 갱신 실패 — 저장된 그림 사용'
 node preview/build-site.mjs
 DEPLOY_DIR="${DEPLOY_DIR:-$(cd .. && pwd)/site-deploy}"
-# 배포 갈래를 받는 저장소. 지금은 이 저장소(eduieum)의 site 갈래. eduieum을 닫으면 새 저장소 주소를 여기 하나만 바꾼다(2026-12-15 호규상 "eduieum 비활성화 예정")
+# 배포 갈래를 받는 저장소: 이 저장소(mielle3/baeusem)의 site 갈래. 2026-12-16 eduieum에서 옮김(호규상 "옮기는 작업")
 DEPLOY_REPO="${DEPLOY_REPO:-$(git remote get-url origin)}"
 [ -d "$DEPLOY_DIR/.git" ] || git init -q -b site "$DEPLOY_DIR"
 git -C "$DEPLOY_DIR" remote set-url origin "$DEPLOY_REPO" 2>/dev/null || git -C "$DEPLOY_DIR" remote add origin "$DEPLOY_REPO"
 if git -C "$DEPLOY_DIR" fetch -q --depth 1 origin site 2>/dev/null; then
   git -C "$DEPLOY_DIR" checkout -q -B site FETCH_HEAD
 else
-  git -C "$DEPLOY_DIR" checkout -q --orphan site 2>/dev/null || true   # 새 저장소에 site 갈래가 아직 없음
+  # 받는 저장소에 site 갈래가 아직 없음(새 저장소): 옛 배포 기록을 끌고 가지 않게 빈 기록으로 새로 시작
+  rm -rf "$DEPLOY_DIR/.git" && git init -q -b site "$DEPLOY_DIR" && git -C "$DEPLOY_DIR" remote add origin "$DEPLOY_REPO"
 fi
 # 배포 칸을 비우고(.git 제외) 새 결과물을 복사
 find "$DEPLOY_DIR" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
