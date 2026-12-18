@@ -1,7 +1,7 @@
 /**
  * 배우셈 정정 요청 메일 Worker (2026-12-18 호규상 "메일로 받게 바꾸기")
  *  - 학원·대학 상세의 정정 요청 칸(lib/correction.mjs correctionFormHtml) → Pages 함수 /api/correction(자동 입력 거르기·1분 제한)
- *    → 이 Worker(workers.dev 주소, lib/correction.mjs MAIL_WORKER) → Cloudflare 메일 보내기(send_email) → 운영자 메일
+ *    → 이 Worker(mail.baeusem.com, lib/correction.mjs MAIL_WORKER) → Cloudflare 메일 보내기(send_email) → 운영자 메일
  *  - Pages 도메인에서는 Worker 경로(route)가 Pages보다 먼저 돌지 않아(2026-12-18 확인: route 배포 뒤에도 Pages가 405) 함수가 넘겨 준다
  *  - 받는 주소는 저장소에 두지 않는다: 배포할 때 Email Routing의 확인된 받는 주소를 읽어 MAIL_TO 값으로 넣는다(deploy-site.yml)
  *  - 성공 → /correction-sent, 실패 → /correction-failed(메일 주소 안내)
