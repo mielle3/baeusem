@@ -49,10 +49,10 @@ async function setup(env) {
   const json = (o) => new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
   if (TELEGRAM_CHAT_ID) return json({ ready: true, token: !!env.TELEGRAM_BOT_TOKEN });
   if (!env.TELEGRAM_BOT_TOKEN) return json({ ready: false, token: false });
-  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/getUpdates`, { signal: AbortSignal.timeout(8000) }).catch(() => null);
-  const d = r?.ok ? await r.json() : null;
+  const api = (m) => fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${m}`, { signal: AbortSignal.timeout(8000) }).then((r) => r.json()).catch(() => null);
+  const [me, d] = await Promise.all([api('getMe'), api('getUpdates')]);
   const chats = [...new Set((d?.result ?? []).map((u) => u.message?.chat).filter((c) => c?.type === 'private').map((c) => String(c.id)))];
-  return json({ ready: false, token: true, chats });
+  return json({ ready: false, token: true, bot: me?.result?.username ?? null, updates: d?.ok ? d.result.length : d?.description ?? 'error', chats });
 }
 
 export default {
