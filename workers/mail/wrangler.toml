@@ -2,8 +2,7 @@
 name = "baeusem-mail"
 main = "index.mjs"
 compatibility_date = "2025-01-01"
-workers_dev = false
-routes = [{ pattern = "baeusem.com/api/correction", zone_name = "baeusem.com" }]
+workers_dev = true
 
 [[send_email]]
 name = "MAIL"
