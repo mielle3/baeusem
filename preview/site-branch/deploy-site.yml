@@ -30,11 +30,20 @@ jobs:
           mkdir -p /tmp/site && rsync -a --exclude .git --exclude .github --exclude functions --exclude lib --exclude workers ./ /tmp/site/
           npx -y wrangler@4 pages deploy /tmp/site --project-name baeusem --branch main --commit-dirty=true
       - name: 정정 요청 메일 Worker 배포
-        # 받는 주소는 저장소에 두지 않는다: Email Routing에서 확인된(verified) 받는 주소를 읽어 넣는다
+        env:
+          MAIL_TO_SECRET: ${{ secrets.MAIL_TO }}
+        # 받는 주소는 저장소에 두지 않는다: Email Routing에서 확인된(verified) 받는 주소를 읽고, 못 읽으면 Actions 비밀값 MAIL_TO
         # 열쇠 권한: Workers Scripts 편집 · Workers Routes 편집(baeusem.com) · Email Routing Addresses 읽기
         run: |
-          to=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/email/routing/addresses" \
-            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=(JSON.parse(s).result||[]).find(x=>x.verified);process.stdout.write(a?a.email:"")})') || true
-          [ -n "$to" ] || { echo "::error::Email Routing의 확인된 받는 주소를 읽지 못함 — Cloudflare 열쇠에 Email Routing Addresses 읽기 권한이 필요"; exit 1; }
-          echo "::add-mask::$to"
-          cd workers/mail && npx -y wrangler@4 deploy --var "MAIL_TO:$to"
+          r=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/email/routing/addresses")
+          to=$(printf '%s' "$r" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{let j={};try{j=JSON.parse(s)}catch{};const a=(j.result||[]).find(x=>x.verified);if(a)process.stdout.write(a.email);else console.error("Cloudflare 응답:",JSON.stringify(j.errors||s.slice(0,300)))})')
+          [ -n "$to" ] || to="$(printf '%s' "$MAIL_TO_SECRET" | tr -d '[:space:]')"
+          cd workers/mail
+          if [ -n "$to" ]; then
+            echo "::add-mask::$to"
+            npx -y wrangler@4 deploy --var "MAIL_TO:$to"
+          else
+            # 받는 주소가 없으면 Worker는 /correction-failed(메일 주소 안내)로 보낸다
+            echo "::warning::받는 주소 없음 — Email Routing 주소 읽기 권한 또는 Actions 비밀값 MAIL_TO가 필요"
+            npx -y wrangler@4 deploy
+          fi
