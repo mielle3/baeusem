@@ -1,5 +1,6 @@
 # 배우셈 사이트 배포: 이 갈래(site)에 만들어진 사이트 파일이 올라오면 Cloudflare Pages(baeusem)에 그대로 배포한다.
 # 사이트 파일은 작업 환경에서 만든 결과물(out). 함수(functions/)도 함께 배포된다.
+# 정정 요청 메일 Worker(workers/mail, baeusem.com/api/correction)도 여기서 배포한다(2026-12-18).
 name: deploy site
 on:
   push:
@@ -14,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Cloudflare Pages 배포
+      - name: Cloudflare 열쇠 정리
         env:
           CF_RAW: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -23,5 +24,17 @@ jobs:
           if [[ "$t" =~ Bearer[[:space:]]+([A-Za-z0-9_-]{20,}) ]]; then t="${BASH_REMATCH[1]}"; fi
           t="$(printf '%s' "$t" | tr -d "[:space:]\"'")"
           echo "::add-mask::$t"
-          mkdir -p /tmp/site && rsync -a --exclude .git --exclude .github --exclude functions --exclude lib ./ /tmp/site/
-          CLOUDFLARE_API_TOKEN="$t" CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CF_ACC" | tr -d '[:space:]')" WRANGLER_SEND_METRICS=false npx -y wrangler@4 pages deploy /tmp/site --project-name baeusem --branch main --commit-dirty=true
+          { echo "CLOUDFLARE_API_TOKEN=$t"; echo "CLOUDFLARE_ACCOUNT_ID=$(printf '%s' "$CF_ACC" | tr -d '[:space:]')"; echo "WRANGLER_SEND_METRICS=false"; } >> "$GITHUB_ENV"
+      - name: Cloudflare Pages 배포
+        run: |
+          mkdir -p /tmp/site && rsync -a --exclude .git --exclude .github --exclude functions --exclude lib --exclude workers ./ /tmp/site/
+          npx -y wrangler@4 pages deploy /tmp/site --project-name baeusem --branch main --commit-dirty=true
+      - name: 정정 요청 메일 Worker 배포
+        # 받는 주소는 저장소에 두지 않는다: Email Routing에서 확인된(verified) 받는 주소를 읽어 넣는다
+        # 열쇠 권한: Workers Scripts 편집 · Workers Routes 편집(baeusem.com) · Email Routing Addresses 읽기
+        run: |
+          to=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/email/routing/addresses" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=(JSON.parse(s).result||[]).find(x=>x.verified);process.stdout.write(a?a.email:"")})') || true
+          [ -n "$to" ] || { echo "::error::Email Routing의 확인된 받는 주소를 읽지 못함 — Cloudflare 열쇠에 Email Routing Addresses 읽기 권한이 필요"; exit 1; }
+          echo "::add-mask::$to"
+          cd workers/mail && npx -y wrangler@4 deploy --var "MAIL_TO:$to"

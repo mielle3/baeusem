@@ -1,0 +1,9 @@
+# 배우셈 정정 요청 메일 Worker. 배포는 site 갈래 Actions(deploy-site.yml)가 한다. MAIL_TO는 배포 때 --var로(저장소에 두지 않음)
+name = "baeusem-mail"
+main = "index.mjs"
+compatibility_date = "2025-01-01"
+workers_dev = false
+routes = [{ pattern = "baeusem.com/api/correction", zone_name = "baeusem.com" }]
+
+[[send_email]]
+name = "MAIL"
