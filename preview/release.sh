@@ -29,6 +29,7 @@ cp -a out/. "$DEPLOY_DIR/"
 mkdir -p "$DEPLOY_DIR/functions/academies" "$DEPLOY_DIR/functions/api" "$DEPLOY_DIR/lib" "$DEPLOY_DIR/.github/workflows"
 cp functions/api/*.ts "$DEPLOY_DIR/functions/api/"
 cp "functions/academies/[id].ts" "$DEPLOY_DIR/functions/academies/"
+mkdir -p "$DEPLOY_DIR/workers" && rm -rf "$DEPLOY_DIR/workers/mail" && cp -r workers/mail "$DEPLOY_DIR/workers/"   # 정정 요청 메일 Worker(deploy-site.yml이 배포)
 cp lib/news.ts lib/*.mjs "$DEPLOY_DIR/lib/"  # 서버 함수가 읽는 lib: 이름을 하나씩 적지 않고 .mjs 모두 (12/15 correction.mjs가 빠져 배포 실패)
 cp preview/site-branch/deploy-site.yml "$DEPLOY_DIR/.github/workflows/deploy-site.yml"
 cd "$DEPLOY_DIR"

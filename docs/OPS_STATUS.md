@@ -23,7 +23,7 @@ eduieum.com 과 기존 계정은 손대지 않는다 (이름 변경 전 배포�
 
 ## 문의 메일 (2026-11-19 완료, 다시 확인을 부탁하지 않음)
 - Cloudflare(새 계정) baeusem.com → Email Routing 사용: `contact@baeusem.com` → 운영자 Gmail로 전달 (규칙 Active, 받을 주소 Verified). Catch-all은 꺼 둠(Drop, Disabled).
-- 정정 요청 (2026-12-15): 학원·대학 상세 「정보가 다르면 정정 요청」 → 그 자리 입력칸 → POST /api/correction(functions/api/correction.ts) → 운영자 텔레그램. 봇 열쇠 `TELEGRAM_BOT_TOKEN`(Cloudflare Pages 비밀값, 호규상 12/16 넣기로 함) 넣기 전에는 /correction-failed가 메일(contact@baeusem.com → Gmail) 안내. 열쇠를 넣고 봇에 /start 하면 `https://baeusem.com/api/correction?setup=1`이 대화방 번호를 알려 줌 → `lib/correction.mjs` TELEGRAM_CHAT_ID에 적고 배포 → 시험 메시지.
+- 정정 요청 (2026-12-18 메일로 바꿈, 호규상): 학원·대학 상세 「정보가 다르면 정정 요청」 → POST baeusem.com/api/correction → Worker `baeusem-mail`(workers/mail, send_email) → Email Routing에서 확인된 받는 주소(운영자 Gmail). 받는 주소는 배포 때 API로 읽어 넣고 저장소에 두지 않음. 배포 열쇠(CLOUDFLARE_API_TOKEN) 권한: Pages 편집 + Workers Scripts 편집 + Workers Routes 편집(baeusem.com) + Email Routing Addresses 읽기. 텔레그램 길은 지움.
 - 사이트 문의 주소 기본값 `contact@baeusem.com` (preview/release.sh, data-refresh.yml). 다시 설정할 것 없음.
 
 ## 진행 중인 일 (2026-11-20 기준, 집·모바일에서 이어서 할 것)

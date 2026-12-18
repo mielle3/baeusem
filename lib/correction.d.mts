@@ -1,5 +1,4 @@
 export const CORRECTION_EMAIL: string;
-export const TELEGRAM_CHAT_ID: string;
 export const FIELDS: { academy: string[]; univ: string[] };
 export function correctionMailto(name: string, id: string, url: string): string;
 export function correctionFormHtml(kind: 'academy' | 'univ', name: string, id: string, url: string): string;
