@@ -24,3 +24,10 @@ export const onRequestPost = async ({ request }: { request: Request }) => {
   if (to.endsWith('/correction-sent')) await cache.put(rl, new Response('1', { headers: { 'cache-control': 'max-age=60' } }));
   return Response.redirect(to, 303);
 };
+
+/** GET /api/correction?setup=1 — 텔레그램 대화방 번호 확인(Worker setup으로 넘김) */
+export const onRequestGet = async ({ request }: { request: Request }) => {
+  if (new URL(request.url).searchParams.get('setup') !== '1') return new Response('post only', { status: 405 });
+  const r = await fetch(`${MAIL_WORKER}?setup=1`, { signal: AbortSignal.timeout(10000) }).catch(() => null);
+  return new Response(r ? await r.text() : '{"error":"worker"}', { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+};
