@@ -3,7 +3,9 @@ name = "baeusem-mail"
 main = "index.mjs"
 compatibility_date = "2025-01-01"
 workers_dev = false
-routes = [{ pattern = "baeusem.com/api/correction", zone_name = "baeusem.com" }]
+preview_urls = false
+# Pages 도메인 경로(route)로는 Pages보다 먼저 돌지 않아(2026-12-18 확인) 전용 주소를 쓴다. Pages 함수 /api/correction이 여기로 넘긴다
+routes = [{ pattern = "mail.baeusem.com", custom_domain = true }]
 
 [[send_email]]
 name = "MAIL"

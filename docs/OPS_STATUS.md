@@ -23,7 +23,7 @@ eduieum.com 과 기존 계정은 손대지 않는다 (이름 변경 전 배포�
 
 ## 문의 메일 (2026-11-19 완료, 다시 확인을 부탁하지 않음)
 - Cloudflare(새 계정) baeusem.com → Email Routing 사용: `contact@baeusem.com` → 운영자 Gmail로 전달 (규칙 Active, 받을 주소 Verified). Catch-all은 꺼 둠(Drop, Disabled).
-- 정정 요청 (2026-12-18 메일로 바꿈, 호규상): 학원·대학 상세 「정보가 다르면 정정 요청」 → POST baeusem.com/api/correction → Worker `baeusem-mail`(workers/mail, send_email) → Email Routing에서 확인된 받는 주소(운영자 Gmail). 받는 주소는 배포 때 API로 읽어 넣고 저장소에 두지 않음. 배포 열쇠(CLOUDFLARE_API_TOKEN) 권한: Pages 편집 + Workers Scripts 편집 + Workers Routes 편집(baeusem.com) + Email Routing Addresses 읽기. 텔레그램 길은 지움.
+- 정정 요청 (2026-12-18 메일로 바꿈, 호규상): 학원·대학 상세 「정보가 다르면 정정 요청」 → POST baeusem.com/api/correction(Pages 함수, 자동 입력 거르기·1분 제한) → Worker `baeusem-mail`(mail.baeusem.com 전용 주소, workers/mail, send_email) → 운영자 Gmail. Pages 도메인에서는 Worker 경로가 Pages보다 먼저 돌지 않아(12/18 확인) 함수가 넘긴다. 받는 주소는 저장소에 두지 않음: 배포 때 Email Routing 주소를 API로 읽고, 못 읽으면 Actions 비밀값 `MAIL_TO`. 배포 열쇠는 Cloudflare 「baeusem-deploy」(Settings → API tokens): Pages 편집 + Workers Scripts 편집 + Workers Routes 편집 + Email Routing 권한(12/18 넣음, 그런데 주소 읽기는 Authentication error 10000). 텔레그램 길은 지움.
 - 사이트 문의 주소 기본값 `contact@baeusem.com` (preview/release.sh, data-refresh.yml). 다시 설정할 것 없음.
 
 ## 진행 중인 일 (2026-11-20 기준, 집·모바일에서 이어서 할 것)
