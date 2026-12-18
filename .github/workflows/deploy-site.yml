@@ -33,8 +33,8 @@ jobs:
         # 받는 주소는 저장소에 두지 않는다: Email Routing에서 확인된(verified) 받는 주소를 읽어 넣는다
         # 열쇠 권한: Workers Scripts 편집 · Workers Routes 편집(baeusem.com) · Email Routing Addresses 읽기
         run: |
-          to=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/email/routing/addresses" \
-            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=(JSON.parse(s).result||[]).find(x=>x.verified);process.stdout.write(a?a.email:"")})') || true
+          r=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/email/routing/addresses")
+          to=$(printf '%s' "$r" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{let j={};try{j=JSON.parse(s)}catch{};const a=(j.result||[]).find(x=>x.verified);if(a)process.stdout.write(a.email);else console.error("Cloudflare 응답:",JSON.stringify(j.errors||s.slice(0,300)))})')
           [ -n "$to" ] || { echo "::error::Email Routing의 확인된 받는 주소를 읽지 못함 — Cloudflare 열쇠에 Email Routing Addresses 읽기 권한이 필요"; exit 1; }
           echo "::add-mask::$to"
           cd workers/mail && npx -y wrangler@4 deploy --var "MAIL_TO:$to"
