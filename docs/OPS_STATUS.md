@@ -43,3 +43,4 @@ eduieum.com 과 기존 계정은 손대지 않는다 (이름 변경 전 배포�
 - 원본을 mielle3/baeusem(공개)에 새 기록 한 커밋(2ec0564)으로 옮김. 옛 기록·옛 배포 갈래는 eduieum에 남김(공개 저장소에 옛 기록을 싣지 않음).
 - 끝남(2026-12-16): ①~⑤ 모두. 옛 순서 기록: ① 호규상이 baeusem 저장소에 Actions 비밀값 `CLOUDFLARE_API_TOKEN`(권한 Account / Cloudflare Pages / Edit)·`CLOUDFLARE_ACCOUNT_ID` ② baeusem의 news refresh·data refresh 다시 켜기(비밀값 전까지 꺼 둠) ③ baeusem에서 `release.sh` 배포 한 번(새 site 갈래, 빈 기록에서 시작) → baeusem.com 확인 ④ eduieum 워크플로 세 개 끄기(deploy site 423167120 · news refresh 422005084 · data refresh 422005083) ⑤ 허브 sections.json repo 바꿈(옮긴 날 함).
 - 공개 저장소라 Actions 분량을 쓰지 않는다.
+- 대학 상세 보강 (2026-12-19 호규상 "대학에 대한 클릭율이 높아… 대학순위와 관련된 내용도 해당 학교에"): 장학금(한국장학재단_대학별 장학금 수혜 현황 15038576, 2025년 기준 → `scripts/ingest-univ-scholarship.ts --file`, `data/processed/univ-scholarship.json`, 받은 파일로 넣음·월간 자동 갱신에는 아직 없음)과 2026 중앙일보 대학평가 순위(1~30위, `lib/data/univ-rankings.ts`)를 학교 상세에 붙임. 등록금·취업률은 전국 공시 파일을 공공데이터포털에서 찾지 못함(등록금 15073386은 2022년 자료·외부 주소, 대학알리미 사이트는 이 작업 환경에서 연결 끊김) — 확인 필요.

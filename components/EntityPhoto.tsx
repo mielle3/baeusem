@@ -4,7 +4,7 @@ import type { EntityImage } from '@/lib/images';
 export function EntityPhoto({ img }: { img: EntityImage | null }) {
   if (!img) return null;
   return (
-    <figure className={`entity-photo ${img.kind}`}>
+    <figure className={`entity-photo ep-${img.kind}`}>
       <img src={img.src} alt={img.alt} loading="eager" decoding="async" />
       <figcaption>
         {img.kind === 'photo' ? '사진' : '로고'}: {img.credit} · {img.license} · <a href={img.sourceUrl} target="_blank" rel="noopener noreferrer">{img.via}</a>

@@ -64,6 +64,8 @@ export function copyData(dataRoot, catalogDir) {
   if (existsSync(join(lecDir, 'shards'))) cpSync(join(lecDir, 'shards'), join(dataRoot, 'lectures'), { recursive: true });
   const univDir = join(root, 'data/processed/universities');
   if (existsSync(join(univDir, 'index.json'))) cpSync(univDir, join(dataRoot, 'univ'), { recursive: true });
+  const univSch = join(root, 'data/processed/univ-scholarship.json');
+  if (existsSync(univSch)) { mkdirSync(join(dataRoot, 'univ'), { recursive: true }); cpSync(univSch, join(dataRoot, 'univ/scholarship.json')); }
   if (catalogDir) {
     const FEE_DEFAULTS = { sourceType: 'official', period: { value: null, unit: 'unknown' }, totalMinutes: null, components: [], extrasListed: false };
     const compact = (a) => {

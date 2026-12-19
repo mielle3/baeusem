@@ -1,7 +1,7 @@
 import 'server-only';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { UnivDept, UnivIndex } from './universities';
+import type { UnivDept, UnivIndex, UnivScholarshipFile } from './universities';
 
 const dir = () => join(process.cwd(), 'data/processed/universities');
 let cache: UnivIndex | null | undefined;
@@ -19,4 +19,13 @@ export async function getUnivDepts(code: string): Promise<UnivDept[] | null> {
   if (!/^\d+$/.test(code)) return null;
   const p = join(dir(), `${code}.json`);
   return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
+}
+
+let schCache: UnivScholarshipFile | null | undefined;
+/** data/processed/univ-scholarship.json (scripts/ingest-univ-scholarship.ts). 없으면 null */
+export async function getUnivScholarship(): Promise<UnivScholarshipFile | null> {
+  if (schCache !== undefined && process.env.NODE_ENV === 'production') return schCache;
+  const p = join(process.cwd(), 'data/processed/univ-scholarship.json');
+  schCache = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
+  return schCache ?? null;
 }

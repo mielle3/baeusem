@@ -306,10 +306,11 @@ td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabul
 .region-table th:first-child, .region-table td:first-child { width: 22%; }
 .region-table th[scope='row'] a, .univ-table tbody th a, .dept-table tbody th a { color: var(--ink); font-weight: 700; }
 /* 학교·학원 그림 (components/EntityPhoto) */
+/* 그림 종류는 ep-photo·ep-logo: 머리말 .logo 와 이름이 겹쳐 사진 설명이 줄바꿈 없이 화면 밖으로 나가던 것(2026-12-19) */
 .entity-photo { margin: 0 0 var(--s4); }
 .entity-photo img { display: block; max-width: 100%; height: auto; border-radius: var(--r-card); }
-.entity-photo.photo img { width: 100%; max-width: 720px; aspect-ratio: 16 / 9; object-fit: cover; }
-.entity-photo.logo img { max-height: 96px; width: auto; }
+.entity-photo.ep-photo img { width: 100%; max-width: 720px; aspect-ratio: 16 / 9; object-fit: cover; }
+.entity-photo.ep-logo img { max-height: 96px; width: auto; }
 .entity-photo figcaption { margin-top: var(--s1); font-size: .8125rem; color: var(--sub); }
 /* 누르면 정렬되는 표 머리 (components/SortTh) */
 .sort-th { color: inherit; text-decoration: none; display: inline-flex; align-items: baseline; gap: var(--s1); }
@@ -317,9 +318,9 @@ td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabul
 .sort-th.on { color: var(--ink); font-weight: 700; }
 .sort-mark { font-size: .75em; color: var(--sub); }
 .sort-th.on .sort-mark { color: var(--accent); }
-.univ-table, .dept-table, .trend-table { border-top: 2px solid var(--ink); overflow-x: auto; }
+.univ-table, .dept-table, .trend-table, .sch-table { border-top: 2px solid var(--ink); overflow-x: auto; }
 .univ-table tbody th[scope='row'], .dept-table tbody th[scope='row'] { min-width: 11rem; white-space: normal; }
-.trend-table { max-width: 640px; }
+.trend-table, .sch-table { max-width: 640px; }
 .u-meta { display: block; margin-top: var(--s0); font-weight: 400; }
 .bar-cell { display: flex; align-items: center; gap: var(--s2); min-width: 9rem; }
 .bar-cell .bar { height: 10px; min-width: 2px; border-radius: 6px; background: var(--accent); }

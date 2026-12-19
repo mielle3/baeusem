@@ -123,3 +123,7 @@ export function filterUniversities(list: UnivSummary[], q: UnivQuery): UnivSumma
   const cmp = s === 'name' ? (a: UnivSummary, b: UnivSummary) => (dir === 'asc' ? 1 : -1) * a.name.localeCompare(b.name, 'ko') : byNumber(get[s], dir);
   return out.sort((a, b) => cmp(a, b) || a.name.localeCompare(b.name, 'ko'));
 }
+
+/** 대학별 장학금 (scripts/ingest-univ-scholarship.ts → data/processed/univ-scholarship.json) */
+export type UnivScholarship = { total: number; inside: number | null; outside: number | null; national: number | null };
+export type UnivScholarshipFile = { source: { pk: string; title: string; page: string; fetchedAt: string }; year: number; schools: Record<string, UnivScholarship> };

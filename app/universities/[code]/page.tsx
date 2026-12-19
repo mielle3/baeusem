@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getUnivDepts, getUnivIndex } from '@/lib/data/universities-repo';
+import { getUnivDepts, getUnivIndex, getUnivScholarship } from '@/lib/data/universities-repo';
+import { JOONGANG_2026 } from '@/lib/data/univ-rankings';
 import { byNumber, setUnivMainRegions, univLabel, type SortDir, type UnivDept } from '@/lib/data/universities';
 import { SortTh } from '@/components/SortTh';
 import { EntityPhoto } from '@/components/EntityPhoto';
@@ -17,6 +18,8 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 const n = (v: number | null | undefined) => (v == null ? '—' : v.toLocaleString('ko-KR'));
 const p = (v: number | null | undefined) => (v == null ? '—' : `${v}%`);
 const c = (v: number | null | undefined) => (v == null ? '—' : `${v} : 1`);
+/** 원 → 억 원(소수 한 자리) */
+const eok = (v: number | null | undefined) => (v == null ? '—' : `${(v / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억 원`);
 
 export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
   const code = (await params).code;
@@ -48,6 +51,10 @@ export default async function UniversityPage({ params, searchParams }: { params:
   const u = idx?.schools.find((x) => x.code === code);
   if (!idx || !u) notFound();
   const depts = (await getUnivDepts(code)) ?? [];
+  const schFile = await getUnivScholarship();
+  const sch = schFile?.schools[u.name] ?? null;
+  const perStudent = sch && u.enrolled?.total ? Math.round(sch.total / u.enrolled.total / 1e4) : null;
+  const rank = JOONGANG_2026.rows.find((r) => r.code === code) ?? null;
   const col = COLS.find(([k]) => k === one(sp.sort)) ?? COLS[0]!;
   const [sortKey, , defDir, get] = col;
   const dir: SortDir = one(sp.dir) === 'asc' || one(sp.dir) === 'desc' ? (one(sp.dir) as SortDir) : defDir;
@@ -99,6 +106,31 @@ export default async function UniversityPage({ params, searchParams }: { params:
         </section>
       )}
 
+      {(sch || rank) && (
+        <section className="band" aria-labelledby="extra-h">
+          <header className="sec-head"><div><h2 id="extra-h">{[sch ? '장학금' : null, rank ? '언론사 평가' : null].filter(Boolean).join('과 ')}</h2>{sch && <p className="sub small">{schFile!.year}년 한 해 동안 학생에게 준 장학금 (대학알리미 공시, 한국장학재단 집계)</p>}</div></header>
+          {sch && (
+            <div className="table-wrap sch-table" tabIndex={0} role="region" aria-label="장학금 표">
+              <table>
+                <tbody>
+                  <tr><th scope="row">장학금 총액</th><td className="n num">{eok(sch.total)}</td></tr>
+                  <tr><th scope="row">교내 장학금 (학교가 준 것)</th><td className="n num">{eok(sch.inside)}</td></tr>
+                  <tr><th scope="row">교외 장학금 (국가장학금 등)</th><td className="n num">{eok(sch.outside)}</td></tr>
+                  <tr><th scope="row">그중 국가장학금</th><td className="n num">{eok(sch.national)}</td></tr>
+                  {perStudent != null && <tr><th scope="row">재적 학생 1인당</th><td className="n num">약 {perStudent.toLocaleString('ko-KR')}만 원</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {perStudent != null && <p className="sub small">1인당은 장학금 총액({schFile!.year}년)을 재적 학생 {n(u.enrolled?.total)}명({u.enrolled?.year}년 공시)으로 나눈 배우셈 계산입니다. 연도가 달라 대략값입니다.</p>}
+          {rank && (
+            <p className="page-note">
+              <Link href="/universities/joongang-2026">{JOONGANG_2026.title}</Link>에서 <strong>{rank.rank}위</strong>{rank.prev != null ? ` (전년 ${rank.prev}위)` : ''}, {rank.score}점({JOONGANG_2026.maxScore}점 만점)입니다. 순위는 {JOONGANG_2026.publisher}가 매긴 것이며 배우셈은 옮겨 적기만 합니다.
+            </p>
+          )}
+        </section>
+      )}
+
       <section className="band" aria-labelledby="dept-h">
         <header className="sec-head"><div><h2 id="dept-h">학과별 ({depts.length}개)</h2><p className="sub small">{[u.admission?.year ? `신입생 ${u.admission.year}학년도` : null, u.dropout?.baseYear ? `중도탈락 ${u.dropout.baseYear}년` : null, '모집인원 없는 학과 제외'].filter(Boolean).join(' · ')}</p></div></header>
         <div className="table-wrap dept-table" tabIndex={0} role="region" aria-label="학과별 표">
@@ -126,7 +158,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
       </p>
       <aside className="notice info small page-note">
         <p>출처: 교육부 대학알리미 공시(공공데이터포털), {idx.sources.admission.title}, {idx.sources.enrolled.title}, {idx.sources.dropout.title} · 받은 시각 {fmtDateTime(idx.sources.admission.fetchedAt)}</p>
-        <p>학과 행을 더해 대학 단위로 다시 계산했습니다. 등록금·장학금·취업률은 아직 넣지 않았으니 대학알리미에서 확인하세요.</p>
+        <p>학과 행을 더해 대학 단위로 다시 계산했습니다.{sch ? ` 장학금: ${schFile!.source.title}(공공데이터포털, 받은 시각 ${fmtDateTime(schFile!.source.fetchedAt)}). 이 집계에 따로 없는 캠퍼스는 싣지 않습니다.` : ''} 등록금·취업률은 아직 넣지 않았으니 대학알리미에서 확인하세요.</p>
       </aside>
       <div dangerouslySetInnerHTML={{ __html: correctionFormHtml('univ', u.name, u.code, `${siteConfig.siteUrl}/universities/${u.code}`) }} />
     </div>
