@@ -127,3 +127,7 @@ export function filterUniversities(list: UnivSummary[], q: UnivQuery): UnivSumma
 /** 대학별 장학금 (scripts/ingest-univ-scholarship.ts → data/processed/univ-scholarship.json) */
 export type UnivScholarship = { total: number; inside: number | null; outside: number | null; national: number | null };
 export type UnivScholarshipFile = { source: { pk: string; title: string; page: string; fetchedAt: string }; year: number; schools: Record<string, UnivScholarship> };
+
+/** 대학 연혁 (scripts/fetch-univ-history.ts → data/processed/univ-history.json, 위키데이터 CC0) */
+export type UnivHistory = { item: string; founded: number | null; prev: string[]; names: { name: string; from: number }[]; homepage: string | null };
+export type UnivHistoryFile = { source: { title: string; page: string }; fetchedAt: string; schools: Record<string, UnivHistory> };

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getUnivDepts, getUnivIndex, getUnivScholarship } from '@/lib/data/universities-repo';
+import { getUnivDepts, getUnivHistory, getUnivIndex, getUnivScholarship } from '@/lib/data/universities-repo';
 import { JOONGANG_2026 } from '@/lib/data/univ-rankings';
 import { byNumber, setUnivMainRegions, univLabel, type SortDir, type UnivDept } from '@/lib/data/universities';
 import { SortTh } from '@/components/SortTh';
@@ -55,6 +55,12 @@ export default async function UniversityPage({ params, searchParams }: { params:
   const sch = schFile?.schools[u.name] ?? null;
   const perStudent = sch && u.enrolled?.total ? Math.round(sch.total / u.enrolled.total / 1e4) : null;
   const rank = JOONGANG_2026.rows.find((r) => r.code === code) ?? null;
+  const histFile = await getUnivHistory();
+  const hist = histFile?.schools[code] ?? null;
+  // 연혁 줄: 개교 → 이름 바뀐 해 (위키데이터에 적힌 것만)
+  // 받침이 있으면 '으로', 없거나 ㄹ 받침이면 '로'
+  const ro = (w: string) => { const c = w.charCodeAt(w.length - 1) - 0xac00; const j = c >= 0 && c < 11172 ? c % 28 : 0; return j && j !== 8 ? '으로' : '로'; };
+  const histRows = hist ? [...(hist.founded ? [{ year: hist.founded, text: '개교' }] : []), ...hist.names.map((x) => ({ year: x.from, text: `${x.name}${ro(x.name)} 이름` }))].sort((a, b) => a.year - b.year) : [];
   const col = COLS.find(([k]) => k === one(sp.sort)) ?? COLS[0]!;
   const [sortKey, , defDir, get] = col;
   const dir: SortDir = one(sp.dir) === 'asc' || one(sp.dir) === 'desc' ? (one(sp.dir) as SortDir) : defDir;
@@ -85,6 +91,23 @@ export default async function UniversityPage({ params, searchParams }: { params:
         <div><dt>중도탈락률 ({u.dropout?.baseYear ?? '—'})</dt><dd className="num">{u.dropout?.rate ?? '—'}<small>%</small></dd><dd className="fnote">재적 {n(u.dropout?.enrolled)}명 중 {n(u.dropout?.count)}명</dd></div>
         <div><dt>재학생 규모 ({u.enrolled?.year ?? '—'})</dt><dd className="num">{n(u.enrolled?.total)}<small>명</small></dd><dd className="fnote">재적 학생 (휴학 포함) · 학과 {u.departments}개</dd></div>
       </dl>
+
+      {hist && (histRows.length > 0 || hist.prev.length > 0 || hist.homepage) && (
+        <section className="band" aria-labelledby="hist-h">
+          <header className="sec-head"><div><h2 id="hist-h">연혁</h2><p className="sub small">위키데이터에 적힌 개교 연도·이름 변화 (자세한 연혁은 학교 홈페이지)</p></div></header>
+          {histRows.length > 0 && (
+            <div className="table-wrap sch-table" tabIndex={0} role="region" aria-label="연혁 표">
+              <table>
+                <tbody>
+                  {histRows.map((r) => <tr key={`${r.year}-${r.text}`}><th scope="row" className="num">{r.year}년</th><td>{r.text}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {hist.prev.length > 0 && <p className="page-note">전신: {hist.prev.join(', ')}</p>}
+          {hist.homepage && <p className="row go-row"><a className="btn" href={hist.homepage} target="_blank" rel="noopener noreferrer">학교 홈페이지에서 연혁 보기 ↗</a></p>}
+        </section>
+      )}
 
       {trend.length > 1 && (
         <section className="band" aria-labelledby="trend-h">
@@ -158,7 +181,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
       </p>
       <aside className="notice info small page-note">
         <p>출처: 교육부 대학알리미 공시(공공데이터포털), {idx.sources.admission.title}, {idx.sources.enrolled.title}, {idx.sources.dropout.title} · 받은 시각 {fmtDateTime(idx.sources.admission.fetchedAt)}</p>
-        <p>학과 행을 더해 대학 단위로 다시 계산했습니다.{sch ? ` 장학금: ${schFile!.source.title}(공공데이터포털, 받은 시각 ${fmtDateTime(schFile!.source.fetchedAt)}). 이 집계에 따로 없는 캠퍼스는 싣지 않습니다.` : ''} 등록금·취업률은 아직 넣지 않았으니 대학알리미에서 확인하세요.</p>
+        <p>학과 행을 더해 대학 단위로 다시 계산했습니다.{sch ? ` 장학금: ${schFile!.source.title}(공공데이터포털, 받은 시각 ${fmtDateTime(schFile!.source.fetchedAt)}). 이 집계에 따로 없는 캠퍼스는 싣지 않습니다.` : ''}{hist ? ` 연혁: 위키데이터 ${hist.item}(받은 시각 ${fmtDateTime(histFile!.fetchedAt)}).` : ''} 등록금·취업률은 아직 넣지 않았으니 대학알리미에서 확인하세요.</p>
       </aside>
       <div dangerouslySetInnerHTML={{ __html: correctionFormHtml('univ', u.name, u.code, `${siteConfig.siteUrl}/universities/${u.code}`) }} />
     </div>
