@@ -32,7 +32,8 @@ async function get(url: string, init: RequestInit = {}): Promise<Response> {
 const api = async (p: Record<string, string>) => (await get(`${API}?${new URLSearchParams({ format: 'json', formatversion: '2', ...p })}`)).json() as Promise<any>;
 
 export interface GalleryPhoto { title: string; thumb: string; full: string; w: number; h: number; page: string; credit: string; license: string }
-export interface GalleryFile { source: string; fetchedAt: string; items: Record<string, { category: string; photos: GalleryPhoto[] }>; codes: Record<string, string> }
+/** category: 공용 분류에서 고른 것, search: 분류가 없거나 모자라 학교 이름으로 공용 전체를 찾은 것(검색어) */
+export interface GalleryFile { source: string; fetchedAt: string; items: Record<string, { category: string; search?: string; photos: GalleryPhoto[] }>; codes: Record<string, string> }
 
 function pick(pages: any[]): GalleryPhoto[] {
   const out: GalleryPhoto[] = [];
@@ -64,7 +65,48 @@ export function clean(photos: GalleryPhoto[]): GalleryPhoto[] {
 }
 const files = async (cat: string) => pick((await api({ action: 'query', generator: 'categorymembers', gcmtitle: `Category:${cat}`, gcmtype: 'file', gcmlimit: '80', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '500', iiextmetadatafilter: 'LicenseShortName|Artist|NonFree' })).query?.pages);
 
+// 이름으로 공용 전체 찾기: 사진이 4장 못 되는 학교만. 파일 이름에 학교 한글 이름이나 영어 이름(‘University’ 등 뺀 고유 부분)이 있는 것만 받는다
+const squash = (t: string) => t.toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+const enCore = (en: string) => squash(en.replace(/\b(national|university|of|the|college|women'?s|korea|institute|science|and|technology|education)\b/gi, ''));
+async function searchAll(res: GalleryFile) {
+  const ix = JSON.parse(readFileSync(join(ROOT, 'data/processed/universities/index.json'), 'utf8')) as { schools: { code: string; name: string }[] };
+  const items = [...new Set(Object.values(res.codes))];
+  const q = `SELECT ?u ?en WHERE { VALUES ?u { ${items.map((x) => `wd:${x}`).join(' ')} } ?u rdfs:label ?en FILTER(lang(?en)="en") }`;
+  const sp = await (await get('https://query.wikidata.org/sparql', { method: 'POST', headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ query: q }) })).json();
+  const en = new Map<string, string>(sp.results.bindings.map((b: any) => [b.u.value.split('/').pop(), b.en.value]));
+  const done = new Set<string>();
+  for (const s of ix.schools) {
+    const ko = s.name.replace(/\([^)]*\)/g, '').trim();
+    const key = res.codes[s.code] ?? `name:${ko}`;
+    res.codes[s.code] = key;
+    const cur = res.items[key];
+    if (done.has(key) || cur?.search || (cur?.photos.length ?? 0) >= 4) continue;
+    done.add(key);
+    const e = key.startsWith('Q') ? en.get(key) : undefined;
+    const marks = [squash(ko), e && enCore(e).length >= 4 ? enCore(e) : null].filter(Boolean) as string[];
+    let found: GalleryPhoto[] = [];
+    for (const term of [ko, e].filter(Boolean) as string[]) {
+      try {
+        const j = await api({ action: 'query', generator: 'search', gsrsearch: `"${term}" filetype:bitmap`, gsrnamespace: '6', gsrlimit: '50', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '500', iiextmetadatafilter: 'LicenseShortName|Artist|NonFree' });
+        found = found.concat(pick(j.query?.pages).filter((p) => marks.some((m) => squash(p.title).includes(m))));
+      } catch (err) { console.error(`${ko} 찾기 실패: ${(err as Error).message}`); }
+      await sleep(2500);
+    }
+    const photos = clean([...(cur?.photos ?? []), ...found]);
+    res.items[key] = { category: cur?.category ?? '', search: [ko, e].filter(Boolean).join(' · '), photos };
+    writeFileSync(OUT, JSON.stringify(res));
+    console.log(`${ko}: ${cur?.photos.length ?? 0} → ${photos.length}장`);
+  }
+}
+
 async function main() {
+  if (process.argv.includes('--search')) {
+    const f: GalleryFile = JSON.parse(readFileSync(OUT, 'utf8'));
+    await searchAll(f);
+    writeFileSync(OUT, JSON.stringify({ ...f, fetchedAt: new Date().toISOString() }));
+    console.log(`사진 있는 학교코드 ${Object.values(f.codes).filter((k) => (f.items[k]?.photos.length ?? 0) > 0).length}/${Object.keys(f.codes).length}`);
+    return;
+  }
   // --clean: 받아 둔 목록을 지금 거르기 규칙으로 다시 거르기만 한다 (요청 없음)
   if (process.argv.includes('--clean')) {
     const f: GalleryFile = JSON.parse(readFileSync(OUT, 'utf8'));
