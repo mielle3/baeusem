@@ -12,7 +12,7 @@ eduieum.com 과 기존 계정은 손대지 않는다 (이름 변경 전 배포�
 | 도메인 baeusem.com | 가비아에서 구입, 네임서버 → 새 Cloudflare 계정(molly·nash) 연결 완료. CNAME @·www → baeusem.pages.dev, **DNS only** (2026-11-18) |
 | Cloudflare Pages | 새 계정(6fc5a41e…)에 `baeusem`(사이트)·`baeusem-news`(구글 뉴스) 생성·배포 완료. baeusem.com·www 연결 완료 |
 | 배포 방식 | `bash preview/release.sh` → 배포 전용 갈래 `site` 에 결과물 push → GitHub Actions `deploy site` 가 Pages 에 업로드 (작업 환경에서 직접 업로드는 토큰 덮어쓰기로 막힘) |
-| GitHub 저장소 | **mielle3/baeusem (Public, 2026-12-16 옮김)** — 옛 저장소 mielle3/eduieum(Private)은 옛 기록 보관용. Actions 비밀값 CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID 넣음(2026-12-16), 첫 배포 성공(808efee). eduieum 워크플로 세 개 끔 |
+| GitHub 저장소 | **mielle3/baeusem (Public, 2026-12-16 옮김)** — 옛 저장소 mielle3/eduieum(Private)은 옛 기록 보관용. Actions 비밀값 CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID 넣음(2026-12-16), NEIS_API_KEY 넣음(2026-12-19 호규상, 옮길 때 빠져 월간 갱신·전체 빌드가 학원 자료 없이 실패하던 것), 첫 배포 성공(808efee). eduieum 워크플로 세 개 끔 |
 | 통계 | Cloudflare Web Analytics(새 계정, JS Snippet 방식) + 구글 애널리틱스 속성 "배우셈"(구글 태그 GTM-M6CTQZ5J) 연결 완료 (2026-11-18). 운영자 기기는 https://baeusem.com/?notrack=1 로 제외 |
 | 검색 등록 | **완료, 다시 부탁하지 않음.** 2026-12-15 사이트맵을 묶음 목록으로 바꿈(같은 주소 sitemap.xml, 559쪽+학원 138,425곳) — 호규상이 서치어드바이저 재제출도 이미 함. 네이버(메타 태그, 사이트맵·RSS·수집 요청) · 구글(도메인 속성 Cloudflare 확인, 사이트맵 성공 401개) · 다음(robots PIN, 문서·RSS·사이트맵 수집 요청) 완료 (2026-11-19). 다음 웹마스터도구는 사이트 주소+PIN 로그인 방식 |
 | 구글 드라이브 동기화 | 새 구글 클라우드 프로젝트 `baeusem`: Drive API·동의 화면(배우셈, 프로덕션)·웹 클라이언트(baeusem.com·www) 완료, 사이트 반영 (2026-11-18) |
