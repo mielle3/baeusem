@@ -143,6 +143,8 @@ main { min-height: 60vh; padding-bottom: var(--s6); }
 
 /* 입력 칸: 모두 알약 (여러 줄 글은 둥근 상자) */
 .field label { display: block; margin-bottom: var(--s1); font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
+/* 높이는 height로: iOS 사파리는 기본 모양 select에서 min-height를 무시해 입력 칸보다 낮아진다 */
+input:not([type='checkbox']):not([type='radio']), select { height: 42px; }
 input, select, textarea { width: 100%; min-height: 42px; padding: 0 .9rem; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: #fff; }
 input[type='checkbox'], input[type='radio'] { width: 1.15rem; min-height: 1.15rem; padding: 0; accent-color: var(--accent); }
 select { padding-right: 1.9rem; }
@@ -295,7 +297,8 @@ main > .wrap.stack { padding-top: var(--s5); }
 /* 표 */
 .table-wrap { max-width: 100%; min-width: 0; position: relative; overflow-x: auto; border-top: 2px solid var(--ink); }
 .table-wrap:focus-visible { outline: 3px solid var(--accent); }
-table { width: 100%; border-collapse: collapse; font-size: var(--t-base); }
+/* separate: 왼쪽에 고정(sticky)된 칸이 바탕을 칠해도 제 밑줄이 함께 그려지게 (collapse면 줄이 표 소유라 고정 칸에 가려짐) */
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--t-base); }
 th, td { padding: var(--s2) var(--s3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
 thead th { padding-top: var(--s2); padding-bottom: var(--s2); border-bottom: 1.5px solid var(--ink-3); color: var(--ink-2); font-size: var(--t-sm); font-weight: 600; white-space: nowrap; }
 tbody th[scope='row'] { font-weight: 700; white-space: nowrap; }
@@ -576,7 +579,7 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
 .sp-block-h { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s2); padding-bottom: var(--s2); border-bottom: 1.5px solid var(--ink); }
 .sp-block-h .mini { margin: 0; padding: 0; border: 0; }
 .sp-area { display: inline-flex; align-items: center; gap: var(--s2); }
-.sp-area select { width: auto; min-height: 32px; padding: 0 1.6rem 0 .6rem; font-size: var(--t-sm); }
+.sp-area select { width: auto; height: 32px; min-height: 32px; padding: 0 1.6rem 0 .6rem; font-size: var(--t-sm); }
 .sp-area select:disabled { opacity: .55; }
 .sp-fee { width: 100%; font-size: var(--t-base); }
 .sp-fee th, .sp-fee td { padding: var(--s2) var(--s2); vertical-align: middle; }
@@ -853,7 +856,8 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
   .ftr-map nav { gap: 0; }
   .ftr-map nav a { padding: var(--s2) 0; }
   /* 작은 단추·고르기 칸도 폰에서는 높이 40px */
-  .btn.sm, .sp-area select { min-height: 40px; }
+  .btn.sm { min-height: 40px; }
+  .sp-area select { height: 40px; min-height: 40px; }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .figures > div:nth-child(2n) { border-right: 0; }
   .figures > div:nth-child(2n+1) { padding-left: 0; }
