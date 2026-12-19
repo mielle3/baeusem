@@ -126,11 +126,11 @@ export function FeeAsk({ offices, nation, fallback }: { offices: FeeAskOffice[];
           )}
           <p className="ask-basis small">
             {[
-              pick > 0 && v != null ? `${zone.zone}는 공개된 교습소가 30곳 미만이라 ${used.name} 값` : null,
-              v != null ? `교습소 ${used.s!.n[gi]!.toLocaleString('ko-KR')}곳 신고 금액의 중간값` : '교습소 신고 금액 기준',
-              '학원 금액은 공개 자료에 없음',
-              !meta.graded ? '태권도장은 체육시설이라 교육청 자료에 없음' : null,
-            ].filter(Boolean).join(' · ')}
+              pick > 0 && v != null ? `${zone.zone}는 금액을 공개한 교습소가 30곳이 안 되어 ${used.name} 값으로 보여 드립니다.` : null,
+              v != null ? `교습소 ${used.s!.n[gi]!.toLocaleString('ko-KR')}곳이 교육청에 신고한 교습비를 줄 세웠을 때 가운데 금액입니다.` : null,
+              '학원은 교습비가 공개되지 않아 교습소 금액으로만 계산했습니다.',
+              !meta.graded ? '태권도장은 체육시설이라 교육청 자료에 금액이 없습니다.' : null,
+            ].filter(Boolean).join(' ')}
           </p>
           <div className="ask-go">
             <Link className="btn primary" data-ic="search" href={searchHref}>{zone.zone} {meta.label} 학원·교습소 찾기</Link>

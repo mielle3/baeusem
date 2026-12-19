@@ -60,7 +60,7 @@ export function computeTotal(obs: FeeObservation, selectedOptionalIds: string[] 
       unknownItems.push(`${c.label} 부과 조건 미확인`);
     }
   }
-  if (!obs.extrasListed) unknownItems.push('추가 비용(교재·차량 등) 공개 자료에 없음');
+  if (!obs.extrasListed) unknownItems.push('교재비·차량비 같은 추가 비용은 공개되지 않아 상담 때 확인해 주세요');
 
   const complete = unknownItems.length === 0;
   let kind: TotalKind = complete ? 'complete' : 'partial';

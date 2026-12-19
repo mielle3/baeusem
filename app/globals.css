@@ -383,7 +383,7 @@ td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabul
 .filter-bar .field { display: flex; flex-direction: column; justify-content: center; gap: var(--s0); padding: var(--s2) var(--s3); border-left: 1px solid var(--rule); }
 .filter-bar .field:first-child { border-left: 0; }
 .filter-bar label { margin: 0; color: var(--accent-ink); font-size: var(--t-sm); font-weight: 600; }
-.filter-bar select, .filter-bar input:not([type='checkbox']) { min-height: 42px; border-color: var(--rule-2); background-color: var(--field); font-weight: 600; }
+.filter-bar select, .filter-bar input:not([type='checkbox']) { height: 46px; min-height: 46px; border-color: var(--rule-2); background-color: var(--field); font-weight: 600; }
 .filter-bar .fb-go { align-self: center; height: 46px; min-width: 6.5rem; margin: var(--s2); }
 .inst-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 3fr) auto; }
 .lect-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) auto; }
