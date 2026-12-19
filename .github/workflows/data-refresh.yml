@@ -71,4 +71,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/processed/*.json data/geo/cache.json data/geo/by-id.json data/news/*.json docs/review/unclassified-courses.csv || true
           git diff --cached --quiet || git commit -m "data: 외부 자료 월간 갱신 (${GITHUB_RUN_NUMBER})"
+          # 실행 중에 main에 다른 커밋이 올라오면 밀려서 실패하므로(2026-12-19), 그 위에 다시 얹어 올린다
+          git pull --rebase -q origin main
           git push
