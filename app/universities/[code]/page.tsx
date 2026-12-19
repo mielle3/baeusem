@@ -61,8 +61,10 @@ export default async function UniversityPage({ params, searchParams }: { params:
   const galFile = await getUnivGallery();
   const gal = galFile?.items[galFile.codes[code] ?? '']?.photos ?? [];
   const main = !u.campus || u.campus === '본교';
-  // 머리 그림: 받아 둔 대표 사진·로고, 없으면 (본교만) 사진 모음 첫 장
-  const head: EntityImage | null = univImage(code) ?? (main && gal[0] ? { src: gal[0].w > 960 ? gal[0].thumb.replace('/500px-', '/960px-') : gal[0].full, kind: 'photo', alt: `${u.name} 사진`, credit: gal[0].credit, license: gal[0].license, sourceUrl: gal[0].page, via: '위키미디어 공용' } : null);
+  // 머리 그림: 받아 둔 대표 사진 → (본교만) 사진 모음 첫 장 → 로고
+  const reg = univImage(code);
+  const galHead: EntityImage | null = main && gal[0] ? { src: gal[0].w > 960 ? gal[0].thumb.replace('/500px-', '/960px-') : gal[0].full, kind: 'photo', alt: `${u.name} 사진`, credit: gal[0].credit, license: gal[0].license, sourceUrl: gal[0].page, via: '위키미디어 공용' } : null;
+  const head: EntityImage | null = (reg?.kind === 'photo' ? reg : null) ?? galHead ?? reg;
   const galItems = gal.filter((p) => p.page !== head?.sourceUrl).map((p, k) => ({ thumb: p.thumb, full: p.full, alt: `${u.name} 사진 ${k + 1}`, title: p.title, credit: p.credit, license: p.license, page: p.page }));
   const histFile = await getUnivHistory();
   const hist = histFile?.schools[code] ?? null;

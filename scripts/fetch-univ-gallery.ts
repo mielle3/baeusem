@@ -15,7 +15,7 @@ const API = 'https://commons.wikimedia.org/w/api.php';
 const MAX = 8;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const strip = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const SKIP = /logo|emblem|symbol|seal|map|flag|signature|uniform|card|ticket|document|certificate|diploma|portrait|president|poster|chart|graph|coat of arms|mascot|ceremony|festival|concert|protest|solidarity|rally|match|game|meeting|conference|seminar|forum|visit|mou|award|lecture|speech|interview|team|player|students|입학식|졸업식|축제|공연|시위|경기|선수|회의|세미나|포럼|방문|협약|체결|수상|강연|강의|로고|교표|상징|지도|휘장|포스터|총장|교수|초상|학생들/i;
+const SKIP = /logo|emblem|symbol|seal|map|flag|signature|uniform|card|ticket|document|certificate|diploma|portrait|president|poster|chart|graph|coat of arms|mascot|ceremony|festival|concert|protest|solidarity|rally|match|game|meeting|conference|seminar|forum|visit|mou|award|lecture|speech|interview|team|player|students|drill|torch|olympic|bus|hospital|candidate|festi|kakaotalk|medal|magazine|middle school|high school|rowing|model of|lg전자|interior|in museum|신입생|머신|anniversary|summer|입학식|병원|의료원|체험|훈련|메달|시월제|중학교|고등학교|내부|졸업식|축제|공연|시위|경기|선수|회의|세미나|포럼|방문|협약|체결|수상|강연|강의|로고|교표|상징|지도|휘장|포스터|총장|교수|초상|학생들/i;
 // 건물·교정이 보이는 이름을 앞에 둔다
 const GOOD = /campus|hall|building|library|gate|tower|center|centre|museum|chapel|church|dormitory|aerial|view|panorama|main|entrance|square|stadium|gym|lake|garden|캠퍼스|교정|전경|본관|관$|관 |회관|도서관|정문|박물관|기숙사|광장|호수|교회|성당|센터|타워/i;
 
@@ -48,9 +48,31 @@ function pick(pages: any[]): GalleryPhoto[] {
   }
   return out.sort((a, b) => Number(GOOD.test(b.title)) - Number(GOOD.test(a.title)));
 }
+// 거르기: 이름 규칙 + 같은 이름 연작(숫자만 다른 것)은 두 장까지 — 행사 사진이 연작으로 올라오는 일이 많다
+const stem = (t: string) => t.toLowerCase().replace(/[\d\s_().,^\-]+/g, '');
+// 사람이 한 장씩 보고 뺀 파일 (data/univ-gallery-exclude.txt)
+const EXCLUDE = new Set(existsSync(join(ROOT, 'data/univ-gallery-exclude.txt')) ? readFileSync(join(ROOT, 'data/univ-gallery-exclude.txt'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')) : []);
+export function clean(photos: GalleryPhoto[]): GalleryPhoto[] {
+  const seen = new Set<string>(EXCLUDE), per = new Map<string, number>();
+  return photos.filter((p) => {
+    if (SKIP.test(p.title) || seen.has(p.page)) return false;
+    seen.add(p.page);
+    const k = stem(p.title), c = per.get(k) ?? 0;
+    per.set(k, c + 1);
+    return c < 2;
+  }).sort((a, b) => Number(GOOD.test(b.title)) - Number(GOOD.test(a.title))).slice(0, MAX);
+}
 const files = async (cat: string) => pick((await api({ action: 'query', generator: 'categorymembers', gcmtitle: `Category:${cat}`, gcmtype: 'file', gcmlimit: '80', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '500', iiextmetadatafilter: 'LicenseShortName|Artist|NonFree' })).query?.pages);
 
 async function main() {
+  // --clean: 받아 둔 목록을 지금 거르기 규칙으로 다시 거르기만 한다 (요청 없음)
+  if (process.argv.includes('--clean')) {
+    const f: GalleryFile = JSON.parse(readFileSync(OUT, 'utf8'));
+    for (const v of Object.values(f.items)) v.photos = clean(v.photos);
+    writeFileSync(OUT, JSON.stringify(f));
+    console.log(`다시 거름: ${Object.values(f.items).reduce((n, v) => n + v.photos.length, 0)}장`);
+    return;
+  }
   const hist = JSON.parse(readFileSync(join(ROOT, 'data/processed/univ-history.json'), 'utf8')).schools as Record<string, { item: string }>;
   const items = [...new Set(Object.values(hist).map((x) => x.item))];
   const q = `SELECT ?u ?cat WHERE { VALUES ?u { ${items.map((x) => `wd:${x}`).join(' ')} } ?u wdt:P373 ?cat }`;
@@ -77,8 +99,7 @@ async function main() {
           await sleep(2500);
         }
       }
-      const seen = new Set<string>();
-      photos = photos.filter((p) => !seen.has(p.page) && seen.add(p.page)).sort((a, b) => Number(GOOD.test(b.title)) - Number(GOOD.test(a.title))).slice(0, MAX);
+      photos = clean(photos);
       res.items[item] = { category: cat, photos };
       writeFileSync(OUT, JSON.stringify(res));
       n++;
