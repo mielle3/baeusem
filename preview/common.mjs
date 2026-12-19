@@ -64,8 +64,8 @@ export function copyData(dataRoot, catalogDir) {
   if (existsSync(join(lecDir, 'shards'))) cpSync(join(lecDir, 'shards'), join(dataRoot, 'lectures'), { recursive: true });
   const univDir = join(root, 'data/processed/universities');
   if (existsSync(join(univDir, 'index.json'))) cpSync(univDir, join(dataRoot, 'univ'), { recursive: true });
-  // universities/ 폴더 밖에 두는 보탬 자료(대학 자료 갱신이 그 폴더를 통째로 다시 만들기 때문): 장학금·연혁
-  for (const [src, name] of [['univ-scholarship.json', 'scholarship.json'], ['univ-history.json', 'history.json']]) {
+  // universities/ 폴더 밖에 두는 보탬 자료(대학 자료 갱신이 그 폴더를 통째로 다시 만들기 때문): 장학금·연혁·사진 모음
+  for (const [src, name] of [['univ-scholarship.json', 'scholarship.json'], ['univ-history.json', 'history.json'], ['univ-gallery.json', 'gallery.json']]) {
     const f = join(root, 'data/processed', src);
     if (existsSync(f)) { mkdirSync(join(dataRoot, 'univ'), { recursive: true }); cpSync(f, join(dataRoot, 'univ', name)); }
   }

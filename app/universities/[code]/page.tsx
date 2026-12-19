@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getUnivDepts, getUnivHistory, getUnivIndex, getUnivScholarship } from '@/lib/data/universities-repo';
+import { getUnivDepts, getUnivGallery, getUnivHistory, getUnivIndex, getUnivScholarship } from '@/lib/data/universities-repo';
 import { JOONGANG_2026 } from '@/lib/data/univ-rankings';
 import { byNumber, setUnivMainRegions, univLabel, type SortDir, type UnivDept } from '@/lib/data/universities';
 import { SortTh } from '@/components/SortTh';
 import { EntityPhoto } from '@/components/EntityPhoto';
+import { PhotoGallery } from '@/components/PhotoGallery';
+import type { EntityImage } from '@/lib/images';
 import { univImage } from '@/lib/images';
 import { fmtDateTime } from '@/lib/labels';
 import { univSentences } from '@/lib/univ-text';
@@ -55,6 +57,13 @@ export default async function UniversityPage({ params, searchParams }: { params:
   const sch = schFile?.schools[u.name] ?? null;
   const perStudent = sch && u.enrolled?.total ? Math.round(sch.total / u.enrolled.total / 1e4) : null;
   const rank = JOONGANG_2026.rows.find((r) => r.code === code) ?? null;
+  // 사진 모음(위키미디어 공용 분류). 본교가 아닌 캠퍼스는 학교 전체 분류라 다른 캠퍼스 사진일 수 있어 그렇게 적는다
+  const galFile = await getUnivGallery();
+  const gal = galFile?.items[galFile.codes[code] ?? '']?.photos ?? [];
+  const main = !u.campus || u.campus === '본교';
+  // 머리 그림: 받아 둔 대표 사진·로고, 없으면 (본교만) 사진 모음 첫 장
+  const head: EntityImage | null = univImage(code) ?? (main && gal[0] ? { src: gal[0].w > 960 ? gal[0].thumb.replace('/500px-', '/960px-') : gal[0].full, kind: 'photo', alt: `${u.name} 사진`, credit: gal[0].credit, license: gal[0].license, sourceUrl: gal[0].page, via: '위키미디어 공용' } : null);
+  const galItems = gal.filter((p) => p.page !== head?.sourceUrl).map((p, k) => ({ thumb: p.thumb, full: p.full, alt: `${u.name} 사진 ${k + 1}`, title: p.title, credit: p.credit, license: p.license, page: p.page }));
   const histFile = await getUnivHistory();
   const hist = histFile?.schools[code] ?? null;
   // 연혁 줄: 개교 → 이름 바뀐 해 (위키데이터에 적힌 것만)
@@ -78,13 +87,15 @@ export default async function UniversityPage({ params, searchParams }: { params:
   const maxComp = Math.max(1, ...trend.map((t) => t.competition ?? 0));
   return (
     <div className="wrap search-page univ-page">
-      <header className="page-head">
+      <header className={head ? 'page-head has-photo' : 'page-head'}>
+        <div>
         <p className="kicker"><Link href="/universities">대학 정보</Link> · {u.region}</p>
         <h1>{univLabel(u)}</h1>
         <p className="sub">{u.region} · {u.capital} · {u.founder} · {u.type}{u.status === '신설' ? ' · 신설' : ''}</p>
         <div className="region-lead">{univSentences(u, idx.schools, depts).map((t) => <p key={t}>{t}</p>)}</div>
+        </div>
+        <EntityPhoto img={head} />
       </header>
-      <EntityPhoto img={univImage(code)} />
       <dl className="figures">
         <div><dt>신입생 충원율 ({u.admission?.year ?? '—'})</dt><dd className="num">{u.admission?.fillRate ?? '—'}<small>%</small></dd><dd className="fnote">모집 {n(u.admission?.recruit)}명 중 입학 {n(u.admission?.entrants)}명 (정원 내)</dd></div>
         <div><dt>경쟁률 ({u.admission?.year ?? '—'})</dt><dd className="num">{u.admission?.competition ?? '—'}<small> : 1</small></dd><dd className="fnote">지원자 {n(u.admission?.applicants)}명 (정원 내)</dd></div>
@@ -109,6 +120,13 @@ export default async function UniversityPage({ params, searchParams }: { params:
         </section>
       )}
 
+      {galItems.length > 0 && (
+        <section className="band" aria-labelledby="gal-h">
+          <header className="sec-head"><div><h2 id="gal-h">캠퍼스 사진 ({galItems.length}장)</h2><p className="sub small">{main ? '누르면 크게 볼 수 있습니다' : '학교 전체 분류의 사진이라 이 캠퍼스가 아닐 수 있습니다. 누르면 크게 볼 수 있습니다'}</p></div></header>
+          <PhotoGallery items={galItems} via="위키미디어 공용" />
+          <p className="page-note">사진: 위키미디어 공용 분류 「{galFile!.items[galFile!.codes[code]!]!.category}」에서 자유 이용 허락 사진만 골랐습니다. 저작자와 이용 허락은 사진을 누르면 나옵니다.</p>
+        </section>
+      )}
       {trend.length > 1 && (
         <section className="band" aria-labelledby="trend-h">
           <header className="sec-head"><div><h2 id="trend-h">최근 {trend.length}년 추이</h2><p className="sub small">학년도별 신입생 충원율과 경쟁률 (정원 내)</p></div></header>

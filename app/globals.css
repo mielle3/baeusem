@@ -311,12 +311,28 @@ td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabul
 .entity-photo img { display: block; max-width: 100%; height: auto; border-radius: var(--r-card); }
 .entity-photo.ep-photo img { width: 100%; max-width: 720px; aspect-ratio: 16 / 9; object-fit: cover; }
 .entity-photo.ep-logo img { max-height: 96px; width: auto; }
-.entity-photo figcaption { margin-top: var(--s1); font-size: .8125rem; color: var(--sub); }
+.entity-photo figcaption { margin-top: var(--s1); font-size: var(--t-xs); color: var(--ink-3); }
+/* 머리 오른쪽 그림 칸 (호규상 12/19 "오른편 공간에 일정한 크기의 학교 이미지"): 사진·로고 모두 같은 4:3 틀 */
+.page-head.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s6); align-items: start; }
+.page-head.has-photo .entity-photo { margin: 0; }
+.page-head.has-photo .entity-photo img { width: 100%; max-width: none; max-height: none; aspect-ratio: 4 / 3; }
+.page-head.has-photo .ep-photo img { object-fit: cover; }
+.page-head.has-photo .ep-logo img { object-fit: contain; padding: var(--s6); background: var(--card); border: 1px solid var(--edge); }
+/* 사진 모음 (components/PhotoGallery): 4:3 칸을 고르게, 누르면 대화창에 크게 */
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s3); }
+.gallery button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--r-sm); overflow: hidden; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s; }
+.gallery button:hover img { transform: scale(1.03); }
+.gallery-box { max-width: min(96vw, 1100px); }
+.gallery-box figure { margin: 0; }
+.gallery-box img { display: block; max-width: 100%; max-height: 72vh; margin: 0 auto; border-radius: var(--r-sm); }
+.gallery-box figcaption { margin-top: var(--s2); font-size: var(--t-xs); color: var(--ink-3); overflow-wrap: anywhere; }
+.gallery-nav { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin-top: var(--s3); }
 /* 누르면 정렬되는 표 머리 (components/SortTh) */
 .sort-th { color: inherit; text-decoration: none; display: inline-flex; align-items: baseline; gap: var(--s1); }
 .sort-th:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .sort-th.on { color: var(--ink); font-weight: 700; }
-.sort-mark { font-size: .75em; color: var(--sub); }
+.sort-mark { font-size: .75em; color: var(--ink-3); }
 .sort-th.on .sort-mark { color: var(--accent); }
 .univ-table, .dept-table, .trend-table, .sch-table { border-top: 2px solid var(--ink); overflow-x: auto; }
 .univ-table tbody th[scope='row'], .dept-table tbody th[scope='row'] { min-width: 11rem; white-space: normal; }
@@ -780,6 +796,8 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
   .map { height: 360px; }
 }
 @media (max-width: 900px) {
+  .page-head.has-photo { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .page-head.has-photo .entity-photo { max-width: 480px; }
   .ask { grid-template-columns: 1fr; grid-template-areas: 'q' 'chart' 'photo'; grid-template-rows: auto; }
   .ask-photo { aspect-ratio: 4 / 3; }
   .gbar-pair, .life-grid, .rep-list, .upcoming-cols { grid-template-columns: 1fr; gap: var(--s4); }

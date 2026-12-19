@@ -1,0 +1,95 @@
+/**
+ * 대학 사진 모음: 위키데이터 항목(univ-history.json 의 학교코드 → 항목)의 공용 분류(P373)에서 사진을 여러 장 고른다.
+ *   NODE_USE_ENV_PROXY=1 npx tsx scripts/fetch-univ-gallery.ts
+ * 결과: data/processed/univ-gallery.json (그림 파일은 받지 않고 위키미디어 공용의 축소본 주소와 저작자·이용 허락만 적는다)
+ * 고르는 기준: 자유 이용 허락, JPEG, 가로 1000px 이상의 가로 사진, 로고·지도·문서·인물 사진으로 보이는 이름 제외.
+ *   분류에 사진이 모자라면 하위 분류(건물·캠퍼스 등) 몇 개를 더 본다. 위키미디어 요청 제한(429)이면 알려 준 만큼 기다린다.
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ROOT = join(__dirname, '..');
+const OUT = join(ROOT, 'data/processed/univ-gallery.json');
+const UA = { 'User-Agent': 'baeusem-data/1.0 (https://baeusem.com; contact@baeusem.com)' };
+const API = 'https://commons.wikimedia.org/w/api.php';
+const MAX = 8;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const strip = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const SKIP = /logo|emblem|symbol|seal|map|flag|signature|uniform|card|ticket|document|certificate|diploma|portrait|president|poster|chart|graph|coat of arms|mascot|ceremony|festival|concert|protest|solidarity|rally|match|game|meeting|conference|seminar|forum|visit|mou|award|lecture|speech|interview|team|player|students|입학식|졸업식|축제|공연|시위|경기|선수|회의|세미나|포럼|방문|협약|체결|수상|강연|강의|로고|교표|상징|지도|휘장|포스터|총장|교수|초상|학생들/i;
+// 건물·교정이 보이는 이름을 앞에 둔다
+const GOOD = /campus|hall|building|library|gate|tower|center|centre|museum|chapel|church|dormitory|aerial|view|panorama|main|entrance|square|stadium|gym|lake|garden|캠퍼스|교정|전경|본관|관$|관 |회관|도서관|정문|박물관|기숙사|광장|호수|교회|성당|센터|타워/i;
+
+async function get(url: string, init: RequestInit = {}): Promise<Response> {
+  for (let i = 0; i < 8; i++) {
+    const r = await fetch(url, { ...init, headers: { ...UA, ...(init.headers ?? {}) }, signal: AbortSignal.timeout(90000) }).catch(() => null);
+    if (r?.ok) return r;
+    if (r && r.status !== 429 && r.status < 500) throw new Error(`HTTP ${r.status}`);
+    const wait = Number(r?.headers.get('retry-after') ?? 0) * 1000 || 15000 * (i + 1);
+    await sleep(wait + 1000);
+  }
+  throw new Error('받기 실패');
+}
+const api = async (p: Record<string, string>) => (await get(`${API}?${new URLSearchParams({ format: 'json', formatversion: '2', ...p })}`)).json() as Promise<any>;
+
+export interface GalleryPhoto { title: string; thumb: string; full: string; w: number; h: number; page: string; credit: string; license: string }
+export interface GalleryFile { source: string; fetchedAt: string; items: Record<string, { category: string; photos: GalleryPhoto[] }>; codes: Record<string, string> }
+
+function pick(pages: any[]): GalleryPhoto[] {
+  const out: GalleryPhoto[] = [];
+  for (const p of pages ?? []) {
+    const ii = p.imageinfo?.[0];
+    if (!ii || ii.mime !== 'image/jpeg' || ii.width < 1000 || ii.width < ii.height || SKIP.test(p.title)) continue;
+    const m = ii.extmetadata ?? {};
+    const license = strip(m.LicenseShortName?.value ?? '');
+    if (String(m.NonFree?.value ?? '').toLowerCase() === 'true' || !/CC|Public domain|PD|GFDL/i.test(license)) continue;
+    const thumb: string = String(ii.thumburl ?? '').split('?')[0]!;
+    if (!thumb?.includes('/500px-')) continue;
+    out.push({ title: p.title.replace(/^File:/, '').replace(/\.jpe?g$/i, ''), thumb, full: ii.width > 1280 ? thumb.replace('/500px-', '/1280px-') : String(ii.url).split('?')[0]!, w: ii.width, h: ii.height, page: ii.descriptionurl, credit: (strip(m.Artist?.value ?? '') || '위키미디어 공용 기여자').slice(0, 120), license });
+  }
+  return out.sort((a, b) => Number(GOOD.test(b.title)) - Number(GOOD.test(a.title)));
+}
+const files = async (cat: string) => pick((await api({ action: 'query', generator: 'categorymembers', gcmtitle: `Category:${cat}`, gcmtype: 'file', gcmlimit: '80', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '500', iiextmetadatafilter: 'LicenseShortName|Artist|NonFree' })).query?.pages);
+
+async function main() {
+  const hist = JSON.parse(readFileSync(join(ROOT, 'data/processed/univ-history.json'), 'utf8')).schools as Record<string, { item: string }>;
+  const items = [...new Set(Object.values(hist).map((x) => x.item))];
+  const q = `SELECT ?u ?cat WHERE { VALUES ?u { ${items.map((x) => `wd:${x}`).join(' ')} } ?u wdt:P373 ?cat }`;
+  const sp = await (await get('https://query.wikidata.org/sparql', { method: 'POST', headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ query: q }) })).json();
+  const cats = new Map<string, string>(sp.results.bindings.map((b: any) => [b.u.value.split('/').pop(), b.cat.value]));
+  // 이어받기: 이미 받은 항목은 둔다 (--refresh 면 처음부터)
+  const prev: GalleryFile | null = existsSync(OUT) && !process.argv.includes('--refresh') ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+  const res: GalleryFile = { source: '위키미디어 공용 (위키데이터 P373 분류)', fetchedAt: new Date().toISOString(), items: prev?.items ?? {}, codes: {} };
+  for (const [code, h] of Object.entries(hist)) res.codes[code] = h.item;
+  let n = 0;
+  for (const item of items) {
+    const cat = cats.get(item);
+    if (!cat || res.items[item]) continue;
+    try {
+      let photos = await files(cat);
+      await sleep(2500);
+      if (photos.filter((p) => GOOD.test(p.title)).length < 4) {
+        const subs = ((await api({ action: 'query', list: 'categorymembers', cmtitle: `Category:${cat}`, cmtype: 'subcat', cmlimit: '50' })).query?.categorymembers ?? []) as { title: string }[];
+        await sleep(2500);
+        const good = subs.map((s) => s.title.replace(/^Category:/, '')).filter((t) => /building|campus|hall|library|gate|view|aerial|캠퍼스|건물|도서관/i.test(t) && !SKIP.test(t)).slice(0, 3);
+        for (const s of good) {
+          if (photos.length >= MAX) break;
+          photos = photos.concat(await files(s));
+          await sleep(2500);
+        }
+      }
+      const seen = new Set<string>();
+      photos = photos.filter((p) => !seen.has(p.page) && seen.add(p.page)).sort((a, b) => Number(GOOD.test(b.title)) - Number(GOOD.test(a.title))).slice(0, MAX);
+      res.items[item] = { category: cat, photos };
+      writeFileSync(OUT, JSON.stringify(res));
+      n++;
+      console.log(`${item} ${cat}: ${photos.length}장`);
+    } catch (e) {
+      console.error(`${item} ${cat} 실패: ${(e as Error).message}`);
+    }
+  }
+  writeFileSync(OUT, JSON.stringify(res));
+  const withPhotos = Object.entries(res.codes).filter(([, it]) => (res.items[it]?.photos.length ?? 0) > 0).length;
+  console.log(`새로 본 항목 ${n} · 사진 있는 학교코드 ${withPhotos}/${Object.keys(res.codes).length}`);
+}
+
+if (require.main === module) main();

@@ -1,7 +1,7 @@
 import 'server-only';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { UnivDept, UnivHistoryFile, UnivIndex, UnivScholarshipFile } from './universities';
+import type { UnivDept, UnivGalleryFile, UnivHistoryFile, UnivIndex, UnivScholarshipFile } from './universities';
 
 const dir = () => join(process.cwd(), 'data/processed/universities');
 let cache: UnivIndex | null | undefined;
@@ -21,20 +21,18 @@ export async function getUnivDepts(code: string): Promise<UnivDept[] | null> {
   return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
 }
 
-let schCache: UnivScholarshipFile | null | undefined;
-/** data/processed/univ-scholarship.json (scripts/ingest-univ-scholarship.ts). 없으면 null */
-export async function getUnivScholarship(): Promise<UnivScholarshipFile | null> {
-  if (schCache !== undefined && process.env.NODE_ENV === 'production') return schCache;
-  const p = join(process.cwd(), 'data/processed/univ-scholarship.json');
-  schCache = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
-  return schCache ?? null;
+// universities/ 폴더 밖의 보탬 자료 (대학 자료 갱신이 그 폴더를 통째로 다시 만들기 때문). 없으면 null
+const extraCache = new Map<string, unknown>();
+function readExtra<T>(file: string): T | null {
+  if (extraCache.has(file) && process.env.NODE_ENV === 'production') return extraCache.get(file) as T | null;
+  const p = join(process.cwd(), 'data/processed', file);
+  const v = existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : null;
+  extraCache.set(file, v);
+  return v;
 }
-
-let histCache: UnivHistoryFile | null | undefined;
-/** data/processed/univ-history.json (scripts/fetch-univ-history.ts). 없으면 null */
-export async function getUnivHistory(): Promise<UnivHistoryFile | null> {
-  if (histCache !== undefined && process.env.NODE_ENV === 'production') return histCache;
-  const p = join(process.cwd(), 'data/processed/univ-history.json');
-  histCache = existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
-  return histCache ?? null;
-}
+/** scripts/ingest-univ-scholarship.ts */
+export const getUnivScholarship = async () => readExtra<UnivScholarshipFile>('univ-scholarship.json');
+/** scripts/fetch-univ-history.ts */
+export const getUnivHistory = async () => readExtra<UnivHistoryFile>('univ-history.json');
+/** scripts/fetch-univ-gallery.ts */
+export const getUnivGallery = async () => readExtra<UnivGalleryFile>('univ-gallery.json');
