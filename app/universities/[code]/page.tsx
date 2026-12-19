@@ -124,7 +124,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
 
       {galItems.length > 0 && (
         <section className="band" aria-labelledby="gal-h">
-          <header className="sec-head"><div><h2 id="gal-h">캠퍼스 사진 ({galItems.length}장)</h2><p className="sub small">{main ? '누르면 크게 볼 수 있습니다' : '학교 전체 분류의 사진이라 이 캠퍼스가 아닐 수 있습니다. 누르면 크게 볼 수 있습니다'}</p></div></header>
+          <header className="sec-head"><div><h2 id="gal-h">캠퍼스 사진 ({galItems.length}장)</h2><p className="sub small">{main ? '눌러서 크게 보기' : '학교 전체 사진이라 다른 캠퍼스 사진이 섞여 있을 수 있습니다. 눌러서 크게 볼 수 있습니다.'}</p></div></header>
           <PhotoGallery items={galItems} via="위키미디어 공용" />
           <p className="page-note">사진: 위키미디어 공용 분류 「{galFile!.items[galFile!.codes[code]!]!.category}」에서 자유 이용 허락 사진만 골랐습니다. 저작자와 이용 허락은 사진을 누르면 나옵니다.</p>
         </section>
