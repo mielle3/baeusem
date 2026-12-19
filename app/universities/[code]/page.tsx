@@ -95,6 +95,12 @@ export default async function UniversityPage({ params, searchParams }: { params:
         <h1>{univLabel(u)}</h1>
         <p className="sub">{u.region} · {u.capital} · {u.founder} · {u.type}{u.status === '신설' ? ' · 신설' : ''}</p>
         <div className="region-lead">{univSentences(u, idx.schools, depts).map((t) => <p key={t}>{t}</p>)}</div>
+        <ul className="ulinks" aria-label="바로 가기">
+          {hist?.homepage && <li><a href={hist.homepage} target="_blank" rel="noopener noreferrer"><span className="ul-ic" data-ul="home" />학교 홈페이지</a></li>}
+          <li><a href="https://www.academyinfo.go.kr" target="_blank" rel="noopener noreferrer"><span className="ul-ic" data-ul="chart" />대학알리미 공시</a></li>
+          <li><a href="https://www.adiga.kr" target="_blank" rel="noopener noreferrer"><span className="ul-ic" data-ul="cap" />어디가 입시 정보</a></li>
+          <li><a href={`https://map.naver.com/p/search/${encodeURIComponent(u.name)}`} target="_blank" rel="noopener noreferrer"><span className="ul-ic" data-ul="pin" />지도에서 보기</a></li>
+        </ul>
         </div>
         <EntityPhoto img={head} />
       </header>
@@ -118,7 +124,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
             </div>
           )}
           {hist.prev.length > 0 && <p className="page-note">전신: {hist.prev.join(', ')}</p>}
-          {hist.homepage && <p className="row go-row"><a className="btn" href={hist.homepage} target="_blank" rel="noopener noreferrer">학교 홈페이지에서 연혁 보기 ↗</a></p>}
+          {hist.homepage && <p className="row go-row"><a className="btn" data-ic="home" href={hist.homepage} target="_blank" rel="noopener noreferrer">학교 홈페이지에서 연혁 보기</a></p>}
         </section>
       )}
 
@@ -195,8 +201,6 @@ export default async function UniversityPage({ params, searchParams }: { params:
       </section>
 
       <p className="row go-row">
-        <a className="btn" href="https://www.academyinfo.go.kr" target="_blank" rel="noopener noreferrer">대학알리미에서 더 보기 ↗</a>
-        <a className="btn" href="https://www.adiga.kr" target="_blank" rel="noopener noreferrer">어디가 (모집요강·입시 결과) ↗</a>
         <Link className="btn ghost" href={`/universities?region=${encodeURIComponent(u.region)}`}>{u.region} 다른 대학</Link>
       </p>
       <aside className="notice info small page-note">
