@@ -22,7 +22,8 @@ export type School = {
   opened?: string; anniv?: string; loaded?: string; region?: string; majors?: string[];
 };
 
-const s = (v: string | null | undefined) => (v ?? '').trim() || undefined;
+// 나이스는 빈 칸을 '.'·'-' 같은 기호로 채운 곳이 있다(영어 이름 '.', 2026-12-20 확인): 글자·숫자가 없으면 빈 값
+const s = (v: string | null | undefined) => { const t = (v ?? '').trim(); return /[\p{L}\p{N}]/u.test(t) ? t : undefined; };
 const ymd = (v: string | null | undefined) => (/^\d{8}$/.test(v ?? '') ? `${v!.slice(0, 4)}-${v!.slice(4, 6)}-${v!.slice(6, 8)}` : undefined);
 const web = (v: string | null | undefined) => {
   const t = s(v);
