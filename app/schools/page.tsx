@@ -4,6 +4,7 @@ import { getSchoolIndex } from '@/lib/data/schools-repo';
 import { MoreLink, shownCount } from '@/components/MoreLink';
 import { fmtDateTime } from '@/lib/labels';
 import { iGa } from '@/lib/josa';
+import { SCHOOL_KINDS, SchoolSearchForm } from '@/components/SchoolSearchForm';
 
 export const metadata: Metadata = {
   title: '학교 찾기 · 전국 초·중·고 주소·개교기념일·홈페이지',
@@ -12,10 +13,10 @@ export const metadata: Metadata = {
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
-const KINDS: [string, (k: string) => boolean][] = [
-  ['초등학교', (k) => /초등/.test(k)], ['중학교', (k) => /중학/.test(k)], ['고등학교', (k) => /고등/.test(k)],
-  ['그 밖의 학교', (k) => !/초등|중학|고등/.test(k)],
-];
+const TEST: Record<(typeof SCHOOL_KINDS)[number], (k: string) => boolean> = {
+  초등학교: (k) => /초등/.test(k), 중학교: (k) => /중학/.test(k), 고등학교: (k) => /고등/.test(k), '그 밖의 학교': (k) => !/초등|중학|고등/.test(k),
+};
+const KINDS = SCHOOL_KINDS.map((k) => [k, TEST[k]] as const);
 
 /** 학교 이름 찾기: 이름을 넣었을 때만 전국 목록(data/schools-index.json)을 받는다 */
 export default async function SchoolsPage({ searchParams }: { searchParams: SP }) {
@@ -30,15 +31,9 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
       <header className="page-head">
         <p className="kicker">학교 정보</p>
         <h1>학교 찾기</h1>
-        <p className="sub">전국 초·중·고의 주소, 설립일, 개교기념일, 홈페이지와 그 동네 학년별 학원비를 학교 이름으로 찾아볼 수 있습니다.</p>
+        <p className="sub">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정과 그 동네 학년별 학원비를 학교 이름으로 찾아볼 수 있습니다.</p>
       </header>
-      <form method="get" className="filter-bar school-bar" role="search" aria-label="학교 찾기">
-        <div className="field"><label htmlFor="kind">학교급</label>
-          <select id="kind" name="kind" defaultValue={kind?.[0] ?? ''}><option value="">전체</option>{KINDS.map(([k]) => <option key={k} value={k}>{k}</option>)}</select>
-        </div>
-        <div className="field"><label htmlFor="q">학교 이름</label><input id="q" name="q" defaultValue={q} placeholder="예: 가락, 서울고" required /></div>
-        <button className="btn primary fb-go" type="submit">찾기</button>
-      </form>
+      <SchoolSearchForm kind={kind?.[0]} q={q} />
       {!q ? (
         <div className="empty"><p><strong>학교 이름을 넣어 찾아 주세요</strong></p><p className="sub">동네 학교 목록은 <Link href="/regions">지역별 현황</Link>의 시·군·구 화면 아래에 있습니다.</p></div>
       ) : !idx ? (

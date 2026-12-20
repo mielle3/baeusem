@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SchoolSearchForm } from '@/components/SchoolSearchForm';
 import { siteConfig } from '@/lib/config';
 import { areas, getCatalog } from '@/lib/data/repo';
 import { SUBJECTS, fmtDateTime } from '@/lib/labels';
@@ -80,6 +81,14 @@ export default async function Home() {
       <div className="wrap">
 
         <LifeStageExplorer areas={[...areas()].sort((x, y) => OFFICE_ORDER.indexOf(x.office) - OFFICE_ORDER.indexOf(y.office)).map((a) => ({ office: a.office, zones: a.zones.map((z) => z.zone).filter((z) => z !== '구역 미상') }))} />
+
+        {/* 학교 찾기: 초·중·고 학교 쪽(/schools/:code)으로 들어가는 길 */}
+        <section className="band" aria-labelledby="sch-h">
+          <header className="sec-head">
+            <div><h2 id="sch-h">학교 찾기</h2><p className="sub small">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정과 그 동네 학년별 학원비를 학교 이름으로 찾아봅니다.</p></div>
+          </header>
+          <SchoolSearchForm idp="home-" />
+        </section>
 
         {/* 평생교육: 학원과 다른 별도 서비스. 소개 + 대표 수치 + 검색 진입 */}
         <section className="band home-ll" aria-labelledby="ll-h">
