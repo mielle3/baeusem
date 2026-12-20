@@ -56,7 +56,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
         </details>
       </form>
       {!needArea && <div className="search-meta">
-        <p className="small sub">조건에 맞는 곳 <strong className="num">{total.toLocaleString('ko-KR')}</strong>곳{partial ? ' · 검색어가 넓어 일부 지역만 찾았습니다' : ''} · 교습비는 공개된 교습소의 신고 금액이며 적용 기간(1개월·4주 등)은 공개 자료에 없습니다{ds.meta.sampleOnly ? ' · 현재 개발용 표본' : ''}</p>
+        <p className="small sub">조건에 맞는 곳은 <strong className="num">{total.toLocaleString('ko-KR')}</strong>곳입니다.{partial ? ' 검색어가 넓어 일부 지역만 찾았습니다.' : ''} 교습비는 공개된 교습소의 신고 금액이며, 적용 기간(1개월·4주 등)은 공개 자료에 없습니다.{ds.meta.sampleOnly ? ' 현재 개발용 표본입니다.' : ''}</p>
         <nav className="seg" aria-label="보기 방식">
           <Link href={keep('map')} aria-current={view === 'map' ? 'page' : undefined}>지도</Link>
           <Link href={keep('list')} aria-current={view === 'list' ? 'page' : undefined}>목록</Link>
