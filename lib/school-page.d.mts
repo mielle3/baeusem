@@ -15,7 +15,8 @@ export type SchoolListRow = [code: string, name: string, kind: string, found: st
 export const SCHOOL_BUCKETS: number;
 export function schoolBucket(code: string): number;
 export function gradeOf(kind: string): 'elementary' | 'middle' | 'high' | null;
-export function schoolMeta(s: School, area?: SchoolArea | null, today?: string): { title: string; description: string };
+export function schoolIndexable(s: Partial<Pick<School, 'sched' | 'meals'>> & object): boolean;
+export function schoolMeta(s: School, area?: SchoolArea | null, today?: string): { title: string; description: string; robots: { index: boolean; follow: boolean } };
 export function schoolBody(s: School, area: SchoolArea | null | undefined, nation: GradeTable | null | undefined, o?: { url?: string; fetchedAt?: string; siblings?: SchoolListRow[] | null; schedAt?: string; mealsAt?: string; today?: string }): string;
 export function schoolLd(s: School, url: string): string;
 export type SchoolIndexRow = [code: string, name: string, kind: string, where: string];

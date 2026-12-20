@@ -211,8 +211,9 @@ for (const path of routes) {
 
 // 학원 자료 묶음(data/a/<번호>.json): 함수가 요청 때 학원 하나를 찾는 데 쓴다. [학원, 시군구 화면 ID, 그림(lib/images 목록에 있을 때)]
 const academyIds = [];
+let academyTotal = 0;
 {
-  const { bucketOf, BUCKETS } = await import(pathToFileURL(join(root, 'lib/academy-page.mjs')).href);
+  const { bucketOf, BUCKETS, academyIndexable } = await import(pathToFileURL(join(root, 'lib/academy-page.mjs')).href);
   const { readdirSync } = await import('node:fs');
   const buckets = Array.from({ length: BUCKETS }, () => ({}));
   const imgPath = join(root, 'data/processed/images.json');
@@ -224,13 +225,15 @@ const academyIds = [];
       for (const a of JSON.parse(readFileSync(join(shardDir, office, f), 'utf8'))) {
         const { fetchedAt, location, ...rest } = a;
         buckets[bucketOf(a.id)][a.id] = academyImgs[a.id] ? [rest, regionId, academyImgs[a.id]] : [rest, regionId];
-        academyIds.push(a.id);
+        // 사이트맵에는 검색 노출하는 학원만 (lib/academy-page.mjs academyIndexable)
+        if (academyIndexable(a)) academyIds.push(a.id);
+        academyTotal++;
       }
     }
   }
   mkdirSync(join(out, 'data/a'), { recursive: true });
   buckets.forEach((b, i) => writeFileSync(join(out, `data/a/${i}.json`), JSON.stringify(b)));
-  console.log(`학원 상세 자료 묶음: ${BUCKETS}개 · 학원 ${academyIds.length}곳`);
+  console.log(`학원 상세 자료 묶음: ${BUCKETS}개 · 학원 ${academyTotal}곳 (검색 노출 ${academyIds.length}곳)`);
 }
 
 // 5) robots·사이트맵·ads.txt·캐시 규칙
@@ -278,8 +281,11 @@ if (indexing && schoolCodes.length) {
   const sched = readJson(join(root, 'data/processed/schools/schedule.json'));
   const meals = readJson(join(root, 'data/processed/schools/meals.json'));
   const lastmod = (c) => [day(schoolsData.fetchedAt), sched?.schools?.[c] ? day(sched.fetchedAt) : null, meals?.schools?.[c] ? day(meals.fetchedAt) : null].filter(Boolean).sort().pop();
+  // 검색 노출하는 학교만 (lib/school-page.mjs schoolIndexable: 학사 일정이나 급식이 있는 곳)
+  const { schoolIndexable } = await import(pathToFileURL(join(root, 'lib/school-page.mjs')).href);
+  const shown = schoolCodes.filter((c) => schoolIndexable({ sched: sched?.schools?.[c], meals: meals?.schools?.[c] }));
   acadMaps.push('sitemap-schools.xml');
-  writeFileSync(join(out, 'sitemap-schools.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${schoolCodes.map((c) => { const d = lastmod(c); return `  <url><loc>${siteUrl}/schools/${c}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
+  writeFileSync(join(out, 'sitemap-schools.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${shown.map((c) => { const d = lastmod(c); return `  <url><loc>${siteUrl}/schools/${c}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
 }
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-pages.xml', ...acadMaps].map((n) => `  <sitemap><loc>${siteUrl}/${n}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 writeFileSync(join(out, 'sitemap-pages.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((p) => { const d = lastmodOf(p); return `  <url><loc>${esc(siteUrl + (p === '/' ? '/' : p))}</loc>${d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);

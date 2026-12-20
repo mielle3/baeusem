@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { UpcomingCards } from '@/components/Upcoming';
-import { UPCOMING } from '@/lib/upcoming';
+import { UPCOMING, UPCOMING_ROBOTS } from '@/lib/upcoming';
 
-export const metadata: Metadata = { title: '준비 중인 서비스' };
+export const metadata: Metadata = { title: '준비 중인 서비스', robots: UPCOMING_ROBOTS };
 
 export default function UpcomingPage() {
   return (

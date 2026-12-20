@@ -1,3 +1,4 @@
+import { siteConfig } from './config';
 /**
  * 추후 서비스 예정 (2026-11-17 운영자 결정: 서버 없이 운영하는 동안 보류, 화면과 메뉴는 미리 둔다 — PLAN 16장).
  * 지금은 접수·등록을 받지 않는다. 지어낸 등록자·대기 인원 숫자를 보이지 않는다.
@@ -60,3 +61,9 @@ export const UPCOMING: Upcoming[] = [
 ];
 
 export const upcomingById = (id: string) => UPCOMING.find((u) => u.id === id)!;
+
+/**
+ * '추후 서비스 예정' 쪽의 검색 노출: 안내를 숨긴 동안(SHOW_UPCOMING=false)은 검색·사이트맵에서도 뺀다.
+ * 링크만 숨기고 쪽은 노출돼 애드센스에 '준비 중 사이트'로 보이던 것 (2026-12-20 호규상 "추정 원인부터 고쳐")
+ */
+export const UPCOMING_ROBOTS = siteConfig.showUpcoming ? undefined : { index: false, follow: true };
