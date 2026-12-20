@@ -28,7 +28,10 @@ export const onRequestGet = async (ctx: { request: Request; env: Env; params: { 
     return new Response(await nf.text(), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
   }
   const [a, regionId, image] = hitRow;
-  const html = renderAcademyPage(await shellRes.text(), a, { siteUrl: SITE, brand: BRAND, regionId, image });
+  // 가까운 학교: 그 시군구 학교 목록(빌드가 만든 data/sr). 없으면 그 칸만 빠진다
+  const srRes = regionId ? await asset(`/data/sr/${regionId}.json`) : null;
+  const schools = srRes?.ok ? ((await srRes.json()) as [string, string, string, string, string?][]) : null;
+  const html = renderAcademyPage(await shellRes.text(), a, { siteUrl: SITE, brand: BRAND, regionId, image, schools });
   const res = new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': `public, max-age=${TTL}` } });
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;

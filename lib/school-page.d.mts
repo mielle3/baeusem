@@ -11,7 +11,7 @@ export type School = {
 export type GradeTable = Record<string, Record<string, { p50: number; academies: number } | null>>;
 export type SchoolArea = { id: string; short: string; zone: string; academies: number; gf: GradeTable; brk?: Partial<Record<'초등' | '중학' | '고등', BreakStat>> };
 export type SchoolBucket = { at: string; schedAt?: string; mealsAt?: string; nation: GradeTable; areas: Record<string, SchoolArea>; s: Record<string, School> };
-export type SchoolListRow = [code: string, name: string, kind: string, found: string];
+export type SchoolListRow = [code: string, name: string, kind: string, found: string, dong?: string];
 export const SCHOOL_BUCKETS: number;
 export function schoolBucket(code: string): number;
 export function gradeOf(kind: string): 'elementary' | 'middle' | 'high' | null;

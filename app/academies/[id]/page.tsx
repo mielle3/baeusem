@@ -2,7 +2,9 @@ import { REALM_LABEL, realmGroupOf } from '@/lib/data/realms';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { academyMeta } from '@/lib/academy-page.mjs';
+import { academyMeta, nearSchoolsHtml } from '@/lib/academy-page.mjs';
+import { getRegionStats } from '@/lib/data/regions-repo';
+import { getRegionSchools } from '@/lib/data/schools-repo';
 import { academySubjects, getAcademy, getCatalog, zoneAcademies } from '@/lib/data/repo';
 import { FEE_MIN_ACADEMIES, quantile, subjectStats } from '@/lib/data/regions';
 import { academyDong } from '@/lib/data/query';
@@ -53,6 +55,9 @@ export default async function AcademyPage({ params }: { params: P }) {
   }).filter((x) => x.own != null && (x.zone || x.dong));
   // 금액이 없는 곳: 같은 시·군·구 교습소 중간값을 참고로 (이 곳이 가르치는 과목만)
   const nearRef = a.courses.length === 0 ? subjects.map((subject) => ({ subject, f: zoneStats.get(subject as never)?.fee ?? null })).filter((x) => x.f).map((x) => ({ subject: x.subject, p50: x.f!.p50, n: x.f!.academies })).slice(0, 2) : [];
+  // 가까운 학교: 서버 화면(functions/academies/[id].ts)과 같은 HTML (lib/academy-page.mjs nearSchoolsHtml)
+  const regionId = getRegionStats()?.regions.find((r) => r.office === a.sourceOffice && r.zone === a.zone)?.id ?? null;
+  const nearSchools = regionId ? nearSchoolsHtml(a, regionId, await getRegionSchools(regionId)) : '';
   const where = (v: number, f: { p25: number; p75: number }) => (v < f.p25 ? '범위보다 낮음' : v > f.p75 ? '범위보다 높음' : '범위 안');
   return (
     <div className="wrap stack">
@@ -193,6 +198,8 @@ export default async function AcademyPage({ params }: { params: P }) {
           </dl>
         </div>
       </section>
+
+      {nearSchools && <div dangerouslySetInnerHTML={{ __html: nearSchools }} />}
 
       {/* 후기는 운영 체계를 갖춘 뒤에만 보여 준다 (빈 ‘수집 전’ 칸은 두지 않음) */}
       {siteConfig.reviewsEnabled && (

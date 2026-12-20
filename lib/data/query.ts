@@ -1,3 +1,4 @@
+import { dongOf } from '../dong.mjs';
 import { realmGroupOf } from './realms';
 import { inferSubject } from './neis';
 import type { Academy, Dataset, GradeBand, Subject } from './types';
@@ -41,21 +42,7 @@ export function zonesOf(ds: Dataset): string[] {
   return [...new Set(ds.academies.map((a) => a.zone).filter((z): z is string => !!z))].sort();
 }
 
-/**
- * 도로명 주소에서 읍·면·동 이름을 뽑는다.
- * - 동 지역: 주소 끝 괄호의 첫 이름 (예: '…마들로 657 215호 (방학동, ○○상가)' → 방학동)
- * - 읍·면 지역: 주소 안의 ○○읍·○○면 (예: '경기도 화성시 남양읍 남양성지로 107' → 남양읍)
- * 리(里)는 도로명 주소에 나오지 않아 뽑지 못한다.
- */
-export function dongOf(road: string | null | undefined): string | null {
-  if (!road) return null;
-  const tokens = road.replace(/\(.*$/, '').split(/\s+/);
-  const eupmyeon = tokens.find((t, i) => i > 0 && /^[가-힣0-9]+(읍|면)$/.test(t));
-  if (eupmyeon) return eupmyeon;
-  const paren = road.match(/\(([^),]+)/)?.[1]?.trim();
-  if (paren && (/^[가-힣]+[0-9.]*동$/.test(paren) || /^[가-힣]+\d+가$/.test(paren)) && !/(상가|아파트|빌딩|타워|프라자|플라자|센터|빌라|맨션)/.test(paren)) return paren;
-  return null;
-}
+export { dongOf };
 
 /** 학원 주소(도로명 + 상세)에서 읍·면·동 */
 export const academyDong = (a: Pick<Academy, 'address'>) => dongOf([a.address.road, a.address.detail].filter(Boolean).join(' '));
