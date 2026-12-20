@@ -59,7 +59,10 @@ export default async function UniversityPage({ params, searchParams }: { params:
   const rank = JOONGANG_2026.rows.find((r) => r.code === code) ?? null;
   // 사진 모음(위키미디어 공용 분류). 본교가 아닌 캠퍼스는 학교 전체 분류라 다른 캠퍼스 사진일 수 있어 그렇게 적는다
   const galFile = await getUnivGallery();
-  const gal = galFile?.items[galFile.codes[code] ?? '']?.photos ?? [];
+  const galEntry = galFile?.items[galFile.codes[code] ?? ''];
+  const gal = galEntry?.photos ?? [];
+  // 사진을 어디서 골랐는지: 학교 분류와 이름 검색 중 쓴 것만 적는다
+  const galFrom = [galEntry?.category && `분류 「${galEntry.category}」`, galEntry?.search && `이름 ${galEntry.search.split(' · ').map(t => `「${t}」`).join(', ')} 검색`].filter(Boolean).join(', ');
   const main = !u.campus || u.campus === '본교';
   // 머리 그림: 받아 둔 대표 사진 → (본교만) 사진 모음 첫 장 → 로고
   const reg = univImage(code);
@@ -132,7 +135,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
         <section className="band" aria-labelledby="gal-h">
           <header className="sec-head"><div><h2 id="gal-h">캠퍼스 사진 ({galItems.length}장)</h2><p className="sub small">{main ? '눌러서 크게 보기' : '학교 전체 사진이라 다른 캠퍼스 사진이 섞여 있을 수 있습니다. 눌러서 크게 볼 수 있습니다.'}</p></div></header>
           <PhotoGallery items={galItems} via="위키미디어 공용" />
-          <p className="page-note">사진: 위키미디어 공용 분류 「{galFile!.items[galFile!.codes[code]!]!.category}」에서 자유 이용 허락 사진만 골랐습니다. 저작자와 이용 허락은 사진을 누르면 나옵니다.</p>
+          <p className="page-note">사진: 위키미디어 공용 {galFrom}에서 자유 이용 허락 사진만 골랐습니다. 저작자와 이용 허락은 사진을 누르면 나옵니다.</p>
         </section>
       )}
       {trend.length > 1 && (

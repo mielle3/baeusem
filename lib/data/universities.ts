@@ -132,5 +132,5 @@ export type UnivScholarshipFile = { source: { pk: string; title: string; page: s
 export type UnivHistory = { item: string; founded: number | null; prev: string[]; names: { name: string; from: number }[]; homepage: string | null };
 export type UnivGalleryPhoto = { title: string; thumb: string; full: string; w: number; h: number; page: string; credit: string; license: string };
 /** 위키미디어 공용 사진 모음: items 는 위키데이터 항목별, codes 는 학교코드 → 항목 */
-export type UnivGalleryFile = { source: string; fetchedAt: string; items: Record<string, { category: string; photos: UnivGalleryPhoto[] }>; codes: Record<string, string> };
+export type UnivGalleryFile = { source: string; fetchedAt: string; items: Record<string, { category: string; search?: string; photos: UnivGalleryPhoto[] }>; codes: Record<string, string> };
 export type UnivHistoryFile = { source: { title: string; page: string }; fetchedAt: string; schools: Record<string, UnivHistory> };
