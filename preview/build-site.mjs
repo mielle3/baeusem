@@ -269,10 +269,17 @@ for (let i = 0; indexing && i * ACAD_PER < academyIds.length; i++) {
 }
 // 초·중·고 학교 쪽(functions/schools/[code].ts): 1만 2천여 곳이라 한 파일
 const schoolsFile = join(root, 'data/processed/schools/schools.json');
-const schoolCodes = existsSync(schoolsFile) ? JSON.parse(readFileSync(schoolsFile, 'utf8')).schools.map((x) => x.code) : [];
+const readJson = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null);
+const schoolsData = readJson(schoolsFile);
+const schoolCodes = schoolsData ? schoolsData.schools.map((x) => x.code) : [];
 if (indexing && schoolCodes.length) {
+  // lastmod: 학교 쪽 내용이 바뀐 날 = 그 학교의 학사 일정·급식을 마지막으로 받은 날 (없으면 학교 기본 정보를 받은 날)
+  const day = (at) => at?.slice(0, 10);
+  const sched = readJson(join(root, 'data/processed/schools/schedule.json'));
+  const meals = readJson(join(root, 'data/processed/schools/meals.json'));
+  const lastmod = (c) => [day(schoolsData.fetchedAt), sched?.schools?.[c] ? day(sched.fetchedAt) : null, meals?.schools?.[c] ? day(meals.fetchedAt) : null].filter(Boolean).sort().pop();
   acadMaps.push('sitemap-schools.xml');
-  writeFileSync(join(out, 'sitemap-schools.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${schoolCodes.map((c) => `  <url><loc>${siteUrl}/schools/${c}</loc></url>`).join('\n')}\n</urlset>\n`);
+  writeFileSync(join(out, 'sitemap-schools.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${schoolCodes.map((c) => { const d = lastmod(c); return `  <url><loc>${siteUrl}/schools/${c}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
 }
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-pages.xml', ...acadMaps].map((n) => `  <sitemap><loc>${siteUrl}/${n}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 writeFileSync(join(out, 'sitemap-pages.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((p) => { const d = lastmodOf(p); return `  <url><loc>${esc(siteUrl + (p === '/' ? '/' : p))}</loc>${d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
