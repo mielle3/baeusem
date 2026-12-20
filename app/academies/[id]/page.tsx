@@ -199,7 +199,7 @@ export default async function AcademyPage({ params }: { params: P }) {
         </div>
       </section>
 
-      {nearSchools && <div dangerouslySetInnerHTML={{ __html: nearSchools }} />}
+      {nearSchools && <section aria-labelledby="near-sch-h" dangerouslySetInnerHTML={{ __html: nearSchools }} />}
 
       {/* 후기는 운영 체계를 갖춘 뒤에만 보여 준다 (빈 ‘수집 전’ 칸은 두지 않음) */}
       {siteConfig.reviewsEnabled && (
