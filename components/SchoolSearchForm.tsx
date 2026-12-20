@@ -7,7 +7,7 @@ export function SchoolSearchForm({ kind = '', q = '', idp = '' }: { kind?: strin
       <div className="field"><label htmlFor={`${idp}kind`}>학교급</label>
         <select id={`${idp}kind`} name="kind" defaultValue={kind}><option value="">전체</option>{SCHOOL_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}</select>
       </div>
-      <div className="field"><label htmlFor={`${idp}q`}>학교 이름</label><input id={`${idp}q`} name="q" defaultValue={q} placeholder="예: 가락, 서울고" required /></div>
+      <div className="field"><label htmlFor={`${idp}q`}>학교·지역 이름</label><input id={`${idp}q`} name="q" defaultValue={q} placeholder="예: 가락고, 송파구 중학교" required /></div>
       <button className="btn primary fb-go" type="submit">찾기</button>
     </form>
   );

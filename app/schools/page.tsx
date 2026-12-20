@@ -5,7 +5,7 @@ import { OFFICES } from '@/lib/data/offices';
 import { BreakCell } from '@/components/BreakCell';
 import { MoreLink, shownCount } from '@/components/MoreLink';
 import { fmtDateTime } from '@/lib/labels';
-import { iGa } from '@/lib/josa';
+import { euro } from '@/lib/josa';
 import { SCHOOL_KINDS, SchoolSearchForm } from '@/components/SchoolSearchForm';
 
 export const metadata: Metadata = {
@@ -26,7 +26,9 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
   const q = one(sp.q).trim();
   const kind = KINDS.find(([k]) => k === one(sp.kind));
   const idx = q ? await getSchoolIndex() : null;
-  const list = idx ? idx.rows.filter((r) => r[1].includes(q) && (!kind || kind[1](r[2]))) : [];
+  // 낱말마다 학교 이름이나 지역 이름(예: 서울 송파구)에 들어 있으면 찾는다: '송파구 중학교', '가락 고등학교'
+  const words = q.split(/\s+/).filter(Boolean);
+  const list = idx ? idx.rows.filter((r) => words.every((w) => r[1].includes(w) || r[3].includes(w)) && (!kind || kind[1](r[2]))) : [];
   const shown = shownCount(sp, list.length);
   const breaks = await getSchoolBreaks();
   const brkRows = breaks ? OFFICES.filter((o) => breaks.offices[o.code]) : [];
@@ -35,7 +37,7 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
       <header className="page-head">
         <p className="kicker">학교 정보</p>
         <h1>학교 찾기</h1>
-        <p className="sub">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정, 이번 주 점심 급식과 그 동네 학년별 학원비를 학교 이름으로 찾아볼 수 있습니다.</p>
+        <p className="sub">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정, 이번 주 점심 급식과 그 동네 학년별 학원비를 학교나 지역 이름으로 찾아볼 수 있습니다.</p>
       </header>
       <SchoolSearchForm kind={kind?.[0]} q={q} />
       {!q ? (
@@ -44,9 +46,9 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
         <div className="empty"><p><strong>학교 자료를 받지 못했습니다.</strong></p></div>
       ) : (
         <>
-          <div className="search-meta"><p className="small sub">{iGa(`‘${q}’`)} 이름에 든 {kind ? kind[0] : '학교'} <strong className="num">{list.length.toLocaleString('ko-KR')}</strong>곳 · 나이스 학교기본정보({fmtDateTime(idx.fetchedAt)} 받음)</p></div>
+          <div className="search-meta"><p className="small sub">{euro(`‘${q}’`)} 찾은 {kind ? kind[0] : '학교'} <strong className="num">{list.length.toLocaleString('ko-KR')}</strong>곳 · 나이스 학교기본정보({fmtDateTime(idx.fetchedAt)} 받음)</p></div>
           {list.length === 0 ? (
-            <div className="empty"><p><strong>이름에 {iGa(`‘${q}’`)} 든 학교가 없습니다.</strong></p><Link className="btn" href="/schools">다시 찾기</Link></div>
+            <div className="empty"><p><strong>{euro(`‘${q}’`)} 찾은 학교가 없습니다.</strong></p><Link className="btn" href="/schools">다시 찾기</Link></div>
           ) : (
             <>
               <div className="table-wrap" tabIndex={0} role="region" aria-label="학교 목록 표">
