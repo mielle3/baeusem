@@ -75,12 +75,13 @@ export function copyData(dataRoot, catalogDir) {
   const schoolsFile = join(root, 'data/processed/schools/schools.json');
   const schedFile = join(root, 'data/processed/schools/schedule.json');
   if (existsSync(schoolsFile)) {
-    const { buckets, lists, index, fetchedAt, total } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')), existsSync(schedFile) ? JSON.parse(readFileSync(schedFile, 'utf8')) : null);
+    const { buckets, lists, index, fetchedAt, total, breaks } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')), existsSync(schedFile) ? JSON.parse(readFileSync(schedFile, 'utf8')) : null);
     mkdirSync(join(dataRoot, 's'), { recursive: true });
     buckets.forEach((b, i) => writeFileSync(join(dataRoot, 's', `${i}.json`), JSON.stringify(b)));
     mkdirSync(join(dataRoot, 'sr'), { recursive: true });
     for (const [id, l] of Object.entries(lists)) writeFileSync(join(dataRoot, 'sr', `${id}.json`), JSON.stringify(l));
     writeFileSync(join(dataRoot, 'schools-index.json'), JSON.stringify({ fetchedAt, total, rows: index }));
+    if (breaks) writeFileSync(join(dataRoot, 'school-breaks.json'), JSON.stringify(breaks));
   }
   if (catalogDir) {
     const FEE_DEFAULTS = { sourceType: 'official', period: { value: null, unit: 'unknown' }, totalMinutes: null, components: [], extrasListed: false };

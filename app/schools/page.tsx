@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getSchoolIndex } from '@/lib/data/schools-repo';
+import { getSchoolBreaks, getSchoolIndex } from '@/lib/data/schools-repo';
+import { OFFICES } from '@/lib/data/offices';
+import { BreakCell } from '@/components/BreakCell';
 import { MoreLink, shownCount } from '@/components/MoreLink';
 import { fmtDateTime } from '@/lib/labels';
 import { iGa } from '@/lib/josa';
@@ -26,6 +28,8 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
   const idx = q ? await getSchoolIndex() : null;
   const list = idx ? idx.rows.filter((r) => r[1].includes(q) && (!kind || kind[1](r[2]))) : [];
   const shown = shownCount(sp, list.length);
+  const breaks = await getSchoolBreaks();
+  const brkRows = breaks ? OFFICES.filter((o) => breaks.offices[o.code]) : [];
   return (
     <div className="wrap search-page">
       <header className="page-head">
@@ -59,6 +63,22 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
             </>
           )}
         </>
+      )}
+      {brkRows.length > 0 && (
+        <section className="band" aria-labelledby="brk-h">
+          <header className="sec-head"><div><h2 id="brk-h">겨울방학 시작일 (시도별)</h2><p className="sub small">학교마다 나이스 학사일정에 올린 ‘겨울방학’ 첫날을 모아, 가장 많은 날을 굵게 보였습니다. 방학식 날은 넣지 않았습니다.</p></div></header>
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="시도별 겨울방학 시작일 표">
+            <table>
+              <thead><tr><th scope="col">시도</th><th scope="col">초등학교</th><th scope="col">중학교</th><th scope="col">고등학교</th></tr></thead>
+              <tbody>
+                {brkRows.map((o) => (
+                  <tr key={o.code}><th scope="row">{o.short}</th>{(['초등', '중학', '고등'] as const).map((k) => <td key={k}><BreakCell b={breaks!.offices[o.code]![k]} /></td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="page-note">나이스 학사일정({fmtDateTime(breaks!.at)} 받음)에서 앞으로 100일 안에 겨울방학이 적힌 학교만 셌습니다. 학교마다 다르니 정확한 날은 학교 쪽에서 확인해 주세요.</p>
+        </section>
       )}
     </div>
   );

@@ -151,6 +151,13 @@ main { min-height: 60vh; padding-bottom: var(--s6); }
 .school-group h3 { margin: 0 0 var(--s2); }
 .school-chips { list-style: none; margin: 0; padding: 0; }
 
+/* 겨울방학 시작일: 날짜(굵게) 옆에 범위·학교 수 */
+.brk-range { margin-left: var(--s1); }
+.brk-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s5); margin: 0 0 var(--s4); }
+.brk-line dt { font-weight: 700; }
+.brk-line dd { margin: 0; }
+.brk-line dd > span:first-child { margin-right: var(--s1); color: var(--ink-2); }
+
 /* 칩 (고르기·링크 알약) */
 .chip, .pchip { display: inline-flex; align-items: center; gap: var(--s1); min-height: 36px; padding: 0 var(--s3); border: 1px solid var(--line-btn); border-radius: var(--r-pill); background: #fff; color: var(--ink); font-size: var(--t-sm); font-weight: 700; text-decoration: none; cursor: pointer; }
 .chip:hover, .pchip:hover { border-color: var(--ink-3); }

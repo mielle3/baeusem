@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getRegionStats } from '@/lib/data/regions-repo';
-import { getRegionSchools } from '@/lib/data/schools-repo';
+import { getRegionSchools, getSchoolBreaks } from '@/lib/data/schools-repo';
+import { BreakCell } from '@/components/BreakCell';
 import { pct, regionSentences, won } from '@/lib/region-text';
 import { GRADE_LABEL, fmtDate } from '@/lib/labels';
 import { KIND_LABEL, type InstitutionKind } from '@/lib/data/sources-lifelong';
@@ -47,6 +48,7 @@ export default async function RegionPage({ params }: { params: P }) {
   const lifelongRegion = r.regionShort;
   // 이 시군구 주소의 초·중·고 (학교 쪽 /schools/:code 로 잇는다)
   const schools = (await getRegionSchools(id)) ?? [];
+  const brk = (await getSchoolBreaks())?.regions[id];
   const schoolGroups = SCHOOL_GROUPS.map(([label, test]) => [label, schools.filter((x) => test(x[2]))] as const).filter(([, l]) => l.length);
   return (
     <div className="wrap search-page region-page">
@@ -140,6 +142,12 @@ export default async function RegionPage({ params }: { params: P }) {
       {schoolGroups.length > 0 && (
         <section className="band" aria-labelledby="school-h">
           <header className="sec-head"><div><h2 id="school-h">{r.zone} 학교 ({schools.length.toLocaleString('ko-KR')}곳)</h2><p className="sub small">눌러서 주소·개교기념일·홈페이지와 그 학년 학원비 보기</p></div></header>
+          {brk && (
+            <dl className="brk-line">
+              <dt>겨울방학 시작</dt>
+              {(['초등', '중학', '고등'] as const).filter((k) => brk[k]).map((k) => <dd key={k}><span>{k}</span> <BreakCell b={brk[k]} /></dd>)}
+            </dl>
+          )}
           {schoolGroups.map(([label, list]) => (
             <div className="school-group" key={label}>
               <h3>{label} <span className="sub">{list.length}곳</span></h3>
