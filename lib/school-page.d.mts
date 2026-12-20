@@ -13,7 +13,7 @@ export type SchoolListRow = [code: string, name: string, kind: string, found: st
 export const SCHOOL_BUCKETS: number;
 export function schoolBucket(code: string): number;
 export function gradeOf(kind: string): 'elementary' | 'middle' | 'high' | null;
-export function schoolMeta(s: School, area?: SchoolArea | null): { title: string; description: string };
+export function schoolMeta(s: School, area?: SchoolArea | null, today?: string): { title: string; description: string };
 export function schoolBody(s: School, area: SchoolArea | null | undefined, nation: GradeTable | null | undefined, o?: { url?: string; fetchedAt?: string; siblings?: SchoolListRow[] | null; schedAt?: string; today?: string }): string;
 export function schoolLd(s: School, url: string): string;
 export type SchoolIndexRow = [code: string, name: string, kind: string, where: string];
