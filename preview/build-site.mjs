@@ -196,12 +196,15 @@ for (const path of routes) {
     .replace(/<link rel="canonical"[^>]*>\n/, '');
   writeFileSync(join(out, '404.html'), nf);
   // 학원 상세 틀: 본문 자리(<!--ACADEMY-->)만 비워 두고, 함수(functions/academies/[id].ts)가 학원마다 제목·설명·본문을 채운다
+  // 머리말·꼬리말(메뉴 링크)은 그대로 두고 본문 칸(<main id="main">)만 비운다: 자바스크립트 전에도 사이트 메뉴가 보이고 검색 로봇이 링크를 따라간다
   const shell = nf.replace(/<title>[^<]*<\/title>/, `<title>학원 정보 | ${esc(brand)}</title>`)
-    .replace(/<div id="root" data-path="[^"]*">[\s\S]*<\/div>\n<script type="module"/, '<div id="root" data-path="/academy"><!--ACADEMY--></div>\n<script type="module"');
+    .replace(/<div id="root" data-path="[^"]*">/, '<div id="root" data-path="/academy">')
+    .replace(/<main id="main">[\s\S]*<\/main>/, '<main id="main"><!--ACADEMY--></main>')
+    .replace(/ aria-current="[^"]*"/g, ''); // 첫 화면에서 가져온 '지금 메뉴' 표시는 빼기
   if (!shell.includes('<!--ACADEMY-->')) throw new Error('academy.html 본문 자리를 만들지 못함');
   writeFileSync(join(out, 'academy.html'), shell);
   // 학교 쪽 틀: 같은 방식으로 본문 자리(<!--SCHOOL-->)를 함수(functions/schools/[code].ts)가 채운다
-  const schoolShell = shell.replace(/<title>[^<]*<\/title>/, `<title>학교 정보 | ${esc(brand)}</title>`).replace('<div id="root" data-path="/academy"><!--ACADEMY--></div>', '<div id="root" data-path="/school"><main id="main"><!--SCHOOL--></main></div>');
+  const schoolShell = shell.replace(/<title>[^<]*<\/title>/, `<title>학교 정보 | ${esc(brand)}</title>`).replace('data-path="/academy"', 'data-path="/school"').replace('<!--ACADEMY-->', '<!--SCHOOL-->');
   if (!schoolShell.includes('<!--SCHOOL-->')) throw new Error('school.html 본문 자리를 만들지 못함');
   writeFileSync(join(out, 'school.html'), schoolShell);
 }
