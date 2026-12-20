@@ -101,7 +101,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: data/processed/schools/meals.json
-          key: school-meals-v4-${{ steps.wk.outputs.wk }}
+          key: school-meals-v5-${{ steps.wk.outputs.wk }}
       - name: 급식 받기 (이번 주에 아직 안 받았을 때만)
         if: ${{ hashFiles('data/processed/schools/meals.json') == '' }}
         continue-on-error: true
