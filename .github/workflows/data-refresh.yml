@@ -3,10 +3,12 @@
 # - 키는 저장소 Settings → Secrets and variables → Actions 에 넣는다: NEIS_API_KEY (필수), KAKAO_REST_API_KEY (선택)
 # - 결과: 작은 요약 파일 커밋, 정적 사이트(out)는 실행 결과물로 보관, Cloudflare 비밀값이 있으면 Pages(eduieum)에 배포 (docs/DEPLOY.md).
 # - 공개 설정값은 저장소 Variables(vars)에: INDEXING_ENABLED, SHOW_UPCOMING, OPERATOR_NAME, CONTACT_EMAIL, ADSENSE_CLIENT 등
-name: data refresh (monthly)
+name: data refresh (monthly, weekly school)
 on:
   schedule:
     - cron: '17 18 1 * *' # 매월 2일 03:17 (KST)
+    # 매주 월요일 03:43 (KST): 코드만 배포로 학사 일정·급식(주마다 받는 것)만 새로 받는다 (2026-12-20 학교 쪽 급식)
+    - cron: '43 18 * * 0'
   workflow_dispatch:
     inputs:
       code_only:
@@ -35,7 +37,7 @@ jobs:
       # 코드만 고친 배포는 외부 자료를 다시 받지 않는다 (2026-12-19 하루 네 번째 전체 받기에서 data.go.kr이 끊겨 배포가 막힘).
       # 받은 자료(커밋하지 않는 큰 폴더)는 받기가 끝날 때마다 캐시에 두고, code_only 실행은 그 마지막 캐시로 만든다.
       - name: 마지막으로 받은 자료 꺼내기 (코드만 배포)
-        if: ${{ inputs.code_only }}
+        if: ${{ (inputs.code_only || github.event.schedule == '43 18 * * 0') }}
         uses: actions/cache/restore@v4
         with:
           key: data-none
@@ -53,13 +55,13 @@ jobs:
             data/raw/colleges/
             data/processed/open-lectures/
       - name: 모든 외부 자료 다시 받기
-        if: ${{ !inputs.code_only }}
+        if: ${{ !(inputs.code_only || github.event.schedule == '43 18 * * 0') }}
         run: npm run data:refresh-all
         env:
           NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
       - name: 받은 자료 캐시에 두기
-        if: ${{ !inputs.code_only }}
+        if: ${{ !(inputs.code_only || github.event.schedule == '43 18 * * 0') }}
         uses: actions/cache/save@v4
         with:
           key: data-${{ github.run_id }}
@@ -92,6 +94,18 @@ jobs:
         if: ${{ hashFiles('data/processed/schools/schedule.json') == '' }}
         continue-on-error: true
         run: npx tsx scripts/ingest-school-schedule.ts
+        env:
+          NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}
+      # 급식(학교 쪽 '점심 급식'): 학사 일정처럼 주에 한 번만 받고 캐시에 둔다. 받는 날부터 7일 치. 실패해도 배포는 한다
+      - name: 급식 캐시
+        uses: actions/cache@v4
+        with:
+          path: data/processed/schools/meals.json
+          key: school-meals-${{ steps.wk.outputs.wk }}
+      - name: 급식 받기 (이번 주에 아직 안 받았을 때만)
+        if: ${{ hashFiles('data/processed/schools/meals.json') == '' }}
+        continue-on-error: true
+        run: npx tsx scripts/ingest-school-meals.ts
         env:
           NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}
       - name: 시험
@@ -128,7 +142,7 @@ jobs:
           echo "::add-mask::$t"
           CLOUDFLARE_API_TOKEN="$t" CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')" npx wrangler pages deploy out --project-name baeusem --branch main
       - name: 요약 파일 커밋
-        if: ${{ !inputs.code_only }}
+        if: ${{ !(inputs.code_only || github.event.schedule == '43 18 * * 0') }}
         run: |
           git config user.name "baeusem-data-bot"
           git config user.email "actions@users.noreply.github.com"

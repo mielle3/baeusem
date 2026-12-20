@@ -371,7 +371,7 @@ td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabul
 .bar-cell .bar { height: 10px; min-width: 2px; border-radius: 6px; background: var(--accent); }
 .bar-cell .num { flex: none; white-space: nowrap; }
 .kv-table { width: 100%; }
-.kv-table th { width: 11rem; background: var(--field); }
+.kv-table th { width: min(11rem, 36%); background: var(--field); }
 
 /* 숫자 칸 (지역·대학 요약) */
 .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 var(--s4); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
