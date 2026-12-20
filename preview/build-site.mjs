@@ -200,6 +200,10 @@ for (const path of routes) {
     .replace(/<div id="root" data-path="[^"]*">[\s\S]*<\/div>\n<script type="module"/, '<div id="root" data-path="/academy"><!--ACADEMY--></div>\n<script type="module"');
   if (!shell.includes('<!--ACADEMY-->')) throw new Error('academy.html 본문 자리를 만들지 못함');
   writeFileSync(join(out, 'academy.html'), shell);
+  // 학교 쪽 틀: 같은 방식으로 본문 자리(<!--SCHOOL-->)를 함수(functions/schools/[code].ts)가 채운다
+  const schoolShell = shell.replace(/<title>[^<]*<\/title>/, `<title>학교 정보 | ${esc(brand)}</title>`).replace('<div id="root" data-path="/academy"><!--ACADEMY--></div>', '<div id="root" data-path="/school"><main id="main"><!--SCHOOL--></main></div>');
+  if (!schoolShell.includes('<!--SCHOOL-->')) throw new Error('school.html 본문 자리를 만들지 못함');
+  writeFileSync(join(out, 'school.html'), schoolShell);
 }
 
 // 학원 자료 묶음(data/a/<번호>.json): 함수가 요청 때 학원 하나를 찾는 데 쓴다. [학원, 시군구 화면 ID, 그림(lib/images 목록에 있을 때)]
@@ -260,10 +264,17 @@ for (let i = 0; indexing && i * ACAD_PER < academyIds.length; i++) {
   acadMaps.push(name);
   writeFileSync(join(out, name), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${academyIds.slice(i * ACAD_PER, (i + 1) * ACAD_PER).map((id) => `  <url><loc>${esc(`${siteUrl}/academies/${encodeURIComponent(id)}`)}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
+// 초·중·고 학교 쪽(functions/schools/[code].ts): 1만 2천여 곳이라 한 파일
+const schoolsFile = join(root, 'data/processed/schools/schools.json');
+const schoolCodes = existsSync(schoolsFile) ? JSON.parse(readFileSync(schoolsFile, 'utf8')).schools.map((x) => x.code) : [];
+if (indexing && schoolCodes.length) {
+  acadMaps.push('sitemap-schools.xml');
+  writeFileSync(join(out, 'sitemap-schools.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${schoolCodes.map((c) => `  <url><loc>${siteUrl}/schools/${c}</loc></url>`).join('\n')}\n</urlset>\n`);
+}
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-pages.xml', ...acadMaps].map((n) => `  <sitemap><loc>${siteUrl}/${n}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 writeFileSync(join(out, 'sitemap-pages.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((p) => { const d = lastmodOf(p); return `  <url><loc>${esc(siteUrl + (p === '/' ? '/' : p))}</loc>${d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
 const pub = adsClient.replace(/^ca-/, '');
 if (/^pub-\d+$/.test(pub)) writeFileSync(join(out, 'ads.txt'), `google.com, ${pub}, DIRECT, f08c47fec0942fa0\n`);
 writeFileSync(join(out, '_headers'), `/data/*\n  Cache-Control: public, max-age=86400\n/assets/c/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/pretendard/*\n  Cache-Control: public, max-age=2592000\n/assets/app.js\n  Cache-Control: public, max-age=31536000, immutable\n/assets/app.css\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 rmSync(tmp, { recursive: true, force: true });
-console.log(`정적 사이트: ${out} · 미리 그린 화면 ${n}개 · 사이트맵 ${sitemapUrls.length}개 + 학원 ${indexing ? academyIds.length : 0}곳 · 검색 노출 ${indexing ? '켬' : '끔(공개 전)'} · 주소 ${siteUrl}`);
+console.log(`정적 사이트: ${out} · 미리 그린 화면 ${n}개 · 사이트맵 ${sitemapUrls.length}개 + 학원 ${indexing ? academyIds.length : 0}곳 + 학교 ${indexing ? schoolCodes.length : 0}곳 · 검색 노출 ${indexing ? '켬' : '끔(공개 전)'} · 주소 ${siteUrl}`);

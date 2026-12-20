@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getRegionStats } from '@/lib/data/regions-repo';
+import { getRegionSchools } from '@/lib/data/schools-repo';
 import { pct, regionSentences, won } from '@/lib/region-text';
 import { GRADE_LABEL, fmtDate } from '@/lib/labels';
 import { KIND_LABEL, type InstitutionKind } from '@/lib/data/sources-lifelong';
@@ -28,6 +29,10 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
 }
 
 const KINDS: InstitutionKind[] = ['library', 'lifelong_center', 'university', 'senior_college', 'senior_center', 'literacy', 'museum', 'youth', 'disability'];
+const SCHOOL_GROUPS: [string, (kind: string) => boolean][] = [
+  ['초등학교', (k) => /초등/.test(k)], ['중학교', (k) => /중학/.test(k)], ['고등학교', (k) => /고등/.test(k)],
+  ['그 밖의 학교', (k) => !/초등|중학|고등/.test(k)],
+];
 const GRADES: GradeBand[] = ['preschool', 'elementary', 'middle', 'high', 'adult'];
 
 export default async function RegionPage({ params }: { params: P }) {
@@ -40,6 +45,9 @@ export default async function RegionPage({ params }: { params: P }) {
   const hasGradeFee = (r.gradeFees ?? []).some((x) => x.fee);
   const area = `${r.office}|${r.zone}`;
   const lifelongRegion = r.regionShort;
+  // 이 시군구 주소의 초·중·고 (학교 쪽 /schools/:code 로 잇는다)
+  const schools = (await getRegionSchools(id)) ?? [];
+  const schoolGroups = SCHOOL_GROUPS.map(([label, test]) => [label, schools.filter((x) => test(x[2]))] as const).filter(([, l]) => l.length);
   return (
     <div className="wrap search-page region-page">
       <header className="page-head">
@@ -129,12 +137,24 @@ export default async function RegionPage({ params }: { params: P }) {
         </section>
       </div>
 
+      {schoolGroups.length > 0 && (
+        <section className="band" aria-labelledby="school-h">
+          <header className="sec-head"><div><h2 id="school-h">{r.zone} 학교 ({schools.length.toLocaleString('ko-KR')}곳)</h2><p className="sub small">눌러서 주소·개교기념일·홈페이지와 그 학년 학원비 보기</p></div></header>
+          {schoolGroups.map(([label, list]) => (
+            <div className="school-group" key={label}>
+              <h3>{label} <span className="sub">{list.length}곳</span></h3>
+              <ul className="row school-chips">{list.map(([code, name]) => <li key={code}><Link className="chip" href={`/schools/${code}`}>{name}</Link></li>)}</ul>
+            </div>
+          ))}
+        </section>
+      )}
+
       {PROVINCE_GUIDE[r.office] && (
         <p className="region-guide-link"><Link className="btn" href={`/guides/${PROVINCE_GUIDE[r.office]![0]}`}>{PROVINCE_GUIDE[r.office]![1]}</Link></p>
       )}
       <Ad />
       <aside className="notice info small page-note">
-        출처: 교육부 나이스(NEIS) 교육정보 개방포털 학원교습소정보(받은 날 {fmtDate(r.fetchedAt)}), 공공데이터포털 전국평생학습강좌표준데이터·전국도서관표준데이터 등. 수치는 배우셈이 공개 자료로 직접 계산했습니다. 교습비는 신고 금액이며 실제 수강료·교재비·기간과 다를 수 있습니다. <Link href="/data-policy">계산 기준</Link>
+        출처: 교육부 나이스(NEIS) 교육정보 개방포털 학원교습소정보(받은 날 {fmtDate(r.fetchedAt)}), {schools.length > 0 && '학교기본정보, '}공공데이터포털 전국평생학습강좌표준데이터·전국도서관표준데이터 등. 수치는 배우셈이 공개 자료로 직접 계산했습니다. 교습비는 신고 금액이며 실제 수강료·교재비·기간과 다를 수 있습니다. <Link href="/data-policy">계산 기준</Link>
       </aside>
     </div>
   );

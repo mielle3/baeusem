@@ -22,6 +22,7 @@ const Tutors = () => import('@/app/connect/tutors/page') as Promise<Mod>;
 const Sync = () => import('@/app/my/sync/page') as Promise<Mod>;
 const Upcoming = () => import('@/app/upcoming/page') as Promise<Mod>;
 const Academy = () => import('@/app/academies/[id]/page') as Promise<Mod>;
+const School = () => import('@/app/schools/[code]/page') as Promise<Mod>;
 const Compare = () => import('@/app/compare/page') as Promise<Mod>;
 const My = () => import('@/app/my/page') as Promise<Mod>;
 const Guide = () => import('@/app/guide/page') as Promise<Mod>;
@@ -54,6 +55,7 @@ const DYNAMIC: [RegExp, Load, string][] = [
   [/^\/guides\/([^/]+)$/, GuideArticle, 'slug'],
   [/^\/academies\/([^/]+)$/, Academy, 'id'],
   [/^\/universities\/(\d+)$/, University, 'code'],
+  [/^\/schools\/(\d{7})$/, School, 'code'],
 ];
 
 function pick(path: string): { mod: Load; props: any } | null {

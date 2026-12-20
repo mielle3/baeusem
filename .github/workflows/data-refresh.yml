@@ -74,6 +74,11 @@ jobs:
             data/raw/fees/
             data/raw/colleges/
             data/processed/open-lectures/
+      # 초·중·고 학교 쪽(/schools/:code) 자료: 요청 13번이라 코드만 배포할 때도 매번 받는다(캐시 없이 늘 새 자료)
+      - name: 학교 기본 정보 받기
+        run: npx tsx scripts/ingest-schools.ts
+        env:
+          NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}
       - name: 시험
         run: npm test
       - name: 정적 사이트 만들기

@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
 // 글자 잘림·가로 넘침 검사: 화면 폭 5가지(반쪽 모니터 960·노트북 1100/1280·태블릿 768·폰 390)
 // 사용: 로컬 서버(out/)를 8800 에 띄운 뒤 node scripts/check-clipping.cjs  → 문제 없으면 '이상 없음'
-const pages=['/?area='+encodeURIComponent('B10|구로구'),'/search?area='+encodeURIComponent('B10|구로구')+'&subject=수학','/lifelong','/institutions','/universities','/regions','/regions/B10-01','/compare','/news','/guides','/academies/B10-10015','/my'];
+const pages=['/?area='+encodeURIComponent('B10|구로구'),'/search?area='+encodeURIComponent('B10|구로구')+'&subject=수학','/lifelong','/institutions','/universities','/regions','/regions/B10-01','/compare','/news','/guides','/academies/B10-10015','/schools/7010057','/my'];
 const widths=[960,1100,1280,768,390];const all={};
 for(const w of widths)for(const u of pages){const p=await b.newPage({viewport:{width:w,height:900}});await p.goto('http://localhost:8800'+u);await p.waitForTimeout(900);
 const r=await p.evaluate(()=>{const out=[];const cv=document.createElement('canvas').getContext('2d');

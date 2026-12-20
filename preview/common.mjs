@@ -2,6 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { schoolBundles } from '../lib/school-page.mjs';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shim = (p) => join(root, 'preview/shims', p);
@@ -32,6 +33,7 @@ export function aliasPlugin({ catalogDir, site = false }) {
       b.onResolve({ filter: /^@\/lib\/data\/lifelong-repo$/ }, () => ({ path: shim('lifelong-repo.ts') }));
       b.onResolve({ filter: /^@\/lib\/data\/regions-repo$/ }, () => ({ path: shim('regions-repo.ts') }));
       b.onResolve({ filter: /^@\/lib\/data\/universities-repo$/ }, () => ({ path: shim('universities-repo.ts') }));
+      b.onResolve({ filter: /^@\/lib\/data\/schools-repo$/ }, () => ({ path: shim('schools-repo.ts') }));
       if (!site) b.onResolve({ filter: /^@\/components\/Ad$/ }, () => ({ path: shim('ad.tsx') }));
       b.onResolve({ filter: /^edustep:(catalog|lifelong|sample)$/ }, (a) => ({ path: a.path.slice(8), namespace: 'edustep' }));
       b.onLoad({ filter: /.*/, namespace: 'edustep' }, (a) => ({
@@ -68,6 +70,15 @@ export function copyData(dataRoot, catalogDir) {
   for (const [src, name] of [['univ-scholarship.json', 'scholarship.json'], ['univ-history.json', 'history.json'], ['univ-gallery.json', 'gallery.json']]) {
     const f = join(root, 'data/processed', src);
     if (existsSync(f)) { mkdirSync(join(dataRoot, 'univ'), { recursive: true }); cpSync(f, join(dataRoot, 'univ', name)); }
+  }
+  // 초·중·고 학교(scripts/ingest-schools.ts): 학교 쪽 묶음 data/s/, 지역별 학교 목록 data/sr/
+  const schoolsFile = join(root, 'data/processed/schools/schools.json');
+  if (existsSync(schoolsFile)) {
+    const { buckets, lists } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')));
+    mkdirSync(join(dataRoot, 's'), { recursive: true });
+    buckets.forEach((b, i) => writeFileSync(join(dataRoot, 's', `${i}.json`), JSON.stringify(b)));
+    mkdirSync(join(dataRoot, 'sr'), { recursive: true });
+    for (const [id, l] of Object.entries(lists)) writeFileSync(join(dataRoot, 'sr', `${id}.json`), JSON.stringify(l));
   }
   if (catalogDir) {
     const FEE_DEFAULTS = { sourceType: 'official', period: { value: null, unit: 'unknown' }, totalMinutes: null, components: [], extrasListed: false };
