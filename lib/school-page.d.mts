@@ -2,7 +2,7 @@ export type School = {
   code: string; name: string; en?: string; kind: string; office: string; officeName: string; sub?: string;
   found?: string; coed?: string; hsType?: string; special?: string; track?: string; day?: string;
   zip?: string; addr?: string; addr2?: string; tel?: string; fax?: string; web?: string;
-  opened?: string; anniv?: string; loaded?: string; region?: string;
+  opened?: string; anniv?: string; loaded?: string; region?: string; majors?: string[];
   /** 앞으로 100일의 큰 학사 일정 [시작, 끝, 이름] */
   sched?: [string, string, string][];
 };

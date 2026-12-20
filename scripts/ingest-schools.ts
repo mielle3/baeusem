@@ -19,7 +19,7 @@ export type School = {
   code: string; name: string; en?: string; kind: string; office: string; officeName: string; sub?: string;
   found?: string; coed?: string; hsType?: string; special?: string; track?: string; day?: string;
   zip?: string; addr?: string; addr2?: string; tel?: string; fax?: string; web?: string;
-  opened?: string; anniv?: string; loaded?: string; region?: string;
+  opened?: string; anniv?: string; loaded?: string; region?: string; majors?: string[];
 };
 
 const s = (v: string | null | undefined) => (v ?? '').trim() || undefined;
@@ -30,18 +30,22 @@ const web = (v: string | null | undefined) => {
   return /^https?:\/\//i.test(t) ? t : `http://${t.replace(/^\/+/, '')}`;
 };
 
-async function page(p: number, filter: Record<string, string> = {}): Promise<{ total: number; rows: Row[] }> {
-  const u = new URL('https://open.neis.go.kr/hub/schoolInfo');
+/** 나이스 열린 자료 한 쪽 (svc: schoolInfo·schoolMajorinfo 등) */
+async function hub(svc: string, p: number, filter: Record<string, string> = {}): Promise<{ total: number; rows: Row[] }> {
+  const u = new URL(`https://open.neis.go.kr/hub/${svc}`);
   u.search = new URLSearchParams({ ...(key ? { KEY: key } : {}), Type: 'json', pIndex: String(p), pSize: String(key ? SIZE : 5), ...filter }).toString();
   for (let t = 0; ; t++) {
     try {
       const res = await fetch(u, { signal: AbortSignal.timeout(30000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const body = (await res.json()) as any;
-      if (!body.schoolInfo) throw new Error(`${body?.RESULT?.CODE ?? '알 수 없는 응답'} ${body?.RESULT?.MESSAGE ?? ''}`);
-      return { total: body.schoolInfo[0].head[0].list_total_count, rows: body.schoolInfo[1].row };
+      if (!body[svc]) {
+        if (body?.RESULT?.CODE === 'INFO-200') return { total: 0, rows: [] }; // 자료 없음
+        throw new Error(`${body?.RESULT?.CODE ?? '알 수 없는 응답'} ${body?.RESULT?.MESSAGE ?? ''}`);
+      }
+      return { total: body[svc][0].head[0].list_total_count, rows: body[svc][1].row };
     } catch (e) {
-      if (t >= 4) throw new Error(`schoolInfo p${p}: ${(e as Error).message}`);
+      if (t >= 4) throw new Error(`${svc} p${p}: ${(e as Error).message}`);
       await new Promise((r) => setTimeout(r, 2000 * (t + 1)));
     }
   }
@@ -57,17 +61,17 @@ function regionOf(office: string, addr?: string): string | undefined {
 }
 
 async function main() {
-const first = await page(1);
+const first = await hub('schoolInfo', 1);
 const rows: Row[] = [...first.rows];
 if (key) {
   const pages = Math.ceil(first.total / SIZE);
   let next = 2;
   await Promise.all(Array.from({ length: CONC }, async () => {
-    while (next <= pages) rows.push(...(await page(next++)).rows);
+    while (next <= pages) rows.push(...(await hub('schoolInfo', next++)).rows);
   }));
 } else {
   for (const office of [...new Set(stats.regions.map((r) => r.office))])
-    for (const kind of ['초등학교', '중학교', '고등학교']) rows.push(...(await page(1, { ATPT_OFCDC_SC_CODE: office, SCHUL_KND_SC_NM: kind }).catch(() => ({ rows: [] as Row[] }))).rows);
+    for (const kind of ['초등학교', '중학교', '고등학교']) rows.push(...(await hub('schoolInfo', 1, { ATPT_OFCDC_SC_CODE: office, SCHUL_KND_SC_NM: kind }).catch(() => ({ rows: [] as Row[] }))).rows);
 }
 
 const seen = new Set<string>();
@@ -85,6 +89,27 @@ for (const r of rows) {
     zip: s(r.ORG_RDNZC), addr, addr2: s(r.ORG_RDNDA), tel: s(r.ORG_TELNO), fax: s(r.ORG_FAXNO), web: web(r.HMPG_ADRES),
     opened: ymd(r.FOND_YMD), anniv: ymd(r.FOAS_MEMRD), loaded: ymd(r.LOAD_DTM), region: regionOf(office, addr),
   });
+}
+// 학과(schoolMajorinfo): 교육청 단위로 받는다. 일반고의 '공통과정' 같은 것은 빼고 특성화고·마이스터고 등의 학과만. 실패해도 학교 쪽은 그린다
+try {
+  const majors = new Map<string, Set<string>>();
+  for (const office of [...new Set(schools.map((x) => x.office))]) {
+    const first = await hub('schoolMajorinfo', 1, { ATPT_OFCDC_SC_CODE: office });
+    const mr = [...first.rows];
+    if (key) for (let p = 2; (p - 1) * SIZE < first.total; p++) mr.push(...(await hub('schoolMajorinfo', p, { ATPT_OFCDC_SC_CODE: office })).rows);
+    for (const r of mr) {
+      const d = s(r.DDDEP_NM);
+      if (!d || !r.SD_SCHUL_CODE || /공통|일반과정|일반학과|^일반$|보통과|^없음$|인문사회과정|자연과정|자연계열|인문계열|^인문$|^자연$|직업과정/.test(d)) continue;
+      (majors.get(r.SD_SCHUL_CODE) ?? majors.set(r.SD_SCHUL_CODE, new Set()).get(r.SD_SCHUL_CODE)!).add(d);
+    }
+  }
+  for (const x of schools) {
+    const m = majors.get(x.code);
+    if (m?.size) x.majors = [...m].sort((a, b) => a.localeCompare(b, 'ko'));
+  }
+  console.log(`학과: ${majors.size}곳`);
+} catch (e) {
+  console.warn(`학과 정보를 받지 못함: ${(e as Error).message}`);
 }
 schools.sort((a, b) => a.code.localeCompare(b.code));
 if (key && schools.length < first.total * 0.98) throw new Error(`학교 수가 모자람: ${schools.length}/${first.total}`);
