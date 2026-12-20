@@ -3,7 +3,7 @@ export type School = {
   found?: string; coed?: string; hsType?: string; special?: string; track?: string; day?: string;
   zip?: string; addr?: string; addr2?: string; tel?: string; fax?: string; web?: string;
   opened?: string; anniv?: string; loaded?: string; region?: string; majors?: string[];
-  /** 앞으로 100일의 큰 학사 일정 [시작, 끝, 이름] */
+  /** 45일 전부터 앞으로 100일까지의 큰 학사 일정 [시작, 끝, 이름] */
   sched?: [string, string, string][];
 };
 export type GradeTable = Record<string, Record<string, { p50: number; academies: number } | null>>;

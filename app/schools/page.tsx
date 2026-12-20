@@ -77,7 +77,7 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
               </tbody>
             </table>
           </div>
-          <p className="page-note">나이스 학사일정({fmtDateTime(breaks!.at)} 받음)에서 앞으로 100일 안에 겨울방학이 적힌 학교만 셌습니다. 학교마다 다르니 정확한 날은 학교 쪽에서 확인해 주세요.</p>
+          <p className="page-note">나이스 학사일정({fmtDateTime(breaks!.at)} 받음)에서 겨울방학이 적힌 학교만 셌습니다. 학교마다 다르니 정확한 날은 학교 쪽에서 확인해 주세요.</p>
         </section>
       )}
     </div>

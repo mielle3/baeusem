@@ -87,7 +87,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: data/processed/schools/schedule.json
-          key: school-sched-${{ steps.wk.outputs.wk }}
+          key: school-sched-b45-${{ steps.wk.outputs.wk }}
       - name: 학사 일정 받기 (이번 주에 아직 안 받았을 때만)
         if: ${{ hashFiles('data/processed/schools/schedule.json') == '' }}
         continue-on-error: true

@@ -1,7 +1,8 @@
 /**
  * 초·중·고 학사 일정 수집 (나이스 교육정보 개방포털 학사일정 SchoolSchedule)
  *   NEIS_API_KEY=... npx tsx scripts/ingest-school-schedule.ts   → data/processed/schools/schedule.json (커밋하지 않음)
- * 학교마다 날마다(토요휴업일까지) 들어 있어 양이 많으므로, 오늘부터 100일 치만 받고
+ * 학교마다 날마다(토요휴업일까지) 들어 있어 양이 많으므로, 45일 전부터 앞으로 100일 치만 받고
+ * (오늘부터 받으면 이미 시작한 방학의 첫날이 오늘로 잘린다, 2026-12-20 확인)
  * 방학·개학·시험·입학식·졸업식·재량휴업일 같은 큰 일정만 남긴다. 같은 이름이 며칠 이어지면 한 줄(시작~끝)로 묶는다.
  * 학교 코드가 꼭 있어야 해서 학교마다 한 번씩(1만 2천여 번) 요청한다. Actions는 주에 한 번만 받아 캐시에 둔다(.github/workflows/data-refresh.yml).
  * 키가 없으면 학교마다 5건뿐이고 앞 60곳만 받는다(로컬 확인용).
@@ -13,6 +14,7 @@ const root = process.cwd();
 const key = (process.env.NEIS_API_KEY ?? '').trim();
 if (process.env.CI && !key) throw new Error('NEIS_API_KEY가 없습니다');
 const DAYS = 100;
+const BACK = 45;
 /** 배포를 오래 붙잡지 않게: 이 시간 안에 받은 학교까지만 (나머지는 다음 주) */
 const BUDGET_MS = 20 * 60 * 1000;
 /** 남길 일정: 학부모·학원이 날짜를 챙기는 것 */
@@ -45,7 +47,7 @@ async function page(params: Record<string, string>, p: number): Promise<{ total:
 
 async function main() {
   const now = new Date();
-  const from = ymd(now);
+  const from = ymd(new Date(now.getTime() - BACK * 86400000));
   const to = ymd(new Date(now.getTime() + DAYS * 86400000));
   const rows: Row[] = [];
   // 학사일정은 학교 코드가 꼭 있어야 한다(교육청 단위로는 ERROR-300, 2026-12-20 확인). 학교 자료(ingest-schools)의 학교마다 한 번씩
