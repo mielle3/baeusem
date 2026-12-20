@@ -17,6 +17,9 @@ describe('급식 메뉴 다듬기', () => {
     expect(one('떡갈비(매운맛,ㄱ)')).toBe('떡갈비(매운맛)');
     expect(one('만두국(v.t.s.)')).toBe('만두국');
     expect(one('차조밥-중')).toBe('차조밥');
+    expect(one('배추김치-자율')).toBe('배추김치');
+    expect(one('현미밥-1')).toBe('현미밥');
+    expect(one('X-mas케이크')).toBe('X-mas케이크');
     expect(one('단팥죽~전통식문화의날(동지)')).toBe('단팥죽');
     expect(one('상추.깻잎쌈')).toBe('상추, 깻잎쌈');
     expect(one('고구마줄기고추볶음(김)./')).toBe('고구마줄기고추볶음(김)');
