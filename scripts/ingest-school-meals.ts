@@ -14,7 +14,7 @@ const DAYS = 7;
 export function dishes(raw: string): string[] {
   return raw
     .split(/<br\s*\/?>/i)
-    .map((d) => d.replace(/\[[^\]]*\]/g, '').replace(/\(\s*[\d.\s]+\)/g, '').replace(/\([^)]*-[^)]*\)/g, '').replace(/[*#!^]+/g, '').replace(/-S\s*$/i, '').replace(/\s+/g, ' ').replace(/^[-–~.·\s]+|[-–~.·\s]+$/g, ''))
+    .map((d) => d.replace(/\[[^\]]*\]/g, '').replace(/\(\s*[\d.,\s]+\)/g, '').replace(/\([^)]*-[^)]*\)/g, '').replace(/[*#!^]+/g, '').replace(/-S\s*$/i, '').replace(/\s+/g, ' ').replace(/^[-–~.·\s]+|[-–~.·\s]+$/g, ''))
     .filter((d) => /[가-힣A-Za-z]/.test(d));
 }
 
