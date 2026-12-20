@@ -13,6 +13,7 @@ import { fmtDateTime } from '@/lib/labels';
 import { univSentences } from '@/lib/univ-text';
 import { correctionFormHtml } from '@/lib/correction.mjs';
 import { siteConfig } from '@/lib/config';
+import { euro } from '@/lib/josa';
 
 type P = Promise<{ code: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -72,9 +73,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
   const histFile = await getUnivHistory();
   const hist = histFile?.schools[code] ?? null;
   // 연혁 줄: 개교 → 이름 바뀐 해 (위키데이터에 적힌 것만)
-  // 받침이 있으면 '으로', 없거나 ㄹ 받침이면 '로'
-  const ro = (w: string) => { const c = w.charCodeAt(w.length - 1) - 0xac00; const j = c >= 0 && c < 11172 ? c % 28 : 0; return j && j !== 8 ? '으로' : '로'; };
-  const histRows = hist ? [...(hist.founded ? [{ year: hist.founded, text: '개교' }] : []), ...hist.names.map((x) => ({ year: x.from, text: `${x.name}${ro(x.name)} 이름` }))].sort((a, b) => a.year - b.year) : [];
+  const histRows = hist ? [...(hist.founded ? [{ year: hist.founded, text: '개교' }] : []), ...hist.names.map((x) => ({ year: x.from, text: `${euro(x.name)} 이름` }))].sort((a, b) => a.year - b.year) : [];
   const col = COLS.find(([k]) => k === one(sp.sort)) ?? COLS[0]!;
   const [sortKey, , defDir, get] = col;
   const dir: SortDir = one(sp.dir) === 'asc' || one(sp.dir) === 'desc' ? (one(sp.dir) as SortDir) : defDir;

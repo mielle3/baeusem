@@ -74,11 +74,12 @@ export function copyData(dataRoot, catalogDir) {
   // 초·중·고 학교(scripts/ingest-schools.ts): 학교 쪽 묶음 data/s/, 지역별 학교 목록 data/sr/
   const schoolsFile = join(root, 'data/processed/schools/schools.json');
   if (existsSync(schoolsFile)) {
-    const { buckets, lists } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')));
+    const { buckets, lists, index, fetchedAt, total } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')));
     mkdirSync(join(dataRoot, 's'), { recursive: true });
     buckets.forEach((b, i) => writeFileSync(join(dataRoot, 's', `${i}.json`), JSON.stringify(b)));
     mkdirSync(join(dataRoot, 'sr'), { recursive: true });
     for (const [id, l] of Object.entries(lists)) writeFileSync(join(dataRoot, 'sr', `${id}.json`), JSON.stringify(l));
+    writeFileSync(join(dataRoot, 'schools-index.json'), JSON.stringify({ fetchedAt, total, rows: index }));
   }
   if (catalogDir) {
     const FEE_DEFAULTS = { sourceType: 'official', period: { value: null, unit: 'unknown' }, totalMinutes: null, components: [], extrasListed: false };

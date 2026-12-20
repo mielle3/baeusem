@@ -23,6 +23,7 @@ const Sync = () => import('@/app/my/sync/page') as Promise<Mod>;
 const Upcoming = () => import('@/app/upcoming/page') as Promise<Mod>;
 const Academy = () => import('@/app/academies/[id]/page') as Promise<Mod>;
 const School = () => import('@/app/schools/[code]/page') as Promise<Mod>;
+const Schools = () => import('@/app/schools/page') as Promise<Mod>;
 const Compare = () => import('@/app/compare/page') as Promise<Mod>;
 const My = () => import('@/app/my/page') as Promise<Mod>;
 const Guide = () => import('@/app/guide/page') as Promise<Mod>;
@@ -49,7 +50,7 @@ const STATIC: Record<string, Load> = {
   '/data-policy': DataPolicy, '/review-policy': ReviewPolicy, '/about': About, '/privacy': Privacy, '/terms': Terms,
   '/universities/joongang-2026': Joongang2026,
 };
-const WITH_QUERY: Record<string, Load> = { '/search': Search, '/lifelong': Lifelong, '/institutions': Institutions, '/open-lectures': OpenLectures, '/universities': Universities, '/connect': Connect };
+const WITH_QUERY: Record<string, Load> = { '/search': Search, '/lifelong': Lifelong, '/institutions': Institutions, '/open-lectures': OpenLectures, '/universities': Universities, '/connect': Connect, '/schools': Schools };
 const DYNAMIC: [RegExp, Load, string][] = [
   [/^\/regions\/([^/]+)$/, Region, 'id'],
   [/^\/guides\/([^/]+)$/, GuideArticle, 'slug'],

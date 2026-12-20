@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getSchoolBucket } from '@/lib/data/schools-repo';
+import { getRegionSchools, getSchoolBucket } from '@/lib/data/schools-repo';
 import { schoolBody, schoolMeta } from '@/lib/school-page.mjs';
 import { siteConfig } from '@/lib/config';
 
@@ -24,6 +24,7 @@ export default async function SchoolPage({ params }: { params: P }) {
   const { code } = await params;
   const x = await load(code);
   if (!x) notFound();
+  const siblings = x.s.region ? await getRegionSchools(x.s.region) : null;
   const url = `${siteConfig.siteUrl.replace(/\/$/, '')}/schools/${code}`;
-  return <div dangerouslySetInnerHTML={{ __html: schoolBody(x.s, x.area, x.nation, { url, fetchedAt: x.at }) }} />;
+  return <div dangerouslySetInnerHTML={{ __html: schoolBody(x.s, x.area, x.nation, { url, fetchedAt: x.at, siblings }) }} />;
 }

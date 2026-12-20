@@ -101,7 +101,7 @@ const { renderPath } = await import(pathToFileURL(join(tmp, 'prerender.mjs')).hr
 // 4) 그릴 주소들
 const regionStats = JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8'));
 const guides = [...readFileSync(join(root, 'lib/guides.ts'), 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]);
-const STATIC = ['/', '/regions', '/guides', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/upcoming', '/my', '/my/sync', '/compare', '/search', '/stages', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms', '/correction-sent', '/correction-failed'];
+const STATIC = ['/', '/regions', '/guides', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/upcoming', '/my', '/my/sync', '/compare', '/search', '/stages', '/schools', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms', '/correction-sent', '/correction-failed'];
 const univCodes = existsSync(join(root, 'data/processed/universities/index.json')) ? JSON.parse(readFileSync(join(root, 'data/processed/universities/index.json'), 'utf8')).schools.map((u) => u.code) : [];
 const routes = [...STATIC, ...univCodes.map((c) => `/universities/${c}`), ...regionStats.regions.map((r) => `/regions/${r.id}`), ...guides.map((g) => `/guides/${g}`)];
 

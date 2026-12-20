@@ -1,7 +1,7 @@
 import 'server-only';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { schoolBucket, schoolBundles, type SchoolBucket, type SchoolListRow } from '@/lib/school-page.mjs';
+import { schoolBucket, schoolBundles, type SchoolBucket, type SchoolIndex, type SchoolListRow } from '@/lib/school-page.mjs';
 
 // 초·중·고 학교(scripts/ingest-schools.ts). 정적 사이트는 preview/shims/schools-repo.ts가 /data/s·/data/sr 파일을 받는다
 let built: ReturnType<typeof schoolBundles> | null | undefined;
@@ -18,4 +18,9 @@ export async function getSchoolBucket(code: string): Promise<SchoolBucket | null
 /** 지역 화면 ID의 학교 목록 */
 export async function getRegionSchools(id: string): Promise<SchoolListRow[] | null> {
   return all()?.lists[id] ?? null;
+}
+/** 이름 찾기용 전국 학교 목록 */
+export async function getSchoolIndex(): Promise<SchoolIndex | null> {
+  const a = all();
+  return a ? { fetchedAt: a.fetchedAt, total: a.total, rows: a.index } : null;
 }

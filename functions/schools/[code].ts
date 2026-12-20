@@ -2,7 +2,7 @@
  * Cloudflare Pages Function: GET /schools/:code — 초·중·고 학교 쪽을 내용이 담긴 HTML로 그려 보낸다(검색 노출용).
  * 자료는 빌드가 만든 묶음(data/s/<번호>.json), 틀은 school.html. 없는 학교는 404.html. 학원 상세(functions/academies/[id].ts)와 같은 방식.
  */
-import { renderSchoolPage, schoolBucket, type SchoolBucket } from '../../lib/school-page.mjs';
+import { renderSchoolPage, schoolBucket, type SchoolBucket, type SchoolListRow } from '../../lib/school-page.mjs';
 
 type Env = { ASSETS: { fetch: (r: Request | string) => Promise<Response> }; CF_PAGES_COMMIT_SHA?: string };
 
@@ -24,7 +24,10 @@ export const onRequestGet = async (ctx: { request: Request; env: Env; params: { 
   const b = bucketRes.ok ? ((await bucketRes.json()) as SchoolBucket) : null;
   const s = b?.s[code];
   if (!b || !s || !shellRes.ok) return notFound();
-  const html = renderSchoolPage(await shellRes.text(), s, s.region ? b.areas[s.region] : null, b.nation, { siteUrl: SITE, brand: BRAND, fetchedAt: b.at });
+  // 같은 동네 학교 목록 (없어도 쪽은 그린다)
+  const sibRes = s.region ? await asset(`/data/sr/${s.region}.json`) : null;
+  const siblings = sibRes?.ok ? ((await sibRes.json()) as SchoolListRow[]) : null;
+  const html = renderSchoolPage(await shellRes.text(), s, s.region ? b.areas[s.region] : null, b.nation, { siteUrl: SITE, brand: BRAND, fetchedAt: b.at, siblings });
   const res = new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': `public, max-age=${TTL}` } });
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;
