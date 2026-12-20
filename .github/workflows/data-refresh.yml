@@ -79,6 +79,21 @@ jobs:
         run: npx tsx scripts/ingest-schools.ts
         env:
           NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}
+      # 학사 일정(학교 쪽 '다가오는 학사 일정'): 요청이 천 번 넘게 들어 주에 한 번만 받고 캐시에 둔다. 실패해도 배포는 한다(그 칸만 빠짐)
+      - name: 이번 주 번호
+        id: wk
+        run: echo "wk=$(TZ=Asia/Seoul date +%G%V)" >> "$GITHUB_OUTPUT"
+      - name: 학사 일정 캐시
+        uses: actions/cache@v4
+        with:
+          path: data/processed/schools/schedule.json
+          key: school-sched-${{ steps.wk.outputs.wk }}
+      - name: 학사 일정 받기 (이번 주에 아직 안 받았을 때만)
+        if: ${{ hashFiles('data/processed/schools/schedule.json') == '' }}
+        continue-on-error: true
+        run: npx tsx scripts/ingest-school-schedule.ts
+        env:
+          NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}
       - name: 시험
         run: npm test
       - name: 정적 사이트 만들기

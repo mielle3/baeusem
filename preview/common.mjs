@@ -73,8 +73,9 @@ export function copyData(dataRoot, catalogDir) {
   }
   // 초·중·고 학교(scripts/ingest-schools.ts): 학교 쪽 묶음 data/s/, 지역별 학교 목록 data/sr/
   const schoolsFile = join(root, 'data/processed/schools/schools.json');
+  const schedFile = join(root, 'data/processed/schools/schedule.json');
   if (existsSync(schoolsFile)) {
-    const { buckets, lists, index, fetchedAt, total } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')));
+    const { buckets, lists, index, fetchedAt, total } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')), existsSync(schedFile) ? JSON.parse(readFileSync(schedFile, 'utf8')) : null);
     mkdirSync(join(dataRoot, 's'), { recursive: true });
     buckets.forEach((b, i) => writeFileSync(join(dataRoot, 's', `${i}.json`), JSON.stringify(b)));
     mkdirSync(join(dataRoot, 'sr'), { recursive: true });

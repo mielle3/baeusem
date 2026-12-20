@@ -27,7 +27,7 @@ export const onRequestGet = async (ctx: { request: Request; env: Env; params: { 
   // 같은 동네 학교 목록 (없어도 쪽은 그린다)
   const sibRes = s.region ? await asset(`/data/sr/${s.region}.json`) : null;
   const siblings = sibRes?.ok ? ((await sibRes.json()) as SchoolListRow[]) : null;
-  const html = renderSchoolPage(await shellRes.text(), s, s.region ? b.areas[s.region] : null, b.nation, { siteUrl: SITE, brand: BRAND, fetchedAt: b.at, siblings });
+  const html = renderSchoolPage(await shellRes.text(), s, s.region ? b.areas[s.region] : null, b.nation, { siteUrl: SITE, brand: BRAND, fetchedAt: b.at, siblings, schedAt: b.schedAt });
   const res = new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': `public, max-age=${TTL}` } });
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;

@@ -8,7 +8,8 @@ let built: ReturnType<typeof schoolBundles> | null | undefined;
 function all() {
   if (built !== undefined) return built;
   const f = join(process.cwd(), 'data/processed/schools/schools.json');
-  built = existsSync(f) ? schoolBundles(JSON.parse(readFileSync(f, 'utf8')), JSON.parse(readFileSync(join(process.cwd(), 'data/processed/region-stats.json'), 'utf8'))) : null;
+  const sf = join(process.cwd(), 'data/processed/schools/schedule.json');
+  built = existsSync(f) ? schoolBundles(JSON.parse(readFileSync(f, 'utf8')), JSON.parse(readFileSync(join(process.cwd(), 'data/processed/region-stats.json'), 'utf8')), existsSync(sf) ? JSON.parse(readFileSync(sf, 'utf8')) : null) : null;
   return built;
 }
 /** 학교 코드가 든 묶음 (없으면 null) */
