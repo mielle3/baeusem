@@ -318,6 +318,8 @@ table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: va
 th, td { padding: var(--s2) var(--s3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
 thead th { padding-top: var(--s2); padding-bottom: var(--s2); border-bottom: 1.5px solid var(--ink-3); color: var(--ink-2); font-size: var(--t-sm); font-weight: 600; white-space: nowrap; }
 tbody th[scope='row'] { font-weight: 700; white-space: nowrap; }
+/* 표 안에서 지금 보고 있는 것(비슷한 대학 표의 이 학교) */
+tbody tr.me th, tbody tr.me td { background: var(--accent-wash); }
 tbody tr:last-child > * { border-bottom: 0; }
 tbody tr:hover { background: var(--field); }
 td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -357,6 +359,7 @@ td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabul
 .univ-table tbody th[scope='row'], .dept-table tbody th[scope='row'] { min-width: 11rem; white-space: normal; }
 .trend-table, .sch-table { max-width: 640px; }
 .u-meta { display: block; margin-top: var(--s0); font-weight: 400; }
+.u-hit { color: var(--accent-ink); }
 .bar-cell { display: flex; align-items: center; gap: var(--s2); min-width: 9rem; }
 .bar-cell .bar { height: 10px; min-width: 2px; border-radius: 6px; background: var(--accent); }
 .bar-cell .num { flex: none; white-space: nowrap; }

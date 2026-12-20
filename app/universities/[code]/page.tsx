@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getUnivDepts, getUnivGallery, getUnivHistory, getUnivIndex, getUnivScholarship } from '@/lib/data/universities-repo';
 import { JOONGANG_2026 } from '@/lib/data/univ-rankings';
-import { byNumber, setUnivMainRegions, univLabel, type SortDir, type UnivDept } from '@/lib/data/universities';
+import { byNumber, setUnivMainRegions, similarUnivs, univLabel, type SortDir, type UnivDept } from '@/lib/data/universities';
 import { SortTh } from '@/components/SortTh';
 import { EntityPhoto } from '@/components/EntityPhoto';
 import { PhotoGallery } from '@/components/PhotoGallery';
@@ -89,6 +89,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
     return `/universities/${code}${s ? `?${s}` : ''}#dept-h`;
   };
   const trend = u.trend.slice(-10);
+  const similar = similarUnivs(u, idx.schools);
   const maxComp = Math.max(1, ...trend.map((t) => t.competition ?? 0));
   return (
     <div className="wrap search-page univ-page">
@@ -180,6 +181,29 @@ export default async function UniversityPage({ params, searchParams }: { params:
               <Link href="/universities/joongang-2026">{JOONGANG_2026.title}</Link>에서 <strong>{rank.rank}위</strong>{rank.prev != null ? ` (전년 ${rank.prev}위)` : ''}, {rank.score}점({JOONGANG_2026.maxScore}점 만점)입니다. 순위는 {JOONGANG_2026.publisher}가 매긴 것이며 배우셈은 옮겨 적기만 합니다.
             </p>
           )}
+        </section>
+      )}
+
+      {similar.length > 0 && (
+        <section className="band" aria-labelledby="sim-h">
+          <header className="sec-head"><div><h2 id="sim-h">비슷한 대학과 견주기</h2><p className="sub small">같은 {u.type} 가운데 재학생 수가 가까운 순(같은 시도를 앞에) · 신입생 {u.admission?.year ?? ''}학년도 정원 내</p></div></header>
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="비슷한 대학 표">
+            <table>
+              <thead><tr><th scope="col">대학</th><th scope="col">지역</th><th scope="col" className="n">재학생</th><th scope="col" className="n">충원율</th><th scope="col" className="n">경쟁률</th><th scope="col" className="n">중도탈락률</th></tr></thead>
+              <tbody>
+                {[u, ...similar].map((x) => (
+                  <tr key={x.code} className={x.code === code ? 'me' : undefined}>
+                    <th scope="row">{x.code === code ? <>{univLabel(x)} <span className="sub">(이 학교)</span></> : <Link href={`/universities/${x.code}`}>{univLabel(x)}</Link>}</th>
+                    <td>{x.region}</td>
+                    <td className="n">{n(x.enrolled?.total)}명</td>
+                    <td className="n">{x.admission?.fillRate ?? '—'}%</td>
+                    <td className="n">{x.admission?.competition ?? '—'} : 1</td>
+                    <td className="n">{x.dropout?.rate ?? '—'}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
 

@@ -103,14 +103,19 @@ export const univLabel = (u: Pick<UnivSummary, 'name' | 'campus'> & { region?: s
   return `${u.name} (${u.campus})`;
 };
 
-export function filterUniversities(list: UnivSummary[], q: UnivQuery): UnivSummary[] {
+/** 검색어가 든 학과 이름 (대학 이름에 없고 학과에만 있을 때 목록에 보여 준다) */
+export const deptHits = (code: string, term: string | undefined, deptNames?: Record<string, string[]> | null) =>
+  term ? (deptNames?.[code] ?? []).filter((d) => d.includes(term)) : [];
+
+/** 대학 이름 칸의 검색어는 대학 이름과 학과 이름(deptNames가 있으면) 둘 다에서 찾는다 */
+export function filterUniversities(list: UnivSummary[], q: UnivQuery, deptNames?: Record<string, string[]> | null): UnivSummary[] {
   const term = q.q?.trim();
   const out = list.filter(
     (u) =>
       (!q.region || u.region === q.region) &&
       (!q.founder || founderGroup(u.founder) === q.founder) &&
       (!q.type || typeGroup(u.type) === q.type) &&
-      (!term || u.name.includes(term)),
+      (!term || u.name.includes(term) || deptHits(u.code, term, deptNames).length > 0),
   );
   const s = q.sort ?? 'name';
   const dir = q.dir ?? UNIV_SORT_DEFAULT_DIR[s];
@@ -134,3 +139,19 @@ export type UnivGalleryPhoto = { title: string; thumb: string; full: string; w: 
 /** 위키미디어 공용 사진 모음: items 는 위키데이터 항목별, codes 는 학교코드 → 항목 */
 export type UnivGalleryFile = { source: string; fetchedAt: string; items: Record<string, { category: string; search?: string; photos: UnivGalleryPhoto[] }>; codes: Record<string, string> };
 export type UnivHistoryFile = { source: { title: string; page: string }; fetchedAt: string; schools: Record<string, UnivHistory> };
+
+/**
+ * 비슷한 대학: 같은 학교 종류(대학교·전문대학 등)에서 재학생 규모가 가까운 순. 같은 시도면 더 가깝게 본다(규모 차이 약 1.6배만큼).
+ * 신입생·재학생 공시가 있는 학교만 (비교할 숫자가 없으면 빼고), 자기 자신과 같은 이름의 다른 캠퍼스는 뺀다.
+ */
+export function similarUnivs(u: UnivSummary, all: UnivSummary[], k = 5): UnivSummary[] {
+  if (!u.enrolled?.total) return [];
+  const base = u.name.replace(/\(.*\)$/, '');
+  const size = Math.log(u.enrolled.total);
+  return all
+    .filter((x) => x.code !== u.code && x.type === u.type && x.admission && x.enrolled?.total && x.name.replace(/\(.*\)$/, '') !== base)
+    .map((x) => ({ x, d: (x.region === u.region ? 0 : 0.5) + Math.abs(Math.log(x.enrolled!.total) - size) }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, k)
+    .map((t) => t.x);
+}

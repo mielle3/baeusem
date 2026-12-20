@@ -17,3 +17,5 @@ let history: Promise<UnivHistoryFile | null> | null = null;
 export const getUnivHistory = () => (history ??= get(`${DATA_BASE}data/univ/history.json`));
 let gallery: Promise<UnivGalleryFile | null> | null = null;
 export const getUnivGallery = () => (gallery ??= get(`${DATA_BASE}data/univ/gallery.json`));
+let deptNames: Promise<Record<string, string[]> | null> | null = null;
+export const getUnivDeptNames = () => (deptNames ??= get(`${DATA_BASE}data/univ/dept-names.json`));

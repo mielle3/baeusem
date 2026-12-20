@@ -21,6 +21,12 @@ export async function getUnivDepts(code: string): Promise<UnivDept[] | null> {
   return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
 }
 
+/** 대학 코드 → 학과 이름들 (목록의 학과 이름 찾기용). 없으면 null */
+export async function getUnivDeptNames(): Promise<Record<string, string[]> | null> {
+  const p = join(dir(), 'dept-names.json');
+  return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
+}
+
 // universities/ 폴더 밖의 보탬 자료 (대학 자료 갱신이 그 폴더를 통째로 다시 만들기 때문). 없으면 null
 const extraCache = new Map<string, unknown>();
 function readExtra<T>(file: string): T | null {

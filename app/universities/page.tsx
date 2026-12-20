@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getUnivIndex } from '@/lib/data/universities-repo';
-import { UNIV_SORT_DEFAULT_DIR, filterUniversities, founderGroup, setUnivMainRegions, typeGroup, univLabel, type SortDir, type UnivSort } from '@/lib/data/universities';
+import { getUnivDeptNames, getUnivIndex } from '@/lib/data/universities-repo';
+import { UNIV_SORT_DEFAULT_DIR, deptHits, filterUniversities, founderGroup, setUnivMainRegions, typeGroup, univLabel, type SortDir, type UnivSort } from '@/lib/data/universities';
 import { SortTh } from '@/components/SortTh';
 import { UNIV_REPORTS } from '@/lib/univ-reports';
 import { MoreLink, shownCount } from '@/components/MoreLink';
@@ -22,6 +22,12 @@ const COLS: [UnivSort, string, string | undefined][] = [['name', '대학', undef
 const FOUNDERS = ['국공립', '사립', '특별법'];
 const TYPES = ['대학교', '교육대학', '원격(사이버·방송통신)', '기타'];
 
+/** 학과 이름으로 찾았을 때 그 대학의 맞는 학과 (셋까지, 나머지는 수) */
+function DeptHitLine({ hits }: { hits: string[] }) {
+  if (!hits.length) return null;
+  return <span className="small u-meta u-hit">학과: {hits.slice(0, 3).join(', ')}{hits.length > 3 ? ` 외 ${hits.length - 3}개` : ''}</span>;
+}
+
 export default async function UniversitiesPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const idx = await getUnivIndex();
@@ -39,7 +45,10 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
     const s = u.toString();
     return `/universities${s ? `?${s}` : ''}`;
   };
-  const list = idx ? filterUniversities(idx.schools, q) : [];
+  // 검색어가 있을 때만 학과 이름 파일을 받는다 (대학 이름에 없으면 학과 이름에서 찾기)
+  const term = q.q?.trim();
+  const deptNames = term ? await getUnivDeptNames() : null;
+  const list = idx ? filterUniversities(idx.schools, q, deptNames) : [];
   const shown = shownCount(sp, list.length);
   const regions = idx ? [...new Set(idx.schools.map((u) => u.region))].sort((a, b) => a.localeCompare(b, 'ko')) : [];
   const y = idx?.latestYear;
@@ -65,7 +74,7 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
             <div className="field"><label htmlFor="type">종류</label>
               <select id="type" name="type" defaultValue={q.type}><option value="">전체</option>{TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</select>
             </div>
-            <div className="field"><label htmlFor="q">대학 이름</label><input id="q" name="q" defaultValue={q.q} placeholder="예: 부산, 교육대학" /></div>
+            <div className="field"><label htmlFor="q">대학·학과 이름</label><input id="q" name="q" defaultValue={q.q} placeholder="예: 부산, 간호학과" /></div>
             <button className="btn primary fb-go" type="submit">찾기</button>
             {/* 정렬은 표 머리를 눌러서 (조건을 바꿔 찾아도 지금 정렬은 유지). 칸 순서(nth-child) 규칙에 걸리지 않게 맨 뒤에 */}
             {sort !== 'name' && <input type="hidden" name="sort" value={sort} />}
@@ -87,6 +96,7 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
                         <th scope="row">
                           <Link href={`/universities/${u.code}`}>{univLabel(u)}</Link>
                           <span className="small sub u-meta">{u.region} · {founderGroup(u.founder) === '사립' ? '사립' : u.founder} · {typeGroup(u.type) === '대학교' ? '대학교' : u.type}</span>
+                          {term && !u.name.includes(term) && <DeptHitLine hits={deptHits(u.code, term, deptNames)} />}
                         </th>
                         <td className="n num">{u.admission?.fillRate == null ? '—' : `${u.admission.fillRate}%`}</td>
                         <td className="n num">{u.admission?.competition == null ? '—' : `${u.admission.competition} : 1`}</td>

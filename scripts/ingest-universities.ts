@@ -136,6 +136,7 @@ async function main() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
   const schools: UnivSummary[] = [];
+  const deptNames: Record<string, string[]> = {};
   for (const [c, base] of [...info.entries()].sort(([, a], [, b]) => a.name.localeCompare(b.name, 'ko'))) {
     if (base.status === '폐교') continue;
     const m = byYear.get(c)!;
@@ -156,7 +157,10 @@ async function main() {
       departments: dl.length,
     });
     writeFileSync(join(OUT, `${c}.json`), JSON.stringify(dl));
+    deptNames[c] = [...new Set(dl.map((d) => d.name))];
   }
+  // 대학 목록의 학과 이름 찾기용 (대학 코드 → 학과 이름들). 목록 화면이 검색어가 있을 때만 받는다
+  writeFileSync(join(OUT, 'dept-names.json'), JSON.stringify(deptNames));
   const meta = Object.fromEntries(Object.entries(UNIV_SOURCES).map(([k, s]) => [k, { ...s, title: t[k as keyof typeof UNIV_SOURCES].meta.title || s.label, page: `${BASE}/data/${s.pk}/fileData.do`, portalUpdated: t[k as keyof typeof UNIV_SOURCES].meta.portalUpdated, fetchedAt: t[k as keyof typeof UNIV_SOURCES].meta.fetchedAt }]));
   writeFileSync(join(OUT, 'index.json'), JSON.stringify({ version: 1, builtAt: kstNow(), latestYear: latest, years, sources: meta, schools }));
   console.log(`대학 ${schools.length}곳 · 공시 ${latest} · 학과 파일 ${schools.length}개 → ${OUT}`);
