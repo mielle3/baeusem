@@ -9,8 +9,8 @@ import { iGa } from '@/lib/josa';
 import { SCHOOL_KINDS, SchoolSearchForm } from '@/components/SchoolSearchForm';
 
 export const metadata: Metadata = {
-  title: '학교 찾기 · 전국 초·중·고 주소·개교기념일·홈페이지',
-  description: '전국 초등학교·중학교·고등학교의 주소, 전화, 설립일, 개교기념일, 홈페이지와 그 동네 학년별 학원비(교습소 신고 교습비)를 학교 이름으로 찾아볼 수 있습니다.',
+  title: '학교 찾기 · 전국 초·중·고 급식·방학 일정·개교기념일·주소',
+  description: '전국 초등학교·중학교·고등학교의 주소, 전화, 설립일, 개교기념일, 홈페이지, 방학·시험 일정, 점심 급식과 그 동네 학년별 학원비(교습소 신고 교습비)를 학교 이름으로 찾아볼 수 있습니다.',
 };
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -35,7 +35,7 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
       <header className="page-head">
         <p className="kicker">학교 정보</p>
         <h1>학교 찾기</h1>
-        <p className="sub">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정과 그 동네 학년별 학원비를 학교 이름으로 찾아볼 수 있습니다.</p>
+        <p className="sub">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정, 이번 주 점심 급식과 그 동네 학년별 학원비를 학교 이름으로 찾아볼 수 있습니다.</p>
       </header>
       <SchoolSearchForm kind={kind?.[0]} q={q} />
       {!q ? (

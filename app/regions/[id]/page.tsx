@@ -141,7 +141,7 @@ export default async function RegionPage({ params }: { params: P }) {
 
       {schoolGroups.length > 0 && (
         <section className="band" aria-labelledby="school-h">
-          <header className="sec-head"><div><h2 id="school-h">{r.zone} 학교 ({schools.length.toLocaleString('ko-KR')}곳)</h2><p className="sub small">눌러서 주소·개교기념일·홈페이지와 그 학년 학원비 보기</p></div></header>
+          <header className="sec-head"><div><h2 id="school-h">{r.zone} 학교 ({schools.length.toLocaleString('ko-KR')}곳)</h2><p className="sub small">눌러서 주소·개교기념일·방학 일정·급식과 그 학년 학원비 보기</p></div></header>
           {brk && (
             <dl className="brk-line">
               <dt>겨울방학 시작</dt>

@@ -85,7 +85,7 @@ export default async function Home() {
         {/* 학교 찾기: 초·중·고 학교 쪽(/schools/:code)으로 들어가는 길 */}
         <section className="band" aria-labelledby="sch-h">
           <header className="sec-head">
-            <div><h2 id="sch-h">학교 찾기</h2><p className="sub small">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정과 그 동네 학년별 학원비를 학교 이름으로 찾아봅니다.</p></div>
+            <div><h2 id="sch-h">학교 찾기</h2><p className="sub small">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정, 이번 주 점심 급식과 그 동네 학년별 학원비를 학교 이름으로 찾아봅니다.</p></div>
           </header>
           <SchoolSearchForm idp="home-" />
         </section>
