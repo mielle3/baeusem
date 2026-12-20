@@ -3,16 +3,18 @@
  *   NEIS_API_KEY=... npx tsx scripts/ingest-school-schedule.ts   → data/processed/schools/schedule.json (커밋하지 않음)
  * 학교마다 날마다(토요휴업일까지) 들어 있어 양이 많으므로, 오늘부터 100일 치만 받고
  * 방학·개학·시험·입학식·졸업식·재량휴업일 같은 큰 일정만 남긴다. 같은 이름이 며칠 이어지면 한 줄(시작~끝)로 묶는다.
- * Actions는 주에 한 번만 받아 캐시에 둔다(.github/workflows/data-refresh.yml). 키가 없으면 학교마다 5건뿐이라 로컬 확인용.
+ * 학교 코드가 꼭 있어야 해서 학교마다 한 번씩(1만 2천여 번) 요청한다. Actions는 주에 한 번만 받아 캐시에 둔다(.github/workflows/data-refresh.yml).
+ * 키가 없으면 학교마다 5건뿐이고 앞 60곳만 받는다(로컬 확인용).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { OFFICES } from '../lib/data/offices';
 
 const root = process.cwd();
 const key = (process.env.NEIS_API_KEY ?? '').trim();
 if (process.env.CI && !key) throw new Error('NEIS_API_KEY가 없습니다');
 const DAYS = 100;
+/** 배포를 오래 붙잡지 않게: 이 시간 안에 받은 학교까지만 (나머지는 다음 주) */
+const BUDGET_MS = 20 * 60 * 1000;
 /** 남길 일정: 학부모·학원이 날짜를 챙기는 것 */
 const KEEP = /방학|개학|입학식|졸업식|종업식|수료식|재량휴업|개교기념|중간고사|기말고사|지필|시험|수능|학력평가|모의고사|체육대회|축제|수학여행/;
 const DROP = /토요휴업|방학중|방학 중|^방학$/;
@@ -46,25 +48,26 @@ async function main() {
   const from = ymd(now);
   const to = ymd(new Date(now.getTime() + DAYS * 86400000));
   const rows: Row[] = [];
-  if (key) {
-    const offices = OFFICES.map((o) => o.code);
-    let next = 0;
-    await Promise.all(Array.from({ length: 4 }, async () => {
-      while (next < offices.length) {
-        const office = offices[next++]!;
-        const params = { ATPT_OFCDC_SC_CODE: office, AA_FROM_YMD: from, AA_TO_YMD: to };
-        const first = await page(params, 1);
-        rows.push(...first.rows);
-        for (let p = 2; (p - 1) * 1000 < first.total; p++) rows.push(...(await page(params, p)).rows);
-        console.log(`  ${office}: ${first.total.toLocaleString('ko-KR')}건`);
+  // 학사일정은 학교 코드가 꼭 있어야 한다(교육청 단위로는 ERROR-300, 2026-12-20 확인). 학교 자료(ingest-schools)의 학교마다 한 번씩
+  const f = join(root, 'data/processed/schools/schools.json');
+  if (!existsSync(f)) throw new Error('학교 자료가 없습니다 (scripts/ingest-schools.ts 먼저)');
+  const schools = (JSON.parse(readFileSync(f, 'utf8')).schools as { code: string; office: string }[]).slice(0, key ? undefined : 60);
+  const t0 = Date.now();
+  let next = 0;
+  let failed = 0;
+  await Promise.all(Array.from({ length: key ? 8 : 2 }, async () => {
+    while (next < schools.length && Date.now() - t0 < BUDGET_MS) {
+      const sc = schools[next++]!;
+      try {
+        rows.push(...(await page({ ATPT_OFCDC_SC_CODE: sc.office, SD_SCHUL_CODE: sc.code, AA_FROM_YMD: from, AA_TO_YMD: to }, 1)).rows);
+      } catch {
+        failed++;
       }
-    }));
-  } else {
-    // 표본: 학교 자료(ingest-schools)에 있는 학교마다 5건
-    const f = join(root, 'data/processed/schools/schools.json');
-    const schools = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')).schools as { code: string; office: string }[]) : [];
-    for (const s of schools.slice(0, 60)) rows.push(...(await page({ ATPT_OFCDC_SC_CODE: s.office, SD_SCHUL_CODE: s.code, AA_FROM_YMD: from, AA_TO_YMD: to }, 1)).rows);
-  }
+      if (next % 2000 === 0) console.log(`  ${next.toLocaleString('ko-KR')}/${schools.length.toLocaleString('ko-KR')}곳`);
+    }
+  }));
+  console.log(`  학교 ${Math.min(next, schools.length).toLocaleString('ko-KR')}/${schools.length.toLocaleString('ko-KR')}곳 요청 · 실패 ${failed}곳 · ${Math.round((Date.now() - t0) / 1000)}초`);
+  if (failed > schools.length * 0.2) throw new Error(`실패가 너무 많음: ${failed}곳`);
   // 학교마다 큰 일정만, 같은 이름이 3일 안에 이어지면 한 줄로
   const by = new Map<string, Map<string, string[]>>();
   for (const r of rows) {
