@@ -22,6 +22,7 @@ export function schoolLd(s: School, url: string): string;
 export type SchoolIndexRow = [code: string, name: string, kind: string, where: string];
 export type SchoolIndex = { fetchedAt: string; total: number; rows: SchoolIndexRow[] };
 export type BreakStat = [mode: string, first: string, last: string, schools: number];
-export type SchoolBreaks = { at: string; regions: Record<string, Record<string, BreakStat>>; offices: Record<string, Record<string, BreakStat>> };
+export type BreakKind = '초등' | '중학' | '고등';
+export type SchoolBreaks = { at: string; regions: Record<string, Record<string, BreakStat>>; offices: Record<string, Record<string, BreakStat>>; nation: Partial<Record<BreakKind, { start: BreakStat; n: number; long: number; open: BreakStat | null }>> };
 export function schoolBundles(file: { fetchedAt: string; schools: School[] }, stats: unknown, sched?: { fetchedAt: string; schools: Record<string, [string, string, string][]> } | null, meals?: { fetchedAt: string; schools: Record<string, [string, string[], string][]> } | null): { buckets: SchoolBucket[]; lists: Record<string, SchoolListRow[]>; index: SchoolIndexRow[]; fetchedAt: string; total: number; breaks: SchoolBreaks | null };
 export function renderSchoolPage(shell: string, s: School, area: SchoolArea | null | undefined, nation: GradeTable | null | undefined, o: { siteUrl: string; brand: string; fetchedAt?: string; siblings?: SchoolListRow[] | null; schedAt?: string; mealsAt?: string }): string;

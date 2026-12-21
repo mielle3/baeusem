@@ -21,6 +21,8 @@ const TEST: Record<(typeof SCHOOL_KINDS)[number], (k: string) => boolean> = {
 const KINDS = SCHOOL_KINDS.map((k) => [k, TEST[k]] as const);
 
 /** 학교 이름 찾기: 이름을 넣었을 때만 전국 목록(data/schools-index.json)을 받는다 */
+const pct = (a: number, b: number) => `${Math.round((a / b) * 100)}%`;
+
 export default async function SchoolsPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const q = one(sp.q).trim();
@@ -32,6 +34,9 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
   const shown = shownCount(sp, list.length);
   const breaks = await getSchoolBreaks();
   const brkRows = breaks ? OFFICES.filter((o) => breaks.offices[o.code]) : [];
+  const nationRows = breaks?.nation
+    ? (([['초등', '초등학교'], ['중학', '중학교'], ['고등', '고등학교']] as const).flatMap(([k, label]) => (breaks.nation[k] ? [[k, label, breaks.nation[k]!] as const] : [])))
+    : [];
   return (
     <div className="wrap search-page">
       <header className="page-head">
@@ -80,6 +85,27 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
             </table>
           </div>
           <p className="page-note">나이스 학사일정({fmtDateTime(breaks!.at)} 받음)에서 겨울방학이 적힌 학교만 셌습니다. 학교마다 다르니 정확한 날은 학교 쪽에서 확인해 주세요.</p>
+        </section>
+      )}
+      {nationRows.length > 0 && (
+        <section className="band" aria-labelledby="brk-open-h">
+          <header className="sec-head"><div><h2 id="brk-open-h">겨울방학이 끝나는 때 (전국)</h2><p className="sub small">겨울방학이 2월 중순을 넘겨 이어지면 학년말까지 한 번에 쉬는 학교로, 그 전에 끝나면 중간에 개학하는 학교로 셌습니다. 개학일은 학사일정에 ‘개학’이 적힌 학교만 모았습니다.</p></div></header>
+          <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="brk-open-h">
+            <table>
+              <thead><tr><th scope="col">학교급</th><th scope="col">학년말까지 쉼</th><th scope="col">중간에 개학</th><th scope="col">개학일</th></tr></thead>
+              <tbody>
+                {nationRows.map(([k, label, n]) => (
+                  <tr key={k}>
+                    <th scope="row">{label}</th>
+                    <td><strong className="num">{pct(n.long, n.n)}</strong><span className="small sub brk-range">{n.long.toLocaleString('ko-KR')}곳</span></td>
+                    <td><strong className="num">{pct(n.n - n.long, n.n)}</strong><span className="small sub brk-range">{(n.n - n.long).toLocaleString('ko-KR')}곳</span></td>
+                    <td><BreakCell b={n.open ?? undefined} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="page-note">나이스 학사일정({fmtDateTime(breaks!.at)} 받음) 기준입니다.</p>
         </section>
       )}
     </div>
