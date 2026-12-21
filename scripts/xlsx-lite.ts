@@ -44,7 +44,8 @@ function colIndex(ref: string): number {
 /** 시트 이름 → 행 배열(문자열). 빈 칸은 '' */
 export function readXlsx(buf: Buffer): { name: string; rows: string[][] }[] {
   const files = unzip(buf);
-  const str = (k: string) => files.get(k)?.toString('utf8') ?? '';
+  // 요소 이름의 이름공간 접두어(<x:row> 등)는 뗀다: 경기도교육청 파일(HCell 저장)이 이렇게 써서 시트를 하나도 못 읽었다(2026-12-22)
+  const str = (k: string) => (files.get(k)?.toString('utf8') ?? '').replace(/<(\/?)[A-Za-z][\w.-]*:/g, '<$1');
   const shared = [...str('xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => textOf(m[1]!));
   const rels = new Map([...str('xl/_rels/workbook.xml.rels').matchAll(/<Relationship\s[^>]*>/g)].map((m) => [m[0].match(/Id="([^"]+)"/)?.[1], m[0].match(/Target="([^"]+)"/)?.[1]]));
   return [...str('xl/workbook.xml').matchAll(/<sheet\s[^>]*>/g)].map((m) => {
