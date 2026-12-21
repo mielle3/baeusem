@@ -71,12 +71,20 @@ export function copyData(dataRoot, catalogDir) {
     const f = join(root, 'data/processed', src);
     if (existsSync(f)) { mkdirSync(join(dataRoot, 'univ'), { recursive: true }); cpSync(f, join(dataRoot, 'univ', name)); }
   }
+  // 학교 쪽 '같은 동 학원 수': 학원 목록(catalog.json)이 시군구마다 센 동별 수. 조각 'J10/07' = 지역 id 'J10-07'
+  const dongCounts = () => {
+    const f = catalogDir && join(catalogDir, 'catalog.json');
+    if (!f || !existsSync(f)) return undefined;
+    const m = new Map();
+    for (const a of JSON.parse(readFileSync(f, 'utf8')).areas) for (const z of a.zones) m.set(z.shard.replace('/', '-'), new Map(z.dongs ?? []));
+    return m;
+  };
   // 초·중·고 학교(scripts/ingest-schools.ts): 학교 쪽 묶음 data/s/, 지역별 학교 목록 data/sr/
   const schoolsFile = join(root, 'data/processed/schools/schools.json');
   const schedFile = join(root, 'data/processed/schools/schedule.json');
   const mealsFile = join(root, 'data/processed/schools/meals.json');
   if (existsSync(schoolsFile)) {
-    const { buckets, lists, index, fetchedAt, total, breaks } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')), existsSync(schedFile) ? JSON.parse(readFileSync(schedFile, 'utf8')) : null, existsSync(mealsFile) ? JSON.parse(readFileSync(mealsFile, 'utf8')) : null);
+    const { buckets, lists, index, fetchedAt, total, breaks } = schoolBundles(JSON.parse(readFileSync(schoolsFile, 'utf8')), JSON.parse(readFileSync(join(root, 'data/processed/region-stats.json'), 'utf8')), existsSync(schedFile) ? JSON.parse(readFileSync(schedFile, 'utf8')) : null, existsSync(mealsFile) ? JSON.parse(readFileSync(mealsFile, 'utf8')) : null, dongCounts());
     mkdirSync(join(dataRoot, 's'), { recursive: true });
     buckets.forEach((b, i) => writeFileSync(join(dataRoot, 's', `${i}.json`), JSON.stringify(b)));
     mkdirSync(join(dataRoot, 'sr'), { recursive: true });
