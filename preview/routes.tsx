@@ -56,7 +56,7 @@ const DYNAMIC: [RegExp, Load, string][] = [
   [/^\/guides\/([^/]+)$/, GuideArticle, 'slug'],
   [/^\/academies\/([^/]+)$/, Academy, 'id'],
   [/^\/universities\/(\d+)$/, University, 'code'],
-  [/^\/schools\/(\d{7})$/, School, 'code'],
+  [/^\/schools\/([^/]+)$/, School, 'code'],
 ];
 
 function pick(path: string): { mod: Load; props: any } | null {

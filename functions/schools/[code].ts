@@ -2,7 +2,7 @@
  * Cloudflare Pages Function: GET /schools/:code — 초·중·고 학교 쪽을 내용이 담긴 HTML로 그려 보낸다(검색 노출용).
  * 자료는 빌드가 만든 묶음(data/s/<번호>.json), 틀은 school.html. 없는 학교는 404.html. 학원 상세(functions/academies/[id].ts)와 같은 방식.
  */
-import { renderSchoolPage, schoolBucket, type SchoolBucket, type SchoolListRow } from '../../lib/school-page.mjs';
+import { SCHOOL_CODE, renderSchoolPage, schoolBucket, type SchoolBucket, type SchoolListRow } from '../../lib/school-page.mjs';
 
 type Env = { ASSETS: { fetch: (r: Request | string) => Promise<Response> }; CF_PAGES_COMMIT_SHA?: string };
 
@@ -14,7 +14,7 @@ export const onRequestGet = async (ctx: { request: Request; env: Env; params: { 
   const code = decodeURIComponent(String(ctx.params.code));
   const asset = (p: string) => ctx.env.ASSETS.fetch(new URL(p, ctx.request.url).toString());
   const notFound = async () => new Response(await (await asset('/404')).text(), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
-  if (!/^\d{7}$/.test(code)) return notFound();
+  if (!SCHOOL_CODE.test(code)) return notFound();
   const cache = (caches as unknown as { default: Cache }).default;
   // 캐시 열쇠에 배포 판(커밋)을 넣는다: 새로 배포하면 옛 화면을 내보내지 않는다
   const key = new Request(new URL(`/schools/${code}?ssr=${ctx.env.CF_PAGES_COMMIT_SHA ?? 'dev'}`, ctx.request.url).toString());

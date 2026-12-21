@@ -13,6 +13,7 @@ export type SchoolArea = { id: string; short: string; zone: string; academies: n
 export type SchoolBucket = { at: string; schedAt?: string; mealsAt?: string; nation: GradeTable; areas: Record<string, SchoolArea>; s: Record<string, School> };
 export type SchoolListRow = [code: string, name: string, kind: string, found: string, dong?: string];
 export const SCHOOL_BUCKETS: number;
+export const SCHOOL_CODE: RegExp;
 export function schoolBucket(code: string): number;
 export function gradeOf(kind: string): 'elementary' | 'middle' | 'high' | null;
 export function schoolIndexable(s: Partial<Pick<School, 'sched' | 'meals'>> & object): boolean;
