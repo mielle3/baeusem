@@ -1,7 +1,7 @@
 /**
  * Cloudflare Pages Function: POST /api/correction — 상세 쪽의 정정 요청을 메일 Worker(lib/correction.mjs MAIL_WORKER)로 넘긴다.
  *  - Pages 도메인에서는 Worker 경로가 Pages보다 먼저 돌지 않아(2026-12-18 확인) 여기서 받아 넘긴다. 메일 보내기는 Worker(workers/mail)가 한다.
- *  - 자동 입력 거르기: 숨은 칸(website)이 채워지면 보낸 척만 한다. 같은 곳에서 1분에 한 번.
+ *  - 같은 곳에서 1분에 한 번. 숨은 칸·광고 거르기는 받는 곳 Worker가 한다(lib/correction.mjs isSpam, Worker 주소로 바로 보내도 걸리게).
  *  - Worker의 답(303 → /correction-sent 또는 /correction-failed)을 그대로 돌려준다. Worker에 닿지 못하면 /correction-failed(메일 주소 안내).
  */
 import { MAIL_WORKER } from '../../lib/correction.mjs';
@@ -11,7 +11,6 @@ const go = (req: Request, path: string) => Response.redirect(new URL(path, req.u
 export const onRequestPost = async ({ request }: { request: Request }) => {
   const f = await request.formData().catch(() => null);
   if (!f) return go(request, '/correction-failed');
-  if (String(f.get('website') ?? '').trim()) return go(request, '/correction-sent');
 
   const ip = request.headers.get('cf-connecting-ip') ?? 'x';
   const cache = (caches as unknown as { default: Cache }).default;
