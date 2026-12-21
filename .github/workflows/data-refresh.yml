@@ -129,11 +129,14 @@ jobs:
           name: baeusem-site-${{ github.run_number }}
           path: out
           retention-days: 14
-      - name: Cloudflare Pages 배포 (비밀값이 있을 때만)
+      - name: Cloudflare Pages·정정 요청 메일 Worker 배포 (비밀값이 있을 때만)
         if: ${{ env.HAS_CF == 'true' }}
         env:
           CF_RAW: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MAIL_TO_SECRET: ${{ secrets.MAIL_TO }}
+        # 메일 Worker(workers/mail)는 예전 site 갈래 배포(preview/site-branch/deploy-site.yml)에만 있어 12/18 뒤로 새로 올라가지 않았다(12/21 확인). Pages와 같이 올린다.
+        # 받는 주소는 저장소에 두지 않는다: Email Routing에서 확인된 받는 주소, 못 읽으면 Actions 비밀값 MAIL_TO
         # 비밀값에 시험용 curl 명령어째 넣었거나 공백이 섞여도 토큰만 꺼내 쓴다 (scripts/fetch-news.ts 와 같은 처리)
         run: |
           t="$CF_RAW"
@@ -141,6 +144,12 @@ jobs:
           t="$(printf '%s' "$t" | tr -d "[:space:]\"'")"
           echo "::add-mask::$t"
           CLOUDFLARE_API_TOKEN="$t" CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')" npx wrangler pages deploy out --project-name baeusem --branch main
+          export CLOUDFLARE_API_TOKEN="$t" CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
+          r=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/email/routing/addresses")
+          to=$(printf '%s' "$r" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{let j={};try{j=JSON.parse(s)}catch{};const a=(j.result||[]).find(x=>x.verified);if(a)process.stdout.write(a.email)})')
+          [ -n "$to" ] || to="$(printf '%s' "$MAIL_TO_SECRET" | tr -d '[:space:]')"
+          cd workers/mail
+          if [ -n "$to" ]; then echo "::add-mask::$to"; npx wrangler deploy --var "MAIL_TO:$to"; else echo "::warning::메일 받는 주소 없음(텔레그램만 감)"; npx wrangler deploy; fi
       - name: 요약 파일 커밋
         if: ${{ !(inputs.code_only || github.event.schedule == '43 18 * * 0') }}
         run: |
