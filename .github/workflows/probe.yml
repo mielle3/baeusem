@@ -10,13 +10,9 @@ jobs:
     timeout-minutes: 6
     steps:
       - run: |
-          curl -sSL --max-time 60 'https://www.cbe.go.kr/home/sub.php?menukey=1653' > c.html
-          grep -noiE '<title>[^<]*|(href|onclick|action)="[^"]*(down|view|board|file|php\?|atch|xls)[^"]*"[^>]*>[^<]{0,80}' c.html | grep -E '학원|교습|xls|down|view|file' | cut -c1-300 | head -60
-          sed 's/<[^>]*>/ /g' c.html | grep -E '학원|교습' | tr -s ' \t' ' ' | cut -c1-200 | head -40
+          for p in 15023653 15053961 3041837; do echo "== $p"; curl -sSL --max-time 60 "https://www.data.go.kr/data/$p/fileData.do" | sed -n '2755,2800p' | tr -s ' \t\r' ' ' | grep -vE '^ ?$' | cut -c1-300 || true; done
       - if: always()
         run: |
-          for p in 15023653 15053961 3041837; do
-            echo "== $p"
-            curl -sSL --max-time 60 "https://www.data.go.kr/data/$p/fileData.do" > p.html || continue
-            grep -noE "fn_fileDataDown\([^)]*\)|fileDetailObj[^;]{0,150}|기관자체에서[^<]{0,60}|contentUrl\"[^,]*|publicDataDetailPk[^>]{0,120}|atchFileId[^>]{0,120}|(제공형태|다운로드\(바로가기\)|URL)[^<]{0,80}" p.html | cut -c1-260 | sort -u -t: -k2 | head -20
-          done
+          curl -sSL --max-time 60 'https://www.cbe.go.kr/cbe/cm/cntnts/cntntsView.do?mi=11470&cntntsId=35603' > c.html
+          n=$(grep -n '정보공개' c.html | tail -5 | head -1 | cut -d: -f1)
+          grep -nE '<(a|iframe|form|table|th|button)[ >]' c.html | grep -vE 'mi=[0-9]+"[^>]*title=' | tr -s ' \t' ' ' | cut -c1-300 | tail -70
