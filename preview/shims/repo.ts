@@ -8,7 +8,7 @@ import data from 'edustep:sample';
 import catalogJson from 'edustep:catalog';
 import { getAcademyFrom, zoneAcademiesFrom, memorySource, searchCatalog, type Catalog, type CatalogSource, type IndexRow } from '@/lib/data/catalog';
 import type { Academy, Dataset } from '@/lib/data/types';
-import { expandAcademy } from '@/lib/data/compact';
+import { expandAcademy } from '@/lib/data/compact.mjs';
 import type { SearchQuery } from '@/lib/data/query';
 
 export { academySubjects, academyGrades, publicAcademy, type SearchQuery } from '@/lib/data/query';

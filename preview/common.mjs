@@ -1,4 +1,5 @@
 // 미리보기(build.mjs)·정적 사이트(build-site.mjs) 공용: 별칭, 묶어 넣는 목록, 자료 파일 복사, CSS
+import { compactAcademy } from '../lib/data/compact.mjs';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -93,20 +94,11 @@ export function copyData(dataRoot, catalogDir) {
     if (breaks) writeFileSync(join(dataRoot, 'school-breaks.json'), JSON.stringify(breaks));
   }
   if (catalogDir) {
-    const FEE_DEFAULTS = { sourceType: 'official', period: { value: null, unit: 'unknown' }, totalMinutes: null, components: [], extrasListed: false };
-    const compact = (a) => {
-      const { parseWarnings, ...rest } = a;
-      return { ...rest, ...(parseWarnings?.length ? { parseWarnings } : {}), courses: a.courses.map((c) => {
-        const f = { ...c.fee };
-        for (const [k, v] of Object.entries(FEE_DEFAULTS)) if (JSON.stringify(f[k]) === JSON.stringify(v)) delete f[k];
-        return { ...c, fee: f };
-      }) };
-    };
     for (const office of readdirSync(join(catalogDir, 'shards'))) {
       mkdirSync(join(dataRoot, 'shards', office), { recursive: true });
       for (const f of readdirSync(join(catalogDir, 'shards', office))) {
         const list = JSON.parse(readFileSync(join(catalogDir, 'shards', office, f), 'utf8'));
-        writeFileSync(join(dataRoot, 'shards', office, f), JSON.stringify(list.map(compact)));
+        writeFileSync(join(dataRoot, 'shards', office, f), JSON.stringify(list.map(compactAcademy)));
       }
     }
     cpSync(join(catalogDir, 'index.json'), join(dataRoot, 'index.json'));

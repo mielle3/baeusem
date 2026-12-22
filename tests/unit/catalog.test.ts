@@ -64,7 +64,7 @@ describe('목록·조각 (catalog)', () => {
   });
 });
 
-import { compactAcademy, expandAcademy } from '@/lib/data/compact';
+import { compactAcademy, expandAcademy } from '@/lib/data/compact.mjs';
 describe('미리보기 용량 줄이기', () => {
   it('줄였다 되채우면 원래와 같다', () => {
     for (const a of sample.academies) expect(expandAcademy(JSON.parse(JSON.stringify(compactAcademy(a))))).toEqual(a);

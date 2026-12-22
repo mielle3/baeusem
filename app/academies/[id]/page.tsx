@@ -218,9 +218,9 @@ export default async function AcademyPage({ params }: { params: P }) {
             출처: {ds.meta.source} · 학원지정번호 {a.sourceId} · 자료 등록일 {fmtDate(a.sourceAsOf)} · 수집 {fmtDateTime(a.fetchedAt)}
           </p>
           {a.feeSource && (
-            <p className="src">과정별 교습비: <a href={a.feeSource.url} target="_blank" rel="noopener noreferrer">{a.feeSource.label}</a> (공공데이터포털{a.feeSource.asOf ? `, 기준일 ${fmtDate(a.feeSource.asOf)}` : ''}) · 학원명과 주소로 맞춰 붙였습니다.</p>
+            <p className="src">과정별 교습비: <a href={a.feeSource.url} target="_blank" rel="noopener noreferrer">{a.feeSource.label}</a> {a.feeSource.asOf ? `(기준일 ${fmtDate(a.feeSource.asOf)}) ` : ''} · 학원명과 주소로 맞춰 붙였습니다.</p>
           )}
-          {a.courses.length > 0 && (
+          {a.courses.some((c) => c.fee.raw) && (
             <details><summary>교습비 원문 보기</summary><p className="src">{a.courses.map((c) => c.fee.raw).join(', ')}</p></details>
           )}
           <CorrectionForm academyId={a.id} academyName={a.name} contactEmail={siteConfig.contactEmail} initialField={a.location ? '교습비' : '주소·전화'} />

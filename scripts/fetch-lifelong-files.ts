@@ -18,10 +18,24 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const kstNow = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace(/\.\d{3}Z$/, '+09:00');
 const strip = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
+let failed = 0;
+/** 포털은 이어서 받으면 연결을 끊을 때가 있다(2026-12-19·22 전체 받기 실패). 간격을 두고 세 번까지 받고, 잇달아 5건이 실패하면(포털이 막힘) 더 기다리지 않는다 */
 async function text(url: string, init?: RequestInit) {
-  const r = await fetch(url, { ...init, signal: AbortSignal.timeout(90000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r;
+  for (let n = 1; ; n++) {
+    try {
+      const r = await fetch(url, { ...init, signal: AbortSignal.timeout(90000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      failed = 0;
+      return r;
+    } catch (err) {
+      if (n < 3 && failed < 5) {
+        await sleep(n * 15000);
+        continue;
+      }
+      failed++;
+      throw err;
+    }
+  }
 }
 
 /** 간단 CSV 파서 (따옴표·쉼표·줄바꿈 포함 칸 처리) */
