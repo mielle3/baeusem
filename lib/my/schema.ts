@@ -14,7 +14,7 @@ const won = z.number().int().min(0).max(100_000_000).nullable();
 
 export const periodSchema = z.object({
   value: z.number().int().min(1).max(60).nullable(),
-  unit: z.enum(['month', 'weeks', 'session', 'term', 'course', 'unknown']),
+  unit: z.enum(['month', 'weeks', 'days', 'session', 'term', 'course', 'unknown']),
 });
 
 export const childSchema = z.object({

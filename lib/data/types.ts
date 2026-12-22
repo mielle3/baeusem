@@ -8,7 +8,7 @@ export type GradeBand = 'preschool' | 'elementary' | 'middle' | 'high' | 'adult'
 export type ClassifyStatus = 'from_course_name' | 'from_academy_name' | 'unknown';
 
 /** 교습비 적용 기간. NEIS 학원교습소정보 API에는 기간 필드가 없다(2026-11-16 실제 응답 확인) → unknown */
-export type PeriodUnit = 'month' | 'weeks' | 'session' | 'term' | 'course' | 'unknown';
+export type PeriodUnit = 'month' | 'weeks' | 'days' | 'session' | 'term' | 'course' | 'unknown';
 export interface Period {
   value: number | null;
   unit: PeriodUnit;

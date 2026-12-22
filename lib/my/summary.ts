@@ -1,3 +1,4 @@
+import { PERIOD_LABEL } from '@/lib/fees/calc';
 import type { Enrollment } from './schema';
 
 /**
@@ -35,7 +36,7 @@ export function monthSummary(enrollments: Enrollment[], month: string): MonthSum
       s.monthlyItems.push({ name: e.name, amount });
     } else {
       const p = e.feePeriod;
-      const label = p.unit === 'unknown' ? '기간 미입력' : `${p.value ?? '?'}${{ month: '개월', weeks: '주', session: '회', term: '학기', course: '', unknown: '' }[p.unit]}${p.unit === 'course' ? '전체 과정' : ''}`;
+      const label = p.unit === 'unknown' ? '기간 미입력' : `${p.value ?? '?'}${(p.unit === 'course' ? '' : PERIOD_LABEL[p.unit])}${p.unit === 'course' ? '전체 과정' : ''}`;
       s.otherPeriodItems.push({ name: e.name, amount, period: label });
     }
   }

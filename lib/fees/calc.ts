@@ -75,6 +75,7 @@ export function computeTotal(obs: FeeObservation, selectedOptionalIds: string[] 
 export const PERIOD_LABEL: Record<Period['unit'], string> = {
   month: '개월',
   weeks: '주',
+  days: '일',
   session: '회',
   term: '학기',
   course: '전체 과정',

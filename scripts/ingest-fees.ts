@@ -15,6 +15,7 @@ import { inferGradeBand, inferSubject } from '../lib/data/neis';
 import { decode, parseCsv } from './fetch-lifelong-files';
 import { FEE_SOURCES } from './fetch-fee-files';
 import { readXlsx } from './xlsx-lite';
+import { filePeriod as period } from '../lib/fees/file-period';
 
 const ROOT = join(__dirname, '..');
 const RAW = join(ROOT, 'data/raw/fees');
@@ -60,17 +61,6 @@ export const normAddr = (s: string) => s.normalize('NFC').split(/[,(]/)[0]!.repl
 /** 주소 끝의 ‘○○로 12-3’ (시군구 표기가 달라도 맞추기 위한 두 번째 열쇠) */
 const roadTail = (s: string) => normAddr(s).match(/[가-힣0-9]{1,3}(?:로|길)\d+(?:-\d+)?$/)?.[0] ?? null;
 
-function period(v: string | undefined): Period {
-  const t = (v ?? '').replace(/\s/g, '');
-  if (/^\d+$/.test(t)) return { value: Number(t), unit: 'month' };
-  const m = t.match(/^(\d+)개월(\d+)일$/);
-  if (!m) return { value: null, unit: 'unknown' };
-  const mon = Number(m[1]);
-  const day = Number(m[2]);
-  if (mon > 0 && day === 0) return { value: mon, unit: 'month' };
-  if (mon === 0 && day > 0 && day % 7 === 0) return { value: day / 7, unit: 'weeks' };
-  return { value: null, unit: 'unknown' };
-}
 
 type Row = Record<string, string>;
 type Table = { header: string[]; rows: string[][] };

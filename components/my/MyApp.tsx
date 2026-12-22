@@ -35,7 +35,7 @@ const numOrNull = (f: FormData, k: string) => {
 };
 const period = (f: FormData, k: string) => {
   const u = str(f, `${k}Unit`) as Enrollment['feePeriod']['unit'];
-  const unit = (['month', 'weeks', 'session', 'term', 'course', 'unknown'] as const).includes(u as never) ? u : 'unknown';
+  const unit = (['month', 'weeks', 'days', 'session', 'term', 'course', 'unknown'] as const).includes(u as never) ? u : 'unknown';
   const value = unit === 'unknown' || unit === 'course' ? null : (numOrNull(f, `${k}Value`) ?? 1);
   return { unit, value };
 };
@@ -256,7 +256,7 @@ function Overview({ data, go, self = false }: { data: MyData; go: (t: Tab) => vo
 }
 
 /* ───────── 수업·시간표 ───────── */
-const PERIOD_OPTIONS: [Enrollment['feePeriod']['unit'], string][] = [['month', '개월'], ['weeks', '주'], ['session', '회'], ['term', '학기'], ['course', '전체 과정'], ['unknown', '모름']];
+const PERIOD_OPTIONS: [Enrollment['feePeriod']['unit'], string][] = [['month', '개월'], ['weeks', '주'], ['days', '일'], ['session', '회'], ['term', '학기'], ['course', '전체 과정'], ['unknown', '모름']];
 
 function PeriodInput({ prefix, label, def }: { prefix: string; label: string; def?: Enrollment['feePeriod'] }) {
   return (
