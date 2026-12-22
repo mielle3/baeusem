@@ -10,9 +10,19 @@ jobs:
     timeout-minutes: 6
     steps:
       - run: |
-          for p in 15023653 15053961 3041837; do echo "== $p"; curl -sSL --max-time 60 "https://www.data.go.kr/data/$p/fileData.do" | sed -n '2755,2800p' | tr -s ' \t\r' ' ' | grep -vE '^ ?$' | cut -c1-300 || true; done
-      - if: always()
-        run: |
-          curl -sSL --max-time 60 'https://www.cbe.go.kr/cbe/cm/cntnts/cntntsView.do?mi=11470&cntntsId=35603' > c.html
-          n=$(grep -n '정보공개' c.html | tail -5 | head -1 | cut -d: -f1)
-          grep -nE '<(a|iframe|form|table|th|button)[ >]' c.html | grep -vE 'mi=[0-9]+"[^>]*title=' | tr -s ' \t' ' ' | cut -c1-300 | tail -70
+          g() { curl -sSL --max-time 40 -A 'Mozilla/5.0' "$1" > x.html || true; echo "=== $(wc -c < x.html)B $1"; }
+          c() { tr -s ' \t\r' ' ' < x.html | cut -c1-330; }
+          g 'https://www.gne.go.kr/user/bbs/BD_selectBbs.do?q_bbsSn=1464&q_bbsDocNo=20260714201018268'
+          c | grep -nE 'fileDownload|<title|교습소' | head -20
+          g 'https://www.gne.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1464&q_clsfNo=1&q_lwrkCdId=13'
+          c | grep -nE '학원' | head -12
+          g 'https://www.cbe.go.kr/cbe/cm/cntnts/cntntsView.do?mi=11470&cntntsId=35603'
+          c | sed -n '/id="cont\|id="content\|class="content\|subContent/,$p' | grep -nE '학원|교습|href|onclick|iframe|<form|action' | grep -v 'sns' | head -50
+          for h in dongbu nambu bukbu seobu; do
+          g "https://$h.ice.go.kr/bbs/bbsMsgList.do?bcd=openlist&add1=03&keyfield=title&keyword=%ED%95%99%EC%9B%90"
+          c | grep -nE '학원' | grep -vE 'mi=|menu' | head -12
+          done
+          g 'https://ganghwa.ice.go.kr/information/advance_information.asp?c_cate=11&c_code=64'
+          c | grep -nE '학원|교습|xls|down' | head -20
+          g 'https://bukbu.ice.go.kr/bbs/data/list.do?menu_idx=175'
+          c | grep -nE '현황' | head
