@@ -30,6 +30,8 @@ export const FEE_SOURCES: { pk: string; offices: string[]; board?: () => Promise
   { pk: '3044325', offices: ['J10'] }, // 경기
   { pk: '3044494', offices: ['T10'] }, // 제주
   { pk: '15023653', offices: ['S10'] }, // 경남 (2026-12-22 확인: 9만여 행)
+  { pk: '15053961', offices: ['E10'] }, // 인천 동부교육지원청(남동구·연수구) (2026-12-22 확인)
+  { pk: '3041837', offices: ['E10'] }, // 인천 강화교육지원청 (2026-12-22 확인)
   { pk: 'dje', offices: ['G10'], board: djeFiles }, // 대전: 달마다 동부·서부 교육지원청 xlsx
   { pk: 'sen', offices: ['B10'], board: senFiles }, // 서울: 해마다 1월 1일 기준, 구별 xls 9개
 ];
