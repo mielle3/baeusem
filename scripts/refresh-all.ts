@@ -23,6 +23,8 @@ import { join } from 'node:path';
 
 const ROOT = join(__dirname, '..');
 const skip = new Set((process.argv.includes('--skip') ? process.argv[process.argv.indexOf('--skip') + 1] ?? '' : '').split(',').filter(Boolean));
+// --only fees,catalog,regions: 받은 자료(캐시)에서 다시 만드는 단계만. 코드만 배포가 교습비 맞춤·목록·지역 요약 코드를 고친 것을 받아 가게(2026-12-22 경기·부산 교습비 파일)
+const only = new Set((process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] ?? '' : '').split(',').filter(Boolean));
 const latest = (dir: string, prefix: string) => (existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).filter((f) => f.startsWith(prefix)).sort().at(-1) : undefined);
 
 type Step = { id: string; label: string; args: () => string[] | null; why?: string };
@@ -52,7 +54,7 @@ const steps: Step[] = [
 
 const results: { id: string; label: string; result: string; sec: number }[] = [];
 for (const st of steps) {
-  if (skip.has(st.id)) { results.push({ id: st.id, label: st.label, result: '건너뜀(요청)', sec: 0 }); continue; }
+  if (skip.has(st.id) || (only.size && !only.has(st.id))) { results.push({ id: st.id, label: st.label, result: '건너뜀(요청)', sec: 0 }); continue; }
   const args = st.args();
   if (!args) { results.push({ id: st.id, label: st.label, result: `건너뜀 — ${st.why}`, sec: 0 }); continue; }
   console.log(`\n━━ ${st.label} ━━`);
