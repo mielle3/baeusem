@@ -329,7 +329,8 @@ tbody th[scope='row'] { font-weight: 700; white-space: nowrap; }
 tbody tr.me th, tbody tr.me td { background: var(--accent-wash); }
 tbody tr:last-child > * { border-bottom: 0; }
 tbody tr:hover { background: var(--field); }
-td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.n { white-space: nowrap; }
 .table-wrap td.n strong { color: var(--accent-ink); }
 .region-table th:first-child, .region-table td:first-child { width: 22%; }
 .region-table th[scope='row'] a, .univ-table tbody th a, .dept-table tbody th a { color: var(--ink); font-weight: 700; }
@@ -609,11 +610,10 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
 .sp-area select { width: auto; height: 32px; min-height: 32px; padding: 0 1.6rem 0 .6rem; font-size: var(--t-sm); }
 .sp-area select:disabled { opacity: .55; }
 .sp-fee { width: 100%; font-size: var(--t-base); }
-.sp-fee th, .sp-fee td { padding: var(--s2) var(--s2); vertical-align: middle; }
+.sp-fee th, .sp-fee td { vertical-align: middle; }
 .sp-fee thead th { background: var(--field); font-size: var(--t-xs); }
 .sp-fee tbody th { white-space: nowrap; }
 .sp-fee .pk-h { margin-left: var(--s2); font-size: var(--t-xs); font-weight: 400; color: var(--ink-2); }
-.sp-fee .n { text-align: right; white-space: nowrap; }
 .sp-fee .strong { color: var(--accent-ink); }
 .sp-fee .go { width: 1%; text-align: right; white-space: nowrap; }
 .sp-fee .go a { font-size: var(--t-sm); font-weight: 700; }
