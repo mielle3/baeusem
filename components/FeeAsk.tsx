@@ -128,7 +128,7 @@ export function FeeAsk({ offices, nation, fallback }: { offices: FeeAskOffice[];
             {[
               pick > 0 && v != null ? `${zone.zone}는 금액을 공개한 교습소가 30곳이 안 되어 ${used.name} 값으로 보여 드립니다.` : null,
               v != null ? `교습소 ${used.s!.n[gi]!.toLocaleString('ko-KR')}곳이 교육청에 신고한 교습비를 줄 세웠을 때 가운데 금액입니다.` : null,
-              '학원은 교습비가 공개되지 않아 교습소 금액으로만 계산했습니다.',
+              '학원 교습비는 아직 공개 파일이 없는 지역이 있어, 전국을 같은 기준으로 견주려고 교습소 금액으로만 계산했습니다.',
               !meta.graded ? '태권도장은 체육시설이라 교육청 자료에 금액이 없습니다.' : null,
             ].filter(Boolean).join(' ')}
           </p>

@@ -202,7 +202,7 @@ export function LifeStageExplorer({ areas = [] }: { areas?: { office: string; zo
                 </tbody>
               </table>
             ) : <p className="small sub">이 연령대는 학원보다 공공 강좌·기관 정보를 확인해 주세요.</p>}
-            <p className="sp-note small sub">곳 수는 학원·교습소를 합친 수이고, 교습비는 공개 자료에 금액이 실린 교습소의 신고 금액입니다(학원 금액은 공개되지 않음). 교재비·차량비는 포함되지 않습니다. 검색 결과에서 ‘+ 비교 담기’로 3곳까지 나란히 비교할 수 있습니다.</p>
+            <p className="sp-note small sub">곳 수는 학원·교습소를 합친 수이고, 교습비는 공개 자료에 금액이 실린 교습소의 신고 금액입니다(학원 금액은 지역마다 공개 여부가 달라 넣지 않음). 교재비·차량비는 포함되지 않습니다. 검색 결과에서 ‘+ 비교 담기’로 3곳까지 나란히 비교할 수 있습니다.</p>
             <p className="sp-cta"><Link className="btn sm" href="/compare">학원 비교 열기 <span className="num">({ready ? data.compare.length : 0}/3)</span></Link></p>
           </div>
           <div className="sp-rows">

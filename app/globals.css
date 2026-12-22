@@ -504,17 +504,17 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
 /* 과목: 대표 과목 + ‘기타’(아래 화살표 → 나머지 과목 목록). 7칸을 같은 너비로 나눠 위 지역 상자와 좌우 끝을 맞춘다(오와 열).
    배색: 고른 것은 겨자(옅은 겨자 바탕 + 진한 겨자 테두리), 진한 초록 칠은 실행 단추(찾기)에만 쓴다 */
 .ask-subj { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s2); }
-.ask-subj button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s0); min-width: 0; min-height: 38px; padding: 0; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: #fff; color: var(--ink-2); font-size: var(--t-sm); font-weight: 600; white-space: nowrap; cursor: pointer; }
-.ask-subj button:hover { border-color: var(--accent-edge); color: var(--ink); }
-.ask-subj button[aria-pressed='true'] { border-color: var(--pick-edge); background: var(--pick-wash); color: var(--ink); font-weight: 800; box-shadow: inset 0 0 0 1px var(--pick-edge); }
+.ask-subj button, .ask-more button { display: inline-flex; align-items: center; justify-content: center; gap: var(--s0); min-width: 0; min-height: 38px; padding: 0; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: #fff; color: var(--ink-2); font-size: var(--t-sm); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.ask-subj button:hover, .ask-more button:hover { border-color: var(--accent-edge); color: var(--ink); }
+.ask-subj button[aria-pressed='true'], .ask-more button[aria-pressed='true'] { border-color: var(--pick-edge); background: var(--pick-wash); color: var(--ink); font-weight: 800; box-shadow: inset 0 0 0 1px var(--pick-edge); }
 .as-more::after { content: ''; width: 6px; height: 6px; margin: 0 0 var(--s0) var(--s1); border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 .as-more[aria-expanded='true']::after { margin: var(--s1) 0 0 var(--s1); transform: rotate(-135deg); }
-.ask-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3) var(--s4); padding: var(--s3) var(--s4); border: 1px solid var(--rule-2); border-radius: var(--r-card); background: #fff; box-shadow: var(--shadow); }
-.am-h { margin: 0 0 var(--s1); color: var(--ink-3); font-size: var(--t-xs); font-weight: 700; }
-.ask-more ul { display: grid; gap: var(--s0); margin: 0; padding: 0; list-style: none; }
-.ask-more li button { min-height: 32px; padding: 0; border: 0; background: none; color: var(--ink); font-size: var(--t-base); font-weight: 500; text-align: left; cursor: pointer; }
-.ask-more li button:hover { color: var(--accent-ink); text-decoration: underline; }
-.ask-more li button[aria-pressed='true'] { color: var(--ink); font-weight: 800; box-shadow: inset 0 -3px 0 var(--pick-edge); }
+/* '기타' 과목: 제목(굵은 초록 글자)과 고르는 것(흰 알약, 위 과목과 같은 규칙)을 모양으로 나눈다. 바탕은 타일색 (2026-12-23 호규상 "잘 구분이 안돼. 시인성이 낮은 부분") */
+.ask-more { display: grid; gap: var(--s3); padding: var(--s4); border-radius: var(--r-card); background: var(--tile); }
+.ask-more > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--s2); }
+.am-h { margin: 0; color: var(--accent-ink); font-size: var(--t-sm); font-weight: 800; line-height: 38px; }
+.ask-more ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.ask-more button { width: 100%; }
 /* 학년: 과목 알약과 모양을 달리한 글자 탭(밑줄). 세 칸을 같은 너비로 나눠 위 줄과 좌우 끝을 맞춘다 */
 .ask-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
 .ask-grade button { min-height: 40px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-3); font-size: var(--t-base); font-weight: 600; cursor: pointer; }
@@ -908,7 +908,9 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
   .ask-subj { gap: var(--s1); }
   .ask-grade { border-bottom: 0; }
   .ask-subj button { font-size: var(--t-xs); letter-spacing: -0.02em; }
-  .ask-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ask-more > div { grid-template-columns: minmax(0, 1fr); }
+  .am-h { line-height: 1.4; }
+  .ask-more ul { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
   /* 숫자 띠: 이름은 왼쪽, 숫자는 오른쪽 끝, 풀이는 아래 줄 — 세 칸의 줄이 같다 */
   .facts { grid-template-columns: 1fr; padding: 0; }
   .facts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: baseline; padding: var(--s2) var(--s4); }
