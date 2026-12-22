@@ -87,6 +87,7 @@ export async function downloadPortalFile(pk: string) {
   const lim = await (await text(`${BASE}/cmm/cmm/check-limit.json`, { method: 'POST', body: new URLSearchParams({ atchFileId: info.atchFileId, fileDetailSn: String(info.fileDetailSn) }) })).json().catch(() => ({}));
   if (lim.needCaptcha) throw Object.assign(new Error('포털이 보안문자를 요구함 — 잠시 뒤 다시 실행'), { stop: true });
   const buf = await (await text(`${BASE}/cmm/cmm/fileDownload.do?atchFileId=${info.atchFileId}&fileDetailSn=${info.fileDetailSn}`)).arrayBuffer();
+  if (!buf.byteLength) throw new Error('빈 파일 — 포털에는 기관 누리집 링크만 있는 자료(제공형태 확인)'); // 2026-12-22 인천 두 파일이 0B로 저장돼 맞춤 단계가 멈춤
   return { buf, ext, title, updated, page: `${BASE}/data/${pk}/fileData.do` };
 }
 

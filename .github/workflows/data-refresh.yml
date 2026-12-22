@@ -94,10 +94,9 @@ jobs:
       - name: 받은 자료로 교습비·목록·지역 요약 다시 만들기 (코드만 배포)
         if: ${{ (inputs.code_only || github.event.schedule == '43 18 * * 0') }}
         run: |
-          # 교육청 누리집 원천(서울·대전)은 새로 받고, 포털 원천은 아직 없는 것만 받는다(실패해도 이어 감, 2026-12-22)
+          # 교육청 누리집 원천(서울·경남·대전)은 새로 받고, 포털 원천은 아직 없는 것만 받는다(실패해도 이어 감, 2026-12-22)
           npx tsx scripts/fetch-fee-files.ts --board || true
           npx tsx scripts/fetch-fee-files.ts || true
-          for u in 'https://www.cbe.go.kr/home/sub.php?menukey=1653' 'https://www.sje.go.kr/edulife/na/ntt/selectNttInfo.do?nttSn=3073870&mi=50258'; do curl -sS -L -o /dev/null --max-time 30 -w "닿는지 %{http_code} %{size_download}B $u\n" "$u" || true; done
           npx tsx scripts/refresh-all.ts --only fees,catalog,regions
       - name: 교습비 파일 캐시에 두기
         uses: actions/cache/save@v4

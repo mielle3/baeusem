@@ -29,11 +29,9 @@ export const FEE_SOURCES: { pk: string; offices: string[]; board?: () => Promise
   { pk: '15126454', offices: ['Q10', 'F10'] }, // 전남광주
   { pk: '3044325', offices: ['J10'] }, // 경기
   { pk: '3044494', offices: ['T10'] }, // 제주
-  { pk: '15023653', offices: ['S10'] }, // 경남 (2026-12-22 확인: 9만여 행)
-  { pk: '15053961', offices: ['E10'] }, // 인천 동부교육지원청(남동구·연수구) (2026-12-22 확인)
-  { pk: '3041837', offices: ['E10'] }, // 인천 강화교육지원청 (2026-12-22 확인)
   { pk: 'dje', offices: ['G10'], board: djeFiles }, // 대전: 달마다 동부·서부 교육지원청 xlsx
-  { pk: 'sen', offices: ['B10'], board: senFiles }, // 서울: 해마다 1월 1일 기준, 구별 xls 9개
+  { pk: 'sen', offices: ['B10'], board: () => senFiles() }, // 서울: 해마다 1월 1일 기준, 구별 xls 9개
+  { pk: 'gne', offices: ['S10'], board: () => gneFiles() }, // 경남: 반기마다 전체 xlsx (포털 15023653은 누리집 링크만 있음)
 ];
 
 const OUT = join(__dirname, '..', 'data/raw/fees');
@@ -74,23 +72,37 @@ async function djeFiles(): Promise<OfficeFiles> {
   return { files, title: `대전광역시교육청 ${unesc(post[1]!)}_${d ? ymd(d[1]!, d[2]!, d[3]!) : ''}`, page };
 }
 
-/** 서울: 평생교육과 사전정보공표에서 기준일이 가장 최근인 '서울시 학원 교습비 등 정보공개' 글 모두((1)(2)로 나뉨)의 xls 첨부 */
-async function senFiles(): Promise<OfficeFiles> {
-  const site = 'https://buseo.sen.go.kr';
-  const dir = `${site}/buseo/bu14/user/bbs`;
-  const page = `${dir}/BD_selectBbsList.do?q_bbsSn=1328`;
+/**
+ * 서울·경남: 같은 게시판 프로그램(BD_selectBbsList.do·ND_fileDownload.do). 제목이 post에 맞는 글 가운데 기준일이 가장 최근인 글 모두의 엑셀 첨부
+ *  - 서울은 용량 때문에 같은 기준일 글이 (1)(2)로 나뉘고 구별 xls 9개, 경남은 글 하나에 전체 xlsx 1개
+ */
+async function openworks(o: { label: string; dir: string; list: string; post: RegExp }): Promise<OfficeFiles> {
+  const page = `${o.dir}/BD_selectBbsList.do?${o.list}`;
   const list = await (await office(page)).text();
-  const posts = [...list.matchAll(/q_bbsDocNo=(\d+)"[^>]*>\s*서울시 학원 교습비 등 정보공개\((20\d{2})\.\s*(\d{1,2})\.\s*(\d{1,2})\.\s*기준\)/g)].map((m) => ({ no: m[1]!, asOf: ymd(m[2]!, m[3]!, m[4]!) }));
+  const posts = [...list.matchAll(/href="BD_selectBbs\.do\?q_bbsSn=(\d+)&amp;q_bbsDocNo=(\d+)"[^>]*>([^<]*)</g)].flatMap((m) => {
+    const d = unesc(m[3]!).match(o.post);
+    return d ? [{ sn: m[1]!, no: m[2]!, asOf: ymd(d[1]!, d[2]!, d[3]!) }] : [];
+  });
   const latest = posts.map((x) => x.asOf).sort().at(-1);
-  if (!latest) throw new Error('게시판에서 정보공개 글을 찾지 못함');
+  if (!latest) throw new Error('게시판에서 현황 글을 찾지 못함');
   const files: OfficeFiles['files'] = [];
   for (const post of posts.filter((x) => x.asOf === latest)) {
-    const html = await (await office(`${dir}/BD_selectBbs.do?q_bbsSn=1328&q_bbsDocNo=${post.no}`)).text();
-    const links = [...html.matchAll(/href="(\/component\/file\/ND_fileDownload\.do[^"]*)"[^>]*title="([^"]*\.xlsx?)\s[^"]*"/g)];
-    files.push(...(await Promise.all(links.map(async (f) => ({ name: unesc(f[2]!), buf: await (await office(site + unesc(f[1]!))).arrayBuffer() }))))); // 글 하나에 4~5개, 모두 70MB
+    const html = await (await office(`${o.dir}/BD_selectBbs.do?q_bbsSn=${post.sn}&q_bbsDocNo=${post.no}`)).text();
+    const links = [...html.matchAll(/href="(\/component\/file\/ND_fileDownload\.do[^"]*)"[^>]*>([\s\S]*?)<\/a>/g)]
+      .map((f) => ({ url: new URL(unesc(f[1]!), o.dir).href, name: unesc(f[2]!.replace(/<[^>]+>/g, '')) }))
+      .filter((f, k, all) => /\.xlsx?$/.test(f.name) && all.findIndex((x) => x.url === f.url) === k);
+    files.push(...(await Promise.all(links.map(async (f) => ({ name: f.name, buf: await (await office(f.url)).arrayBuffer() }))))); // 서울은 글 하나에 4~5개, 모두 70MB
   }
-  return { files, title: `서울특별시교육청 서울시 학원 교습비 등 정보공개_${latest}`, page };
+  return { files, title: `${o.label} 학원 교습비 공개_${latest}`, page };
 }
+const senFiles = () => openworks({
+  label: '서울특별시교육청', dir: 'https://buseo.sen.go.kr/buseo/bu14/user/bbs', list: 'q_bbsSn=1328',
+  post: /^서울시 학원 교습비 등 정보공개\((20\d{2})\.\s*(\d{1,2})\.\s*(\d{1,2})\.\s*기준\)/,
+});
+const gneFiles = () => openworks({
+  label: '경상남도교육청', dir: 'https://www.gne.go.kr/user/bbs', list: 'q_bbsSn=1464&q_clsfNo=1&q_lwrkCdId=13',
+  post: /^(20\d{2})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*기준 학원 및 교습소 현황/,
+});
 
 async function main() {
   mkdirSync(OUT, { recursive: true });
