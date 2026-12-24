@@ -39,7 +39,7 @@
 - booknstudy 글은 BOOKNSTUDY 섹션이 쓰고 올린다. 배우셈은 사실과 숫자를 확인해 넘긴다.
 
 ## 6. 순서
-1. booknstudy에 전기 학원비 글 한 편: 12-25 그 섹션에 넘김
+1. booknstudy에 전기 학원비 글 한 편: 12-25 공개 https://booknstudy.com/?p=5634
 2. 배우셈 /career와 /career/electric
 3. booknstudy 전기 분류에서 /career/electric으로 연결
 4. 연결 4주 뒤 GA에서 서로 넘어온 방문을 보고 영어로 넓힐지, 다른 직종을 먼저 만들지 정한다
