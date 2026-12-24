@@ -32,7 +32,7 @@ export function StudyFig(f: StudyFigure & { caption: string }) {
   return (
     <figure className="study-fig">
       {f.kind === 'strips' ? (
-        <svg viewBox={`0 0 ${W + 72} ${f.rows.length * 43}`} role="img" aria-label={`길이가 같은 띠 그림: ${f.rows.map((r) => `${r.cells}칸 가운데 ${r.on}칸을 칠한 ${r.label}`).join(', ')}`}>
+        <svg viewBox={`0 0 ${W + 90} ${f.rows.length * 43}`} role="img" aria-label={`길이가 같은 띠 그림: ${f.rows.map((r) => `${r.cells}칸 가운데 ${r.on}칸을 칠한 ${r.label}`).join(', ')}`}>
           {f.rows.map((r, y) => (
             <g key={y} transform={`translate(1 ${y * 43 + 1})`}>
               {Array.from({ length: r.cells }, (_, i) => <rect key={i} x={(W / r.cells) * i} y={0} width={W / r.cells} height={34} className={i < r.on ? 'sf-cell on' : 'sf-cell'} />)}

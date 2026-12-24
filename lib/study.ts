@@ -3,6 +3,8 @@
  * 학년 하나, 과목 하나가 한 쪽이다. 배우는 내용은 교육과정 고시, 막히는 까닭은 연구·공공 자료 원문에서 확인한 것만 쓴다.
  * 없는 경험담·사례를 만들지 않고, 성적이 오른다고 쓰지 않는다. 글 속 분수는 {1/3}으로 적으면 세로 분수로 그린다.
  */
+import { MATH5, MATH6 } from './study-units';
+
 /** strips: 길이가 같은 띠를 cells칸으로 나누고 앞의 on칸을 칠함 · line: 0과 1 사이의 분수 자리 */
 export type StudyFigure = { kind: 'strips'; rows: { cells: number; on: number; label: string }[] } | { kind: 'line' };
 export interface StudySection {
@@ -13,6 +15,19 @@ export interface StudySection {
   steps?: { h: string; p: string }[];
   after?: string[];
 }
+/** 교육과정 단원 하나: 배우는 것·막히는 곳·공부하는 법·학교 평가·앞뒤 단원 */
+export interface StudyUnit {
+  term: string;
+  name: string;
+  when: string;
+  learn: string;
+  stuck: string;
+  how: string;
+  test: string;
+  prev: string[];
+  next: string[];
+  fig?: StudyFigure & { caption: string };
+}
 export interface Study {
   slug: string;
   grade: string;
@@ -20,8 +35,11 @@ export interface Study {
   title: string;
   summary: string;
   lead: string[];
-  sections: StudySection[];
-  sheet: { title: string; note: string; items: { q: string; a: string }[]; review: { nums: string; where: string }[] };
+  /** 글 꼴(초3 첫 쪽). 단원 꼴이면 units를 쓴다 */
+  sections?: StudySection[];
+  /** 단원 꼴. 확인 문제는 단원마다 하나씩, 같은 순서로 낸다 */
+  units?: StudyUnit[];
+  sheet: { title: string; note: string; items: { q: string; a: string }[]; review?: { nums: string; where: string }[] };
   sources: { label: string; url?: string }[];
   related: { label: string; href: string }[];
   updated: string;
@@ -124,5 +142,95 @@ export const STUDIES: Study[] = [
     ],
     updated: '2026-12-25',
   },
+  {
+    slug: 'elementary-5-math',
+    grade: '초등 5학년',
+    subject: '수학',
+    title: '초등 5학년 수학, 분모가 다른 분수를 만나는 해',
+    summary: '초등 5학년 수학 12개 단원을 학기 순서로 놓고 배우는 것, 막히는 곳, 공부하는 법, 학교 평가를 적었습니다. 단원마다 한 문제씩 A4로 인쇄할 수 있습니다.',
+    lead: [
+      '5학년 1학기 수학은 단원이 줄줄이 이어집니다. 배수를 모르면 통분을 못 하고, 통분을 못 하면 분모가 다른 분수를 더할 수 없습니다. 그래서 막힌 단원을 붙들고 있기보다 바로 앞 단원을 먼저 보는 편이 빠릅니다.',
+      '단원마다 어디로 돌아가면 되는지 ‘앞 단원’에 적어 두었습니다. 맨 뒤 확인 문제는 단원 순서대로 하나씩이니, 틀린 번호의 단원부터 보시면 됩니다.',
+    ],
+    units: MATH5,
+    sheet: {
+      title: '5학년 확인 문제',
+      note: '문제 번호가 단원 번호입니다. 7번부터는 2학기 내용이니 아직 배우지 않았으면 6번까지만 푸세요.',
+      items: [
+        { q: '20 − (4 + 2) × 3 = ', a: '2' },
+        { q: '12와 18의 최대공약수와 최소공배수를 구하세요.', a: '최대공약수 6, 최소공배수 36' },
+        { q: '세발자전거가 □대이고 바퀴가 △개입니다. □와 △의 관계를 식으로 쓰세요.', a: '△ = □ × 3' },
+        { q: '{3/4}과 {5/7} 가운데 더 큰 수에 ○표 하고, 까닭을 쓰세요.', a: '{3/4}. 통분하면 {21/28}과 {20/28}이기 때문입니다.' },
+        { q: '{1/2} + {1/5} = ', a: '{7/10}' },
+        { q: '밑변이 8cm, 높이가 5cm인 삼각형의 넓이는 몇 cm²일까요?', a: '20cm²' },
+        { q: '‘키 120cm 이상만 탈 수 있음’이라고 적힌 놀이기구가 있습니다. 키가 꼭 120cm인 아이는 탈 수 있을까요?', a: '탈 수 있습니다. 120 이상에는 120이 들어갑니다.' },
+        { q: '{2/3} × {3/5} = ', a: '{6/15} 또는 {2/5}' },
+        { q: '정사각형을 접어서 꼭 겹치게 하는 선은 모두 몇 개일까요?', a: '4개' },
+        { q: '0.8 × 0.9 = ', a: '0.72' },
+        { q: '직육면체의 면, 모서리, 꼭짓점은 각각 몇 개일까요?', a: '면 6개, 모서리 12개, 꼭짓점 8개' },
+        { q: '세 번 본 시험 점수가 70점, 90점, 80점입니다. 평균은 몇 점일까요?', a: '80점' },
+      ],
+    },
+    sources: [
+      { label: '교육부 고시 제2022-33호 [별책 8] 수학과 교육과정, 초등학교 5~6학년 성취기준 25~31쪽', url: 'https://ncic.re.kr/inv/org/download.do?year=2022&seq=10003559&orgType=ogi4' },
+      { label: '단원·평가 시기와 방법: 경기도교육청, 2026학년도 초등학교 5~6학년 1~2학기 수업-평가 계획 예시자료 15~18쪽, 37~42쪽, 64~69쪽', url: 'https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/02/116dc7a4-254a-44fe-9e77-3e908ecc5ff3.pdf' },
+      { label: '분수 지도 안내서: Siegler 외, Developing Effective Fractions Instruction for Kindergarten Through 8th Grade(NCEE 2010-4039), 미국 교육부 교육과학연구소, 2010', url: 'https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/fractions_pg_093010.pdf' },
+    ],
+    related: [
+      { label: '초등 6학년 수학', href: '/study/elementary-6-math' },
+      { label: '학년별 교습비', href: '/guides/grade-fee' },
+      { label: '우리 동네 수학 학원 찾기', href: '/search?subject=%EC%88%98%ED%95%99' },
+    ],
+    updated: '2026-12-25',
+  },
+  {
+    slug: 'elementary-6-math',
+    grade: '초등 6학년',
+    subject: '수학',
+    title: '초등 6학년 수학, 분수로 나누고 비율로 견주는 해',
+    summary: '초등 6학년 수학 12개 단원을 학기 순서로 놓고 배우는 것, 막히는 곳, 공부하는 법, 학교 평가를 적었습니다. 단원마다 한 문제씩 A4로 인쇄할 수 있습니다.',
+    lead: [
+      '분수의 나눗셈은 뒤집어서 곱하면 답이 나옵니다. 그래서 다 안 것처럼 보입니다. 왜 뒤집느냐고 물으면 어른도 선뜻 답하기 어렵습니다. 6학년 수학에는 이렇게 답은 맞는데 뜻은 모르고 넘어가기 쉬운 단원이 여럿 있습니다.',
+      '중학교 1학년은 이 분수 계산에 음수를 얹어 시작합니다. 선행을 얼마나 할지 정하기 전에 아래 단원부터 하나씩 확인해 보세요.',
+    ],
+    units: MATH6,
+    sheet: {
+      title: '6학년 확인 문제',
+      note: '문제 번호가 단원 번호입니다. 7번부터는 2학기 내용이니 아직 배우지 않았으면 6번까지만 푸세요.',
+      items: [
+        { q: '3 ÷ 4의 몫을 분수로 쓰세요.', a: '{3/4}' },
+        { q: '삼각기둥의 면, 모서리, 꼭짓점은 각각 몇 개일까요?', a: '면 5개, 모서리 9개, 꼭짓점 6개' },
+        { q: '6.12 ÷ 3 = ', a: '2.04' },
+        { q: '남학생 12명, 여학생 15명입니다. 여학생 수에 대한 남학생 수의 비를 쓰세요.', a: '12 : 15 또는 4 : 5' },
+        { q: '학생 200명을 조사한 원그래프에서 축구를 고른 학생이 35%입니다. 몇 명일까요?', a: '70명' },
+        { q: '한 모서리가 3cm인 정육면체의 부피와 겉넓이를 구하세요.', a: '부피 27cm³, 겉넓이 54cm²' },
+        { q: '{2/3} ÷ {4/5} = ', a: '{10/12} 또는 {5/6}' },
+        { q: '위에서 본 모양이 네 칸이고, 칸마다 쌓인 층수가 3, 1, 2, 1입니다. 쌓기나무는 모두 몇 개일까요?', a: '7개' },
+        { q: '7.2 ÷ 0.9 = ', a: '8' },
+        { q: '10,000원을 형과 동생이 3 : 2로 나누면 형은 얼마를 가질까요?', a: '6,000원' },
+        { q: '지름이 10cm인 원의 둘레와 넓이를 구하세요. (원주율 3.14)', a: '둘레 31.4cm, 넓이 78.5cm²' },
+        { q: '밑면의 지름이 10cm인 원기둥의 전개도에서 옆면의 가로는 몇 cm일까요? (원주율 3.14)', a: '31.4cm' },
+      ],
+    },
+    sources: [
+      { label: '교육부 고시 제2022-33호 [별책 8] 수학과 교육과정, 초등학교 5~6학년 성취기준 25~31쪽', url: 'https://ncic.re.kr/inv/org/download.do?year=2022&seq=10003559&orgType=ogi4' },
+      { label: '단원·평가 시기와 방법: 경기도교육청, 2026학년도 초등학교 5~6학년 1~2학기 수업-평가 계획 예시자료 15~18쪽, 93~98쪽, 121~125쪽', url: 'https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/02/116dc7a4-254a-44fe-9e77-3e908ecc5ff3.pdf' },
+      { label: '분수 지도 안내서: Siegler 외, Developing Effective Fractions Instruction for Kindergarten Through 8th Grade(NCEE 2010-4039), 미국 교육부 교육과학연구소, 2010', url: 'https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/fractions_pg_093010.pdf' },
+    ],
+    related: [
+      { label: '초등 5학년 수학', href: '/study/elementary-5-math' },
+      { label: '학년별 교습비', href: '/guides/grade-fee' },
+      { label: '우리 동네 수학 학원 찾기', href: '/search?subject=%EC%88%98%ED%95%99' },
+    ],
+    updated: '2026-12-25',
+  },
 ];
 export const studyBySlug = (slug: string) => STUDIES.find((s) => s.slug === slug) ?? null;
+
+/** ‘5학년 약분과 통분’ 같은 앞뒤 단원 이름 → 그 단원의 주소. 아직 쓰지 않은 학년이면 null */
+export function unitHref(label: string): string | null {
+  const m = /^(\d)학년 (?:(\d학기) )?(.+)$/.exec(label);
+  const s = m && STUDIES.find((x) => x.units && x.grade === `초등 ${m[1]}학년`);
+  const i = s ? s.units!.findIndex((u) => u.name.startsWith(m![3]!) && (!m![2] || u.term === m![2])) : -1;
+  return i < 0 ? null : `/study/${s!.slug}#u${i + 1}`;
+}

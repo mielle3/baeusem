@@ -9,7 +9,7 @@ const { join } = require('node:path');
 const base = process.argv[2] || 'http://localhost:8800';
 const out = join(__dirname, '..', 'out');
 const pick = (dir, n) => (existsSync(join(out, dir)) ? readdirSync(join(out, dir)).filter((f) => f.endsWith('.html')).slice(0, n).map((f) => `/${dir}/${f.replace(/\.html$/, '')}`) : []);
-const STATIC = ['/', '/regions', '/guides', '/study', '/study/elementary-3-math', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/my', '/compare', '/search', '/search?q=수학', '/stages', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms'];
+const STATIC = ['/', '/regions', '/guides', '/study', '/study/elementary-3-math', '/study/elementary-5-math', '/study/elementary-6-math', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/my', '/compare', '/search', '/search?q=수학', '/stages', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms'];
 const routes = process.env.ROUTES ? process.env.ROUTES.split(',') : [...STATIC, ...pick('universities', 3), ...pick('regions', 3), ...pick('guides', 4), '/schools/7010057', '/schools/7004178'];
 
 (async () => {

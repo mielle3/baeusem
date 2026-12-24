@@ -24,7 +24,7 @@ export default function StudyPage() {
                   <h3><Link href={`/study/${x.slug}`}>{x.title}</Link></h3>
                 </header>
                 <p className="acard-addr">{x.summary}</p>
-                <footer className="acard-foot"><span className="src">확인 문제 {x.sheet.items.length}개</span><Link className="btn sm" href={`/study/${x.slug}`}>읽기</Link></footer>
+                <footer className="acard-foot"><span className="src">{x.units && `단원 ${x.units.length}개 · `}확인 문제 {x.sheet.items.length}개</span><Link className="btn sm" href={`/study/${x.slug}`}>읽기</Link></footer>
               </article>
             </li>
           ))}
