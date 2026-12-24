@@ -15,6 +15,8 @@ const Regions = () => import('@/app/regions/page') as Promise<Mod>;
 const Region = () => import('@/app/regions/[id]/page') as Promise<Mod>;
 const Guides = () => import('@/app/guides/page') as Promise<Mod>;
 const News = () => import('@/app/news/page') as Promise<Mod>;
+const Study = () => import('@/app/study/page') as Promise<Mod>;
+const StudyArticle = () => import('@/app/study/[slug]/page') as Promise<Mod>;
 const GuideArticle = () => import('@/app/guides/[slug]/page') as Promise<Mod>;
 const Connect = () => import('@/app/connect/page') as Promise<Mod>;
 const Educators = () => import('@/app/connect/educators/page') as Promise<Mod>;
@@ -45,7 +47,7 @@ export interface Meta {
 }
 
 const STATIC: Record<string, Load> = {
-  '/': Home, '/regions': Regions, '/guides': Guides, '/news': News, '/connect/educators': Educators, '/connect/tutors': Tutors,
+  '/': Home, '/regions': Regions, '/guides': Guides, '/study': Study, '/news': News, '/connect/educators': Educators, '/connect/tutors': Tutors,
   '/my/sync': Sync, '/upcoming': Upcoming, '/compare': Compare, '/my': My, '/guide': Guide, '/stages': Stages,
   '/data-policy': DataPolicy, '/review-policy': ReviewPolicy, '/about': About, '/privacy': Privacy, '/terms': Terms,
   '/universities/joongang-2026': Joongang2026,
@@ -54,6 +56,7 @@ const WITH_QUERY: Record<string, Load> = { '/search': Search, '/lifelong': Lifel
 const DYNAMIC: [RegExp, Load, string][] = [
   [/^\/regions\/([^/]+)$/, Region, 'id'],
   [/^\/guides\/([^/]+)$/, GuideArticle, 'slug'],
+  [/^\/study\/([^/]+)$/, StudyArticle, 'slug'],
   [/^\/academies\/([^/]+)$/, Academy, 'id'],
   [/^\/universities\/(\d+)$/, University, 'code'],
   [/^\/schools\/([^/]+)$/, School, 'code'],

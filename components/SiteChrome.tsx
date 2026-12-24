@@ -40,7 +40,7 @@ export function SiteFooter() {
             <div className="ftr-map">
               <nav aria-label="학원"><p>학원</p><Link href="/search">학원 찾기</Link><Link href="/regions">지역별 현황</Link><Link href="/compare">학원 비교</Link><Link href="/schools">학교 찾기</Link></nav>
               <nav aria-label="평생교육·대학"><p>평생교육·대학</p><Link href="/lifelong">평생교육 강좌</Link><Link href="/institutions">교육기관</Link><Link href="/open-lectures">대학 공개강의</Link><Link href="/universities">대학 비교</Link></nav>
-              <nav aria-label="안내"><p>안내</p><Link href="/guides">안내 글</Link><Link href="/news">교육 소식</Link><Link href="/guide">학원 고르는 법</Link><Link href="/stages">나이별 안내</Link><Link href="/connect">공공 상담 안내</Link></nav>
+              <nav aria-label="안내"><p>안내</p><Link href="/guides">안내 글</Link><Link href="/study">학습 길잡이</Link><Link href="/news">교육 소식</Link><Link href="/guide">학원 고르는 법</Link><Link href="/stages">나이별 안내</Link><Link href="/connect">공공 상담 안내</Link></nav>
               <nav aria-label="사이트 정보"><p>사이트 정보</p><Link href="/my">학습 기록</Link><Link href="/data-policy">데이터 안내</Link>{siteConfig.showUpcoming && <Link href="/upcoming">준비 중인 서비스</Link>}<Link href="/review-policy">후기 운영 기준</Link><Link href="/about">운영·문의</Link><Link href="/terms">이용 안내</Link><Link href="/privacy"><strong>개인정보 처리 안내</strong></Link></nav>
             </div>
           </div>
