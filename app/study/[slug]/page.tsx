@@ -37,7 +37,7 @@ export default async function StudyArticle({ params }: { params: P }) {
           </header>
           {s.sections.map((x, i) => (
             <section key={x.h} id={`s${i + 1}`}>
-              <h2>{x.h}</h2>
+              <h2><Fr t={x.h} /></h2>
               {x.p?.map((t) => <p key={t}><Fr t={t} /></p>)}
               {x.table && (
                 <table className="study-table">
@@ -76,7 +76,7 @@ export default async function StudyArticle({ params }: { params: P }) {
         </article>
         <nav className="guide-toc" aria-label="이 글의 차례">
           <p className="guide-toc-h">이 글의 차례</p>
-          <ol>{toc.map((h, i) => <li key={h}><a href={`#s${i + 1}`}>{h}</a></li>)}</ol>
+          <ol>{toc.map((h, i) => <li key={h}><a href={`#s${i + 1}`}><Fr t={h} /></a></li>)}</ol>
         </nav>
       </div>
       <Ad />

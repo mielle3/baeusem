@@ -3,12 +3,13 @@
  * 학년 하나, 과목 하나가 한 쪽이다. 배우는 내용은 교육과정 고시, 막히는 까닭은 연구·공공 자료 원문에서 확인한 것만 쓴다.
  * 없는 경험담·사례를 만들지 않고, 성적이 오른다고 쓰지 않는다. 글 속 분수는 {1/3}으로 적으면 세로 분수로 그린다.
  */
-export type StudyFigure = 'strips' | 'line';
+/** strips: 길이가 같은 띠를 cells칸으로 나누고 앞의 on칸을 칠함 · line: 0과 1 사이의 분수 자리 */
+export type StudyFigure = { kind: 'strips'; rows: { cells: number; on: number; label: string }[] } | { kind: 'line' };
 export interface StudySection {
   h: string;
   p?: string[];
   table?: { head: string[]; rows: string[][] };
-  fig?: { kind: StudyFigure; caption: string };
+  fig?: StudyFigure & { caption: string };
   steps?: { h: string; p: string }[];
   after?: string[];
 }
@@ -62,7 +63,7 @@ export const STUDIES: Study[] = [
         p: [
           '{1/3}과 {1/8} 가운데 어느 쪽이 클까요. {1/8}이라고 답하는 아이가 있습니다. 8이 3보다 크니까요. 틀린 답이지만 아이로서는 그럴 만합니다. 그때까지 배운 수에서는 8이 언제나 3보다 컸습니다.',
         ],
-        fig: { kind: 'strips', caption: '길이가 같은 띠를 나눈 모습입니다. 여럿으로 나눌수록 한 칸이 좁아집니다.' },
+        fig: { kind: 'strips', rows: [{ cells: 1, on: 1, label: '1' }, { cells: 2, on: 1, label: '1/2' }, { cells: 3, on: 1, label: '1/3' }, { cells: 8, on: 1, label: '1/8' }], caption: '길이가 같은 띠를 나눈 모습입니다. 여럿으로 나눌수록 한 칸이 좁아집니다.' },
         after: [
           '미국 교육부 산하 연구소가 낸 분수 지도 안내서도 학생이 자주 하는 실수로 바로 이 예를 듭니다(45쪽). 네 살이면 물건을 똑같은 개수로 나눠 줄 줄 알지만(13쪽), 나눌 사람이 늘면 한 사람 몫이 줄어든다는 것까지는 모르는 학생이 많다고도 합니다(55쪽).',
           '같은 안내서에 실린 2004년 미국 조사에서는 중학교 2학년 나이 학생의 절반이 분수 세 개를 작은 것부터 늘어놓지 못했습니다(6쪽). 우리나라 조사가 아니라서 그대로 옮겨 볼 수는 없습니다. 다만 분수를 어설프게 알고 넘어가도 저절로 풀리지는 않는다는 정도는 짐작할 수 있습니다.',

@@ -28,15 +28,15 @@ export function PrintButtons() {
 }
 
 const W = 600;
-export function StudyFig({ kind, caption }: { kind: StudyFigure; caption: string }) {
+export function StudyFig(f: StudyFigure & { caption: string }) {
   return (
     <figure className="study-fig">
-      {kind === 'strips' ? (
-        <svg viewBox={`0 0 ${W + 60} 172`} role="img" aria-label="길이가 같은 띠 네 개를 하나, 둘, 셋, 여덟로 나눈 그림">
-          {[1, 2, 3, 8].map((n, r) => (
-            <g key={n} transform={`translate(1 ${r * 43 + 1})`}>
-              {Array.from({ length: n }, (_, i) => <rect key={i} x={(W / n) * i} y={0} width={W / n} height={34} className={i ? 'sf-cell' : 'sf-cell on'} />)}
-              <text x={W + 14} y={23}>{n === 1 ? '1' : `1/${n}`}</text>
+      {f.kind === 'strips' ? (
+        <svg viewBox={`0 0 ${W + 72} ${f.rows.length * 43}`} role="img" aria-label={`길이가 같은 띠 그림: ${f.rows.map((r) => `${r.cells}칸 가운데 ${r.on}칸을 칠한 ${r.label}`).join(', ')}`}>
+          {f.rows.map((r, y) => (
+            <g key={y} transform={`translate(1 ${y * 43 + 1})`}>
+              {Array.from({ length: r.cells }, (_, i) => <rect key={i} x={(W / r.cells) * i} y={0} width={W / r.cells} height={34} className={i < r.on ? 'sf-cell on' : 'sf-cell'} />)}
+              <text x={W + 12} y={26}>{r.label}</text>
             </g>
           ))}
         </svg>
@@ -52,7 +52,7 @@ export function StudyFig({ kind, caption }: { kind: StudyFigure; caption: string
           ))}
         </svg>
       )}
-      <figcaption>{caption}</figcaption>
+      <figcaption>{f.caption}</figcaption>
     </figure>
   );
 }
