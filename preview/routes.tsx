@@ -4,6 +4,8 @@
  */
 import type { ReactNode } from 'react';
 const Home = () => import('@/app/page') as Promise<Mod>;
+const Student = () => import('@/app/student/page') as Promise<Mod>;
+const General = () => import('@/app/general/page') as Promise<Mod>;
 const Search = () => import('@/app/search/page') as Promise<Mod>;
 const Lifelong = () => import('@/app/lifelong/page') as Promise<Mod>;
 const Institutions = () => import('@/app/institutions/page') as Promise<Mod>;
@@ -47,12 +49,12 @@ export interface Meta {
 }
 
 const STATIC: Record<string, Load> = {
-  '/': Home, '/regions': Regions, '/guides': Guides, '/study': Study, '/news': News, '/connect/educators': Educators, '/connect/tutors': Tutors,
+  '/': Home, '/student': Student, '/general': General, '/regions': Regions, '/study': Study, '/news': News, '/connect/educators': Educators, '/connect/tutors': Tutors,
   '/my/sync': Sync, '/upcoming': Upcoming, '/compare': Compare, '/my': My, '/guide': Guide, '/stages': Stages,
   '/data-policy': DataPolicy, '/review-policy': ReviewPolicy, '/about': About, '/privacy': Privacy, '/terms': Terms,
   '/universities/joongang-2026': Joongang2026,
 };
-const WITH_QUERY: Record<string, Load> = { '/search': Search, '/lifelong': Lifelong, '/institutions': Institutions, '/open-lectures': OpenLectures, '/universities': Universities, '/connect': Connect, '/schools': Schools };
+const WITH_QUERY: Record<string, Load> = { '/search': Search, '/guides': Guides, '/lifelong': Lifelong, '/institutions': Institutions, '/open-lectures': OpenLectures, '/universities': Universities, '/connect': Connect, '/schools': Schools };
 const DYNAMIC: [RegExp, Load, string][] = [
   [/^\/regions\/([^/]+)$/, Region, 'id'],
   [/^\/guides\/([^/]+)$/, GuideArticle, 'slug'],

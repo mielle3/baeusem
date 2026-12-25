@@ -56,7 +56,7 @@ export default async function LifelongPage({ searchParams }: { searchParams: SP 
   return (
     <div className="wrap search-page">
       <header className="page-head">
-        <SectionTabs section="lifelong" current="/lifelong" />
+        <SectionTabs section="general" current="/lifelong" />
         <h1>평생교육 강좌 찾기</h1>
         <p className="sub">지역과 교육기관을 선택해 지자체·도서관·평생학습관 강좌를 검색할 수 있습니다.</p>
       </header>

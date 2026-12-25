@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { SectionTabs } from '@/components/SectionTabs';
 import { getUnivDeptNames, getUnivIndex } from '@/lib/data/universities-repo';
 import { UNIV_SORT_DEFAULT_DIR, deptHits, filterUniversities, founderGroup, setUnivMainRegions, typeGroup, univLabel, type SortDir, type UnivSort } from '@/lib/data/universities';
 import { SortTh } from '@/components/SortTh';
@@ -56,7 +57,7 @@ export default async function UniversitiesPage({ searchParams }: { searchParams:
   return (
     <div className="wrap search-page univ-page">
       <header className="page-head">
-        <p className="kicker">대학 정보</p>
+        <SectionTabs section="student" current="/universities" />
         <h1>대학 정보</h1>
         <p className="sub">전국 4년제 대학 {n(idx?.schools.length)}곳의 신입생 충원율, 경쟁률, 중도탈락률을 대학알리미 공시 기준으로 비교할 수 있습니다.</p>
       </header>

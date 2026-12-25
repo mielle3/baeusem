@@ -1079,3 +1079,12 @@ export const GUIDES: Guide[] = [
 
 export const GUIDE_GROUPS: GuideGroup[] = ['비용과 계약', '학원비·현황 자료', '교육부 발표 정리', '학원 고르기', '평생교육', '이용 안내'];
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug) ?? null;
+
+/** 첫 구분: 읽는 사람(for)에 따라 학생·일반·둘 다. 둘 다 아니면(이용 안내) 양쪽에 보인다 */
+export type Side = 'student' | 'general';
+export function guideSides(g: Pick<Guide, 'for'>): Side[] {
+  const student = /보호자|학생|고3|어린이/.test(g.for);
+  const general = /성인|어르신/.test(g.for);
+  return student === general ? ['student', 'general'] : [student ? 'student' : 'general'];
+}
+export const guidesFor = (side: Side): Guide[] => GUIDES.filter((g) => guideSides(g).includes(side));

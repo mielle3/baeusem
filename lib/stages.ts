@@ -94,11 +94,11 @@ export const STAGES: Stage[] = [
   },
   {
     id: 'college', group: '성인', label: '청년', range: '19~29세', gradeBand: null, gradeIndex: null, status: 'live',
-    summary: '어학·자격증·취업 관련 공공 강좌와 대학 정보를 확인할 수 있습니다. 국비 직업훈련은 고용24에서 찾습니다.',
+    summary: '어학·자격증·취업 관련 공공 강좌를 확인할 수 있습니다. 국비 직업훈련은 고용24에서 찾습니다.',
     institutions: ['어학원', '자격증 학원', '직업훈련 기관'],
     checks: ['국비 지원 대상 과정인지', '수업 시간 유연성', '수료 기준과 출석 요건'],
-    links: [{ label: '고용24 (직업훈련)', url: 'https://www.work24.go.kr' }, { label: '대학알리미', url: 'https://www.academyinfo.go.kr' }],
-    lifelong: [{ label: '대학 정보 (충원율·경쟁률)', href: '/universities' }, { label: '청년·직장인 강좌', href: '/lifelong?audience=young_adult' }, { label: '직업능력 강좌', href: '/lifelong?field=vocational' }],
+    links: [{ label: '고용24 (직업훈련)', url: 'https://www.work24.go.kr' }],
+    lifelong: [{ label: '청년·직장인 강좌', href: '/lifelong?audience=young_adult' }, { label: '직업능력 강좌', href: '/lifelong?field=vocational' }],
     guides: ['credit-bank', 'naeil-card-vs-lifelong', 'kocw'],
     picks: [R.lang, R.voc, R.hum, R.it, R.reading],
   },
@@ -133,6 +133,9 @@ export const STAGES: Stage[] = [
     picks: [R.craft, R.arts],
   },
 ];
+
+/** 첫 구분(학생/일반): 유아~고등학생은 학생, 그 뒤 나이는 일반 */
+export const stagesOf = (side: 'student' | 'general') => STAGES.filter((s) => (['영유아', '초등', '중·고'].includes(s.group) ? 'student' : 'general') === side);
 
 /** 아이 학년 순번(초1=1)으로 해당 단계 찾기 */
 export function stageForGradeIndex(n: number): Stage | null {

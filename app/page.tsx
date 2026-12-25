@@ -1,17 +1,15 @@
 import Link from 'next/link';
-import { SchoolSearchForm } from '@/components/SchoolSearchForm';
 import { siteConfig } from '@/lib/config';
-import { areas, getCatalog } from '@/lib/data/repo';
-import { SUBJECTS, fmtDateTime } from '@/lib/labels';
+import { getCatalog } from '@/lib/data/repo';
+import { fmtDateTime } from '@/lib/labels';
 import { NewsLatest } from '@/components/NewsList';
 import type { NewsFeed } from '@/lib/news';
 import latestNews from '@/data/news/latest.json';
 import { OFFICES } from '@/lib/data/offices';
-const OFFICE_ORDER = OFFICES.map((o) => o.code);
-import { LifeStageExplorer } from '@/components/LifeStageExplorer';
+import { LifelongBand, VocBand } from '@/components/HomeSections';
+import { SideDoors, SideHead } from '@/components/SideParts';
 import { UpcomingCards } from '@/components/Upcoming';
 import { UPCOMING } from '@/lib/upcoming';
-import { getInstitutionSummary, getProgramCatalog } from '@/lib/data/lifelong-repo';
 import { getRegionStats } from '@/lib/data/regions-repo';
 import { GRADE_FEE_GRADES, type ArtFeeStat, type GradeFeeStat } from '@/lib/data/regions';
 import { ASK_SUBJECTS, FeeAsk, type AskStats, type FeeAskOffice, type GradeTriple } from '@/components/FeeAsk';
@@ -38,8 +36,6 @@ export default async function Home() {
   const f = cat.figures;
   const n = (v: number) => v.toLocaleString('ko-KR');
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : '—');
-  const life = getProgramCatalog();
-  const inst = getInstitutionSummary();
   const rs = getRegionStats();
   // 첫 화면 질문: 시·군·구 → 시·도 → 전국 순으로 값을 쓰므로 모든 시·군·구를 싣는다
   const askOffices: FeeAskOffice[] = rs
@@ -65,6 +61,8 @@ export default async function Home() {
       <section className="mast" aria-labelledby="mast-h">
         <div className="wrap">
           <h1 id="mast-h" className="sr-only">배우셈 · 우리 동네 교습비 비교와 학원 찾기</h1>
+          <SideDoors />
+          <SideHead side="student" />
           {askOffices.length > 0 && askNation && <FeeAsk offices={askOffices} nation={askNation} fallback={{ o: 'B10', z: '강남구' }} />}
         </div>
       </section>
@@ -80,38 +78,12 @@ export default async function Home() {
 
       <div className="wrap">
 
-        <LifeStageExplorer areas={[...areas()].sort((x, y) => OFFICE_ORDER.indexOf(x.office) - OFFICE_ORDER.indexOf(y.office)).map((a) => ({ office: a.office, zones: a.zones.map((z) => z.zone).filter((z) => z !== '구역 미상') }))} />
+        {/* 일반: 직업기술 학원과 평생교육 */}
+        <SideHead side="general" />
+        <VocBand />
+        <LifelongBand />
 
-        {/* 학교 찾기: 초·중·고 학교 쪽(/schools/:code)으로 들어가는 길 */}
-        <section className="band" aria-labelledby="sch-h">
-          <header className="sec-head">
-            <div><h2 id="sch-h">학교 찾기</h2><p className="sub small">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정, 이번 주 점심 급식과 그 동네 학년별 학원비를 학교나 지역 이름으로 찾아봅니다.</p></div>
-          </header>
-          <SchoolSearchForm idp="home-" />
-        </section>
-
-        {/* 평생교육: 학원과 다른 별도 서비스. 소개 + 대표 수치 + 검색 진입 */}
-        <section className="band home-ll" aria-labelledby="ll-h">
-          <header className="sec-head">
-            <div><h2 id="ll-h">평생교육 강좌 찾기</h2><p className="sub small">학원과 별도로, 지자체·도서관·평생학습관·복지관 등 공공기관이 운영하는 강좌와 교육기관을 검색합니다.</p></div>
-          </header>
-          <div className="ll-row">
-            {life && (
-              <dl className="ll-figs">
-                <div><dt>운영 기간 중인 강좌</dt><dd className="num">{n(life.figures.current)}<small>개</small></dd></div>
-                <div><dt>그중 무료 강좌</dt><dd className="num">{n(life.figures.freeCurrent)}<small>개</small></dd></div>
-                {inst && <div><dt>교육기관</dt><dd className="num">{n(inst.total)}<small>곳</small></dd></div>}
-              </dl>
-            )}
-            <div className="ll-go">
-              <Link className="btn primary" href="/lifelong">평생교육 강좌 검색</Link>
-              <Link className="btn" href="/institutions">교육기관 찾기</Link>
-              <Link className="btn" href="/open-lectures">대학 공개강의</Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="band" id="my" aria-labelledby="my-h">
+        <section className="band on-white" id="my" aria-labelledby="my-h">
           <header className="sec-head">
             <div><h2 id="my-h">학습 기록</h2><p className="sub small">다니는 학원의 시간표·상담 내용·교육비를 아이별로 기록합니다. 로그인 없이 이 기기에 저장되며, 원하면 구글 드라이브로 휴대폰·PC에서 함께 볼 수 있습니다.</p></div>
           </header>
@@ -131,7 +103,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="band" id="news" aria-labelledby="news-h">
+        <section className="band on-green" id="news" aria-labelledby="news-h">
           <header className="sec-head">
             <div><h2 id="news-h">교육 소식</h2><p className="sub small">교육부 발표와 학원·입시·돌봄·평생교육 관련 보도입니다. 제목을 누르면 원문이 새 창으로 열립니다.</p></div>
             <Link className="btn sm" href="/news">전체 소식</Link>

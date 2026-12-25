@@ -103,7 +103,7 @@ const regionStats = JSON.parse(readFileSync(join(root, 'data/processed/region-st
 const guides = [...readFileSync(join(root, 'lib/guides.ts'), 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]);
 const studySrc = readFileSync(join(root, 'lib/study.ts'), 'utf8');
 const studies = [...studySrc.matchAll(/slug: '([a-z0-9-]+)'[\s\S]*?\n    updated: '([\d-]+)'/g)].map((m) => ({ slug: m[1], date: m[2] }));
-const STATIC = ['/', '/regions', '/guides', '/study', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/upcoming', '/my', '/my/sync', '/compare', '/search', '/stages', '/schools', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms', '/correction-sent', '/correction-failed'];
+const STATIC = ['/', '/student', '/general', '/regions', '/guides', '/study', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/upcoming', '/my', '/my/sync', '/compare', '/search', '/stages', '/schools', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms', '/correction-sent', '/correction-failed'];
 const univCodes = existsSync(join(root, 'data/processed/universities/index.json')) ? JSON.parse(readFileSync(join(root, 'data/processed/universities/index.json'), 'utf8')).schools.map((u) => u.code) : [];
 const routes = [...STATIC, ...univCodes.map((c) => `/universities/${c}`), ...regionStats.regions.map((r) => `/regions/${r.id}`), ...guides.map((g) => `/guides/${g}`), ...studies.map((x) => `/study/${x.slug}`)];
 

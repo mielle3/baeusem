@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { SectionTabs } from '@/components/SectionTabs';
 import { getSchoolBreaks, getSchoolIndex } from '@/lib/data/schools-repo';
 import { OFFICES } from '@/lib/data/offices';
 import { BreakCell } from '@/components/BreakCell';
@@ -40,7 +41,7 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
   return (
     <div className="wrap search-page">
       <header className="page-head">
-        <p className="kicker">학교 정보</p>
+        <SectionTabs section="student" current="/schools" />
         <h1>학교 찾기</h1>
         <p className="sub">전국 초·중·고의 주소, 개교기념일, 홈페이지, 다가오는 방학·시험 일정, 이번 주 점심 급식과 그 동네 학년별 학원비를 학교나 지역 이름으로 찾아볼 수 있습니다.</p>
       </header>

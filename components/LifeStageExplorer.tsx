@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { STAGES, stageForGradeIndex, type Stage } from '@/lib/stages';
+import { STAGES as ALL_STAGES, stageForGradeIndex, stagesOf, type Stage } from '@/lib/stages';
 import { gradeFor, schoolYearOf } from '@/lib/my/school';
 import { useMy } from './my/store';
 import { officeShort } from '@/lib/data/offices';
@@ -63,24 +63,26 @@ function pickHref(p: StagePick, area: Area) {
  * 홈 하단: 왼쪽 생애주기 목록 → 오른쪽 단계 상세.
  * 누르는 손맛: 눌리면 키처럼 내려앉고(그림자 접힘), 고른 칸은 색이 차오르며, 휴대폰은 짧게 진동.
  */
-export function LifeStageExplorer({ areas = [] }: { areas?: { office: string; zones: string[] }[] }) {
+export function LifeStageExplorer({ side, areas = [] }: { side: 'student' | 'general'; areas?: { office: string; zones: string[] }[] }) {
+  const STAGES = stagesOf(side);
   const { data, ready } = useMy();
   const childStage = (() => {
     if (!ready || !data.child) return null;
     const g = gradeFor(data.child.birthYear, schoolYearOf(new Date()), data.child.gradeOffset);
     const n = g.stage === 'preschool' ? 0 : g.stage === 'elementary' ? g.grade! : g.stage === 'middle' ? 6 + g.grade! : g.stage === 'high' ? 9 + g.grade! : 13;
-    return { stage: n === 13 ? STAGES.find((s) => s.id === 'college')! : stageForGradeIndex(n), label: g.label, nickname: data.child.nickname };
+    const stage = n === 13 ? ALL_STAGES.find((s) => s.id === 'college')! : stageForGradeIndex(n);
+    return stage && STAGES.includes(stage) ? { stage, label: g.label, nickname: data.child.nickname } : null;
   })();
-  const [sel, setSel] = useState<string>('elem-low');
+  const [sel, setSel] = useState<string>(side === 'student' ? 'elem-low' : 'adult');
   /** 나이·학년 고르기 → 단계 (저장하지 않음) */
-  const AGE_OPTIONS: [string, string][] = [
+  const AGE_OPTIONS = ([
     ['toddler', '3~5세'], ['pre', '6~7세 (예비 초등)'],
     ...[1, 2, 3].map((g) => ['elem-low', `초등 ${g}학년`] as [string, string]),
     ...[4, 5, 6].map((g) => ['elem-high', `초등 ${g}학년`] as [string, string]),
     ...[1, 2, 3].map((g) => ['middle', `중학교 ${g}학년`] as [string, string]),
     ...[1, 2, 3].map((g) => ['high', `고등학교 ${g}학년`] as [string, string]),
     ['college', '19~29세 (청년)'], ['adult', '30~49세'], ['senior-active', '50~64세'], ['senior', '65세 이상'],
-  ];
+  ] as [string, string][]).filter(([id]) => STAGES.some((x) => x.id === id));
   const [ageSel, setAgeSel] = useState('');
   function pickAge(v: string) {
     setAgeSel(v);
@@ -95,7 +97,7 @@ export function LifeStageExplorer({ areas = [] }: { areas?: { office: string; zo
     if (!picked.current && childStage?.stage) setSel(childStage.stage.id);
   }, [childStage?.stage?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const stage = STAGES.find((s) => s.id === sel) ?? STAGES[3]!;
+  const stage = STAGES.find((s) => s.id === sel) ?? STAGES[0]!;
   const { area, mix } = useAreaMix();
   const areaName = area.o ? `${officeShort(area.o)}${area.z ? ` ${area.z}` : ' 전체'}` : '전국';
   const groups = [...new Set(STAGES.map((s) => s.group))];
@@ -111,9 +113,9 @@ export function LifeStageExplorer({ areas = [] }: { areas?: { office: string; zo
   }
 
   return (
-    <section className="band life-band" id="age" aria-labelledby="life-h">
+    <section className="band on-white life-band" id="age" aria-labelledby="life-h">
     <header className="sec-head">
-      <div><h2 id="life-h">연령별 학원 안내</h2><p className="sub small">{childStage ? <>{childStage.nickname} · {childStage.label} (<Link href="/my">학습 기록</Link>에서 불러옴)</> : '연령대를 선택하면 그 나이에 많이 찾는 학원 분야의 학원 수와 교습비를 선택한 지역 기준으로 보여 줍니다.'}</p></div>
+      <div><h2 id="life-h">{side === 'student' ? '학년별 학원 안내' : '나이별 학원·강좌 안내'}</h2><p className="sub small">{childStage ? <>{childStage.nickname} · {childStage.label} (<Link href="/my">학습 기록</Link>에서 불러옴)</> : side === 'student' ? '학년을 선택하면 그 학년이 많이 찾는 학원 분야의 학원 수와 교습비를 선택한 지역 기준으로 보여 줍니다.' : '연령대를 선택하면 그 나이에 많이 찾는 학원 분야의 학원 수와 교습비를 선택한 지역 기준으로 보여 줍니다.'}</p></div>
       <div className="age-pick">
         <label htmlFor="age-pick" className="sr-only">연령대 선택</label>
         <select id="age-pick" value={ageSel} onChange={(e) => pickAge(e.target.value)}>

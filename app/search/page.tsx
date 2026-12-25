@@ -1,6 +1,6 @@
 import { REALMS } from '@/lib/data/realms';
 import Link from 'next/link';
-import { SectionTabs } from '@/components/SectionTabs';
+import { SectionTabs, VOC_SEARCH, searchSide } from '@/components/SectionTabs';
 import { officeShort } from '@/lib/data/offices';
 import { MoreLink, shownCount } from '@/components/MoreLink';
 
@@ -28,7 +28,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
   return (
     <div className="wrap search-page">
       <header className="page-head">
-        <SectionTabs section="academy" current="/search" />
+        <SectionTabs section={searchSide(q.realm)} current={searchSide(q.realm) === 'general' ? VOC_SEARCH : '/search'} />
         <h1>학원 검색</h1>
       </header>
       {/* 조건은 주소에 남아 뒤로 가기·새로고침 후에도 유지된다 */}

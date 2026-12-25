@@ -24,7 +24,7 @@ export default async function OpenLecturesPage({ searchParams }: { searchParams:
   return (
     <div className="wrap search-page">
       <header className="page-head">
-        <SectionTabs section="lifelong" current="/open-lectures" />
+        <SectionTabs section="general" current="/open-lectures" />
         <h1>대학 공개강의</h1>
         <p className="sub">대학이 공개한 무료 강의 영상(KOCW)입니다. 대부분 회원가입 없이 볼 수 있습니다.</p>
       </header>

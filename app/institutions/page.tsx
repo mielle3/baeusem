@@ -31,7 +31,7 @@ export default async function InstitutionsPage({ searchParams }: { searchParams:
   return (
     <div className="wrap search-page">
       <header className="page-head">
-        <SectionTabs section="lifelong" current="/institutions" />
+        <SectionTabs section="general" current="/institutions" />
         <h1>교육기관 찾기</h1>
         <p className="sub">노인대학, 도서관, 평생학습관, 대학 평생교육원 등을 종류와 지역으로 검색할 수 있습니다. 강좌 일정은 <Link href="/lifelong">강좌 검색</Link>에서 확인하세요.</p>
       </header>

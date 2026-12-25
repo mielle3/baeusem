@@ -9,6 +9,6 @@ import { UPCOMING } from './upcoming';
  * - '추후 서비스 예정' 쪽: 안내를 숨긴 동안 (lib/upcoming.ts UPCOMING_ROBOTS)
  * 개인 화면(/my·/compare)은 허브 COMMON_RULES 17("개인 화면도 연다")대로 계속 연다.
  */
-const ALL_STATIC = ['/', '/regions', '/guides', '/study', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/upcoming', '/my', '/my/sync', '/compare', '/search', '/stages', '/universities', '/data-policy', '/review-policy', '/about', '/privacy', '/terms'];
+const ALL_STATIC = ['/', '/student', '/general', '/regions', '/guides', '/study', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/upcoming', '/my', '/my/sync', '/compare', '/search', '/stages', '/universities', '/data-policy', '/review-policy', '/about', '/privacy', '/terms'];
 
 export const INDEXABLE_STATIC = siteConfig.showUpcoming ? ALL_STATIC : ALL_STATIC.filter((p) => !UPCOMING.some((u) => u.href === p) && p !== '/upcoming');

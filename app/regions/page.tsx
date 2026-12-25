@@ -16,7 +16,7 @@ export default function RegionsPage() {
   return (
     <div className="wrap search-page regions-page">
       <header className="page-head">
-        <SectionTabs section="academy" current="/regions" />
+        <SectionTabs section="student" current="/regions" />
         <h1>지역별 학원 현황</h1>
         <p className="sub">교육청에 등록된 학원·교습소 전체를 기준으로 계산했습니다. 시·군·구를 선택하면 과목별 교습비 범위(공개 자료에 금액이 실린 교습소 기준)를 볼 수 있습니다.</p>
       </header>

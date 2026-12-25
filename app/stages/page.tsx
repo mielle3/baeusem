@@ -13,7 +13,6 @@ const LINKS = {
   school: [['나이스 교육정보 개방포털 (학원·교습소 공개자료)', 'https://open.neis.go.kr']],
   adult: [
     ['고용24 (직업훈련·국민내일배움카드)', 'https://www.work24.go.kr'],
-    ['대학알리미', 'https://www.academyinfo.go.kr'],
   ],
 };
 
@@ -35,9 +34,14 @@ export default function StagesPage() {
         <Links items={LINKS.school} />
         <p><Link href="/search">학원 찾기</Link></p>
       </section>
+      <section id="univ">
+        <h2>대학 <span className="tag ok">✓ 제공 중</span></h2>
+        <p>4년제 대학의 신입생 충원율, 경쟁률, 중도탈락률을 대학알리미 공시로 비교할 수 있습니다.</p>
+        <p><Link href="/universities">대학 정보</Link></p>
+      </section>
       <section id="adult">
-        <h2>대학생·성인·어르신 <span className="tag ok">✓ 제공 중</span></h2>
-        <p>전국 평생학습 강좌, 평생교육기관·노인대학·도서관, 대학 공개강의를 이 사이트에서 찾을 수 있습니다. 직업훈련·국비지원 과정과 대학 정보는 아래 공식 사이트로 연결합니다.</p>
+        <h2>일반 (20세 이상) <span className="tag ok">✓ 제공 중</span></h2>
+        <p>전국 평생학습 강좌, 평생교육기관·노인대학·도서관, 대학 공개강의를 이 사이트에서 찾을 수 있습니다. 국비지원 직업훈련은 고용24에서 찾습니다.</p>
         <Links items={LINKS.adult} />
         <p><Link href="/lifelong">평생교육 강좌</Link> · <Link href="/institutions">기관 찾기</Link> · <Link href="/open-lectures">대학 공개강의</Link></p>
       </section>
