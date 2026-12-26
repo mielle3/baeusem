@@ -82,7 +82,7 @@ const inspect = (CELL_OK) => {
 };
 
 (async () => {
-  const b = await chromium.launch(); const hits = new Map(); let done = 0;
+  const b = await chromium.launch(base.startsWith('https') && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}); const hits = new Map(); let done = 0;
   const tp = await b.newPage(); await tp.setContent(BAD); const got = new Set((await tp.evaluate(inspect, CELL_OK)).map((h) => h.kind)); await tp.close();
   const plain = await b.newContext(); const withData = await b.newContext();
   await withData.addInitScript((d) => localStorage.setItem('baeusem:my:v1', d), JSON.stringify(MY));

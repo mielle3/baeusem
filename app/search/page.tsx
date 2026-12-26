@@ -64,7 +64,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
       </div>}
       {needArea ? (
         <div className="empty">
-          <p><strong>지역을 골라 주세요</strong></p>
+          <p><strong>지역을 골라 주세요.</strong></p>
           <p className="sub small">전국 {ds.figures.academies.toLocaleString('ko-KR')}곳이 있습니다. 시·도를 고르거나 학원명·주소를 넣어 주세요.</p>
           <ul className="area-grid">
             {ds.areas.map((x) => (
