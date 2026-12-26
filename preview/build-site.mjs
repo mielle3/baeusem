@@ -160,7 +160,7 @@ function page(path, { html, meta }) {
 <meta property="og:image" content="${siteUrl}${ogFor(path)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(ogFor(path) === '/assets/og.png' ? '배우셈 — 우리 동네 학원 찾기, 교습비 비교' : title)}">
+<meta property="og:image:alt" content="${esc(ogFor(path) === '/assets/og.png' ? '배우셈: 우리 동네 학원 찾기, 교습비 비교' : title)}">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F5C45">

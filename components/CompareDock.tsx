@@ -15,16 +15,16 @@ export function CompareDock() {
   const items = data.compare;
   const remove = (id: string) => updateMy((d) => ({ ...d, compare: d.compare.filter((c) => c.academyId !== id) }));
   return (
-    <aside className="cmp-dock" aria-label="학원 비교함">
+    <aside className="cmp-dock" aria-label="학원 비교">
       <div className="wrap cmp-dock-in">
-        <p className="cmp-dock-h"><strong>비교함</strong> <span className="num">{items.length}/3</span></p>
+        <p className="cmp-dock-h"><strong>학원 비교</strong> <span className="num">{items.length}/3</span></p>
         <ul className="cmp-dock-list">
           {[0, 1, 2].map((k) => {
             const c = items[k];
             return c ? (
               <li key={c.academyId} className="cmp-chip">
                 <Link href={`/academies/${encodeURIComponent(c.academyId)}`}>{c.name}</Link>
-                <button type="button" onClick={() => remove(c.academyId)} aria-label={`${c.name} 비교함에서 빼기`}>×</button>
+                <button type="button" onClick={() => remove(c.academyId)} aria-label={`${c.name} 비교 목록에서 빼기`}>×</button>
               </li>
             ) : <li key={`e${k}`} className="cmp-chip empty" aria-hidden>빈 칸</li>;
           })}

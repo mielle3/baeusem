@@ -12,6 +12,7 @@ export default function UpcomingPage() {
         <h1>준비 중인 서비스</h1>
         <p className="sub">아래 기능은 준비가 끝나면 차례로 엽니다. 지금은 등록·접수를 받지 않습니다.</p>
       </header>
+      <h2 className="sr-only">서비스 목록</h2>
       <UpcomingCards list={UPCOMING} />
     </div>
   );

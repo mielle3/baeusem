@@ -60,7 +60,7 @@ export default async function OpenLecturesPage({ searchParams }: { searchParams:
           {!needCategory && (results.length === 0 ? (
             <div className="empty"><p><strong>조건에 맞는 강의가 없습니다.</strong></p><Link className="btn" href="/open-lectures">조건 초기화</Link></div>
           ) : (
-            <><ol className="alist grid-list">
+            <><h2 className="sr-only">강의 목록</h2><ol className="alist grid-list">
               {results.slice(0, shownCount(sp, results.length)).map((l) => (
                 <li key={l.id}>
                   <article className="acard lcard">

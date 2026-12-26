@@ -84,9 +84,9 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
           <Link className="btn" href="/search">조건 초기화</Link>
         </div>
       ) : view === 'map' ? (
-        <NearbyResults academies={results} />
+        <><h2 className="sr-only">검색 결과 지도</h2><NearbyResults academies={results} /></>
       ) : (
-        <><ol className="alist grid-list">{results.slice(0, shownCount(sp, results.length)).map((a) => <li key={a.id}><AcademyCard a={a} prefer={{ subject: q.subject, grade: q.grade }} /></li>)}</ol><MoreLink path="/search" sp={sp} shown={shownCount(sp, results.length)} available={results.length} total={total} unit="곳" /></>
+        <><h2 className="sr-only">검색 결과</h2><ol className="alist grid-list">{results.slice(0, shownCount(sp, results.length)).map((a) => <li key={a.id}><AcademyCard a={a} prefer={{ subject: q.subject, grade: q.grade }} /></li>)}</ol><MoreLink path="/search" sp={sp} shown={shownCount(sp, results.length)} available={results.length} total={total} unit="곳" /></>
       )}
     </div>
   );

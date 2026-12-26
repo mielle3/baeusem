@@ -31,6 +31,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: SP }
           </Link>
         ))}
       </nav>
+      <h2 className="sr-only">상담 기관</h2>
       <ol className="alist grid-list help-list">
         {list.map((c) => (
           <li key={c.id}>

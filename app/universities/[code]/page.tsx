@@ -30,9 +30,11 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
   if (ix) setUnivMainRegions(ix.schools);
   const u = ix?.schools.find((x) => x.code === code);
   if (!u) return { title: '대학을 찾을 수 없음', robots: { index: false, follow: false } };
+  // 공시되지 않은 수치는 적지 않는다
+  const figs = [u.admission?.fillRate != null && `신입생 충원율 ${p(u.admission.fillRate)}`, u.admission?.competition != null && `경쟁률 ${c(u.admission.competition)}`, u.dropout?.rate != null && `중도탈락률 ${p(u.dropout.rate)}`].filter(Boolean);
   return {
     title: `${univLabel(u)}: 신입생 충원율·경쟁률·중도탈락률`,
-    description: `${univLabel(u)}(${u.region}·${u.founder})의 신입생 충원율 ${p(u.admission?.fillRate)}, 경쟁률 ${c(u.admission?.competition)}, 중도탈락률 ${p(u.dropout?.rate)}. 학과별 수치와 연도별 추이 (대학알리미 공시).`,
+    description: `${univLabel(u)}(${u.region}·${u.founder})${figs.length ? `의 ${figs.join(', ')}.` : ' 정보.'} 학과별 수치와 연도별 추이 (대학알리미 공시).`,
   };
 }
 
@@ -45,6 +47,12 @@ const COLS: [string, string, SortDir, ((d: UnivDept) => number | null) | null, s
   ['drop', '중도탈락률', 'desc', (d) => d.dropoutRate, 'n'],
 ];
 const byCollege = (a: UnivDept, b: UnivDept) => a.college.localeCompare(b.college, 'ko') || a.name.localeCompare(b.name, 'ko');
+
+/** 머리 수치 한 칸. 공시되지 않은 학교는 빈 기호 대신 그렇다고 적는다 */
+function Figure({ name, year, v, unit, note }: { name: string; year?: number | null; v?: number | null; unit: string; note: string }) {
+  if (v == null) return <div><dt>{name}</dt><dd className="fnote">공시된 수치 없음</dd></div>;
+  return <div><dt>{name}{year ? ` (${year})` : ''}</dt><dd className="num">{n(v)}<small>{unit}</small></dd><dd className="fnote">{note}</dd></div>;
+}
 
 export default async function UniversityPage({ params, searchParams }: { params: P; searchParams: SP }) {
   const code = (await params).code;
@@ -108,10 +116,10 @@ export default async function UniversityPage({ params, searchParams }: { params:
         <EntityPhoto img={head} />
       </header>
       <dl className="figures">
-        <div><dt>신입생 충원율 ({u.admission?.year ?? '—'})</dt><dd className="num">{u.admission?.fillRate ?? '—'}<small>%</small></dd><dd className="fnote">모집 {n(u.admission?.recruit)}명 중 입학 {n(u.admission?.entrants)}명 (정원 내)</dd></div>
-        <div><dt>경쟁률 ({u.admission?.year ?? '—'})</dt><dd className="num">{u.admission?.competition ?? '—'}<small> : 1</small></dd><dd className="fnote">지원자 {n(u.admission?.applicants)}명 (정원 내)</dd></div>
-        <div><dt>중도탈락률 ({u.dropout?.baseYear ?? '—'})</dt><dd className="num">{u.dropout?.rate ?? '—'}<small>%</small></dd><dd className="fnote">재적 {n(u.dropout?.enrolled)}명 중 {n(u.dropout?.count)}명</dd></div>
-        <div><dt>재학생 규모 ({u.enrolled?.year ?? '—'})</dt><dd className="num">{n(u.enrolled?.total)}<small>명</small></dd><dd className="fnote">재적 학생 (휴학 포함) · 학과 {u.departments}개</dd></div>
+        <Figure name="신입생 충원율" year={u.admission?.year} v={u.admission?.fillRate} unit="%" note={`모집 ${n(u.admission?.recruit)}명 중 입학 ${n(u.admission?.entrants)}명 (정원 내)`} />
+        <Figure name="경쟁률" year={u.admission?.year} v={u.admission?.competition} unit=" : 1" note={`지원자 ${n(u.admission?.applicants)}명 (정원 내)`} />
+        <Figure name="중도탈락률" year={u.dropout?.baseYear} v={u.dropout?.rate} unit="%" note={`재적 ${n(u.dropout?.enrolled)}명 중 ${n(u.dropout?.count)}명`} />
+        <Figure name="재학생 규모" year={u.enrolled?.year} v={u.enrolled?.total} unit="명" note={`재적 학생 (휴학 포함) · 학과 ${u.departments}개`} />
       </dl>
 
       {hist && (histRows.length > 0 || hist.prev.length > 0 || hist.homepage) && (
@@ -206,6 +214,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
         </section>
       )}
 
+      {depts.length > 0 && (
       <section className="band" aria-labelledby="dept-h">
         <header className="sec-head"><div><h2 id="dept-h">학과별 ({depts.length}개)</h2><p className="sub small">{[u.admission?.year ? `신입생 ${u.admission.year}학년도` : null, u.dropout?.baseYear ? `중도탈락 ${u.dropout.baseYear}년` : null, '모집인원 없는 학과 제외'].filter(Boolean).join(' · ')}</p></div></header>
         <div className="table-wrap dept-table" tabIndex={0} role="region" aria-label="학과별 표">
@@ -225,6 +234,7 @@ export default async function UniversityPage({ params, searchParams }: { params:
           </table>
         </div>
       </section>
+      )}
 
       <p className="row go-row">
         <Link className="btn ghost" href={`/universities?region=${encodeURIComponent(u.region)}`}>{u.region} 다른 대학</Link>

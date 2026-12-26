@@ -47,7 +47,7 @@ export default async function SchoolsPage({ searchParams }: { searchParams: SP }
       </header>
       <SchoolSearchForm kind={kind?.[0]} q={q} />
       {!q ? (
-        <div className="empty"><p><strong>학교 이름을 넣어 찾아 주세요</strong></p><p className="sub">동네 학교 목록은 <Link href="/regions">지역별 현황</Link>의 시·군·구 화면 아래에 있습니다.</p></div>
+        <div className="empty"><p><strong>학교 이름을 넣어 찾아 주세요.</strong></p><p className="sub">동네 학교 목록은 <Link href="/regions">지역별 현황</Link>의 시·군·구 화면 아래에 있습니다.</p></div>
       ) : !idx ? (
         <div className="empty"><p><strong>학교 자료를 받지 못했습니다.</strong></p></div>
       ) : (

@@ -68,13 +68,13 @@ export default async function InstitutionsPage({ searchParams }: { searchParams:
           {results.length === 0 ? (
             <div className="empty"><p><strong>조건에 맞는 기관이 없습니다.</strong></p><Link className="btn" href="/institutions">조건 초기화</Link></div>
           ) : (
-            <><ol className="alist grid-list">{results.slice(0, shownCount(sp, results.length)).map((x) => <li key={x.id}><InstitutionCard x={x} /></li>)}</ol><MoreLink path="/institutions" sp={sp} shown={shownCount(sp, results.length)} available={results.length} total={total} unit="곳" /></>
+            <><h2 className="sr-only">교육기관 목록</h2><ol className="alist grid-list">{results.slice(0, shownCount(sp, results.length)).map((x) => <li key={x.id}><InstitutionCard x={x} /></li>)}</ol><MoreLink path="/institutions" sp={sp} shown={shownCount(sp, results.length)} available={results.length} total={total} unit="곳" /></>
           )}
           <details className="notice info small page-note">
             <summary>출처 {set.sources.length}개 보기</summary>
             <ul>
               {set.sources.map((s) => (
-                <li key={s.pk}><a href={s.page} target="_blank" rel="noopener noreferrer">{s.title}</a> — {s.scope === 'national' ? '전국' : s.region} · {n(s.kept)}곳 반영 · 포털 수정일 {fmtDate(s.portalUpdated)}</li>
+                <li key={s.pk}><a href={s.page} target="_blank" rel="noopener noreferrer">{s.title}</a> · {s.scope === 'national' ? '전국' : s.region} · {n(s.kept)}곳 반영 · 포털 수정일 {fmtDate(s.portalUpdated)}</li>
               ))}
             </ul>
             <p>한국교육개발원 목록은 2025년 평생교육통계조사 기준이며, 언론기관 부설·원격 형태에는 문화센터와 온라인 교육업체가 많이 포함됩니다. 문해교육기관 목록은 2022년, 학점은행제 교육기관 목록은 2021년 자료라 지금과 다를 수 있습니다. 문을 닫았다고 적힌 도서관은 뺐습니다.</p>

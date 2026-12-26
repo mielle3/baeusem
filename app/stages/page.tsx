@@ -41,7 +41,7 @@ export default function StagesPage() {
       </section>
       <section id="adult">
         <h2>일반 (20세 이상) <span className="tag ok">✓ 제공 중</span></h2>
-        <p>전국 평생학습 강좌, 평생교육기관·노인대학·도서관, 대학 공개강의를 이 사이트에서 찾을 수 있습니다. 국비지원 직업훈련은 고용24에서 찾습니다.</p>
+        <p>전국 평생학습 강좌, 평생교육기관·노인대학·도서관, 대학 공개강의를 배우셈에서 찾을 수 있습니다. 국비지원 직업훈련은 고용24에서 찾습니다.</p>
         <Links items={LINKS.adult} />
         <p><Link href="/lifelong">평생교육 강좌</Link> · <Link href="/institutions">기관 찾기</Link> · <Link href="/open-lectures">대학 공개강의</Link></p>
       </section>

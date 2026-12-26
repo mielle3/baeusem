@@ -50,7 +50,7 @@ export default async function GuidePage({ params }: { params: P }) {
         </section>
         {g.related.length > 0 && (
           <section>
-            <h2>이 사이트에서 이어 보기</h2>
+            <h2>배우셈에서 이어 보기</h2>
             <p className="row">{g.related.map((r) => <Link key={r.href} className="btn sm" href={r.href}>{r.label}</Link>)}</p>
           </section>
         )}

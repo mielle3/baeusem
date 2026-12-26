@@ -109,7 +109,7 @@ export default async function LifelongPage({ searchParams }: { searchParams: SP 
               <Link className="btn" href="/lifelong">조건 초기화</Link>
             </div>
           ) : (
-            <><p className="small sub list-note">분야는 강좌명으로 자동 분류했습니다.</p><ol className="alist grid-list">{results.slice(0, shownCount(sp, results.length)).map((p) => <li key={p.id}><ProgramCard p={p} /></li>)}</ol><MoreLink path="/lifelong" sp={sp} shown={shownCount(sp, results.length)} available={results.length} total={total} unit="개" /></>
+            <><h2 className="sr-only">강좌 목록</h2><p className="small sub list-note">분야는 강좌명으로 자동 분류했습니다.</p><ol className="alist grid-list">{results.slice(0, shownCount(sp, results.length)).map((p) => <li key={p.id}><ProgramCard p={p} /></li>)}</ol><MoreLink path="/lifelong" sp={sp} shown={shownCount(sp, results.length)} available={results.length} total={total} unit="개" /></>
           )}
           <aside className="notice info small page-note">
             <p>출처: <a href={cat.meta.page} target="_blank" rel="noopener noreferrer">{cat.meta.source}</a> · 받은 시각 {fmtDateTime(cat.meta.fetchedAt)} · 전체 {n(cat.meta.sourceTotal)}건 (강좌별 자료 기준일 {fmtDate(cat.figures.referenceRange[0])} ~ {fmtDate(cat.figures.referenceRange[1])})</p>

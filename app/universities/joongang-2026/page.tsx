@@ -6,7 +6,7 @@ import { JOONGANG_2026 as R } from '@/lib/data/univ-rankings';
 
 export const metadata: Metadata = {
   title: '2026 중앙일보 대학평가 종합 순위와 대학 공시 현황',
-  description: '2026 중앙일보 대학평가 종합 1~30위를 발표처 표기 그대로 옮기고, 같은 대학의 신입생 충원율·중도탈락률 공시를 나란히 놓았습니다. 순위는 중앙일보가 매긴 것입니다.',
+  description: '2026 중앙일보 대학평가 종합 1~30위를 발표처 표기 그대로 옮기고, 같은 대학의 신입생 충원율·중도탈락률 공시를 함께 적었습니다. 순위는 중앙일보가 매긴 것입니다.',
   alternates: { canonical: '/universities/joongang-2026' },
 };
 

@@ -5,11 +5,12 @@
 const { chromium } = require('playwright');
 const { readdirSync, existsSync } = require('node:fs');
 const { join } = require('node:path');
+const { MY } = require('./my-sample.cjs');
 
 const base = process.argv[2] || 'http://localhost:8800';
 const out = join(__dirname, '..', 'out');
 const pick = (dir, n) => (existsSync(join(out, dir)) ? readdirSync(join(out, dir)).filter((f) => f.endsWith('.html')).slice(0, n).map((f) => `/${dir}/${f.replace(/\.html$/, '')}`) : []);
-const STATIC = ['/', '/student', '/general', '/guides?side=general', '/regions', '/guides', '/study', '/study/elementary-3-math', '/study/elementary-5-math', '/study/elementary-6-math', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/my', '/compare', '/search', '/search?q=수학', '/stages', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms'];
+const STATIC = ['/', '/student', '/general', '/guides?side=general', '/regions', '/guides', '/study', '/study/elementary-3-math', '/study/elementary-5-math', '/study/elementary-6-math', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/my', '/my?tab=home', '/my?tab=classes', '/my?tab=consult', '/my?tab=journal', '/my?tab=school', '/my?tab=todo', '/my?tab=memo', '/compare', '/search', '/search?q=수학', '/stages', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms'];
 const routes = process.env.ROUTES ? process.env.ROUTES.split(',') : [...STATIC, ...pick('universities', 3), ...pick('regions', 3), ...pick('guides', 4), '/schools/7010057', '/schools/7004178'];
 
 (async () => {
@@ -17,6 +18,7 @@ const routes = process.env.ROUTES ? process.env.ROUTES.split(',') : [...STATIC, 
   const hits = new Map();
   for (const w of [375, 1280]) {
     const p = await b.newPage({ viewport: { width: w, height: 900 } });
+    await p.addInitScript((d) => { if (location.search.includes('tab=')) localStorage.setItem('baeusem:my:v1', d); else localStorage.removeItem('baeusem:my:v1'); }, JSON.stringify(MY)); // /my?tab= 은 기록이 있는 화면으로 본다
     for (const r of routes) {
       await p.goto(base + r, { waitUntil: 'networkidle' }).catch(() => {});
       await p.waitForTimeout(300);

@@ -11,7 +11,7 @@ import { fmtDateTime } from '@/lib/labels';
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   return {
     title: '대학 정보: 신입생 충원율·경쟁률·중도탈락률 비교',
-    description: '전국 4년제 대학의 신입생 충원율, 경쟁률, 중도탈락률, 재학생 규모를 대학알리미 공시로 비교하고, 해마다 나오는 대학 평가 발표를 한곳에서 찾습니다.',
+    description: '전국 4년제 대학의 신입생 충원율, 경쟁률, 중도탈락률, 재학생 규모를 대학알리미 공시로 비교하고, 해마다 나오는 대학 평가 발표 자료를 모았습니다.',
   };
 }
 

@@ -7,6 +7,7 @@
   2. 서술어로 끝나는 문장(종결 어미)은 마침표를 찍는다.
   3. 명사·명사형(-음, -기)으로 끝나는 조각은 마침표를 찍지 않는다. 한 줄에 문장과 조각을 섞지 않는다.
   4. 번역투·AI 티 나는 표현(WRITING.md 1절 9번·3절)을 쓰지 않는다.
+  5. 허브 COMMON_RULES 18번 문구 항목(2026-12-26): 줄표로 덧붙인 제목·문장, “~였다면 ~” 대구, 질문형 제목을 잇달아 세우기, AI 상투구. 화면 제목(title)과 검색 설명(description)도 본다.
 쓰는 법: python3 scripts/check-korean.py out   (문제 있으면 종료 코드 1)
 """
 import re, sys, collections, pathlib
@@ -25,6 +26,9 @@ PHRASES = [
     (r'총 \d[\d,]*개의', '“총 N개의” → N건·N곳'), (r'사용 가능한|선택된', '번역투 관형어'), (r'약 [\d,.]+\S* 정도', '“약 ~ 정도” 겹침'),
     (r'다양한', '“다양한” → 실제 항목'), (r'핵심은|주목할 점은|정리하면', '머리말 군더더기'), (r'하는 것이 필요합니다', '“~해야 합니다”'),
     (r'보다 같', '“~보다 같음” 틀린 말 → “~과 같음”'), (r'를 가지고 있|을 가지고 있', '“가지고 있다”(소유 아님)'), (r'손쉽게|간편하게 확인', '광고 말투'),
+    (r'[가-힣)」”’\d%]\s*[—–]\s+[가-힣(「“‘\d]|[가-힣]\s+[—–]\s*[,.]', '줄표로 덧붙임 → 문장을 나누거나 쉼표·쌍점'),
+    (r'[았었였]다면', '“~였다면 ~” 대구 → 사실만'),
+    (r'한눈에|한곳에|나란히|뿐만 아니라|뿐 아니라|[을를] 넘어 |단순(히|한) [^.]{1,30}(아니|넘어)|결론적으로|이처럼|놓치지 |총정리|(알아보|살펴보)(겠습니다|도록|세요)|도움이 (됩니다|될 것)|[이가] 중요합니다|시사하|완벽(한|하게)|최적의|맞춤형|여정|든든|똑똑하게|스마트하게', 'AI 상투구'),
     (r'[가-힣]!', '느낌표'),
     (r'(?<![\d.])\d{4}\.\d{1,2}\.\d{1,2}(?![\d])|(?<![\d.])\d{4}\.\d{2}(?![.\d])', '날짜 표기 → 2026. 11. 17.'), (r'(?<![\w-])\d{4}-\d{2}-\d{2}(?![\w-])', '날짜 표기(2026-11-17) → 2026. 11. 17.'), (r'\(KST\)', '“(KST)” 영어 표기 → 지움(한국 시각)'),
 ]
@@ -62,6 +66,16 @@ for f in files:
     main = soup.find('body')
     if not main:
         continue
+    desc = soup.find('meta', attrs={'name': 'description'})
+    for text in [soup.title.get_text() if soup.title else '', desc.get('content', '') if desc else '']:
+        for pat, why in PHRASES:
+            if re.search(pat, text):
+                issues[f'화면 제목·검색 설명: {why}'].add(text[:120])
+    for box in main.find_all(['main', 'section', 'article']):
+        qs = [h.get_text(' ', strip=True) for h in box.find_all(['h2', 'h3', 'h4']) if h.find_parent(['main', 'section', 'article']) is box or box.name == 'main']
+        qs = [q for q in qs if re.search(r'(\?|까|나요|은가|는가)$', q)]
+        if len(qs) > 1:
+            issues['질문형 제목이 잇달아 나옴 → 명사형 제목'].add(' / '.join(qs)[:140])
     for el in main.find_all(list(NO_DOT | BLOCK) + ['a', 'span', 'div']):
         cls = set(el.get('class') or [])
         name = el.name
@@ -73,12 +87,13 @@ for f in files:
         if el.find(class_='news-date') or el.find_parent(class_='news-list'):
             continue  # 남의 기사 제목은 원문 그대로  # 안쪽 덩어리가 따로 검사된다
         kids = [c for c in el.children if not (isinstance(c, str) and not c.strip())]
-        if name == 'p' and len(kids) == 1 and getattr(kids[0], 'name', None) == 'strong':
+        if name == 'p' and len(kids) == 1 and getattr(kids[0], 'name', None) == 'strong' and not el.find_parent(class_='empty'):
             role = 'nodot'  # 굵은 글씨 한 줄은 빈 화면 제목
         text = own_text(el.__copy__())
         if not text or len(text) < 2 or not re.search('[가-힣]', text):
             continue
-        for pat, why in PHRASES:
+        quoted = text.startswith('소개:') or '위키미디어 공용' in text  # 기관이 낸 소개 글·사진 제목은 원문 그대로 옮긴다
+        for pat, why in ([] if quoted else PHRASES):
             if re.search(pat, text):
                 issues[f'표현: {why}'].add(text[:120])
         if role == 'nodot':

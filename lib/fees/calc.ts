@@ -43,7 +43,7 @@ export function computeTotal(obs: FeeObservation, selectedOptionalIds: string[] 
       title: '교습비 미공개',
     };
   }
-  if (obs.amountStatus === 'zero_needs_check') unknownItems.push('교습비 0원 표기 — 실제 무료인지 확인 필요');
+  if (obs.amountStatus === 'zero_needs_check') unknownItems.push('교습비 0원 표기, 실제 무료인지 확인 필요');
 
   let required = obs.amount;
   let selected = 0;
@@ -64,7 +64,7 @@ export function computeTotal(obs: FeeObservation, selectedOptionalIds: string[] 
 
   const complete = unknownItems.length === 0;
   let kind: TotalKind = complete ? 'complete' : 'partial';
-  let title = complete ? '확인된 해당 기간 총비용' : '확인된 비용 합계 — 추가 비용 확인 필요';
+  let title = complete ? '확인된 해당 기간 총비용' : '확인된 비용 합계, 추가 비용 확인 필요';
   if (obs.sourceType === 'user_quote') {
     kind = 'user_quote';
     title = '내가 입력한 상담 견적';
