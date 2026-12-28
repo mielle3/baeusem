@@ -14,7 +14,7 @@ const base = process.argv[2] || 'http://localhost:8800';
 const out = join(__dirname, '..', 'out');
 const pick = (dir, n) => (existsSync(join(out, dir)) ? readdirSync(join(out, dir)).filter((f) => f.endsWith('.html')).slice(0, n).map((f) => `/${dir}/${f.replace(/\.html$/, '')}`) : []);
 const TOP = existsSync(out) ? readdirSync(out).filter((f) => f.endsWith('.html') && !/^(index|school|academy)\.html$/.test(f)).map((f) => `/${f.replace(/\.html$/, '')}`) : [];
-const ALL = ['/', ...TOP, ...pick('guides', 99), ...pick('study', 9), ...pick('connect', 9), ...pick('my', 9), ...pick('universities', 4), ...pick('regions', 4), '/guides?side=general', '/search?q=수학', '/search?realm=vocational', '/schools/7010057', '/academies/B10-10015', '/academies/B10-3000012704'];
+const ALL = ['/', ...TOP, ...pick('guides', 99), ...pick('study', 9), ...pick('connect', 9), ...pick('my', 9), ...pick('universities', 4), ...pick('regions', 4), '/general/electric', '/guides?side=general', '/search?q=수학', '/search?realm=vocational', '/schools/7010057', '/academies/B10-10015', '/academies/B10-3000012704'];
 const SAVED = ['/my?tab=home', '/my?tab=classes', '/my?tab=consult', '/my?tab=journal', '/my?tab=school', '/my?tab=todo', '/my?tab=memo', '/my?tab=settings', '/compare']; // 기록이 들어 있을 때만 나오는 칸
 const routes = process.env.ROUTES ? process.env.ROUTES.split(',') : ALL;
 

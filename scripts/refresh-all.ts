@@ -49,6 +49,7 @@ const steps: Step[] = [
     why: '전국 학원 자료가 아직 없음',
   },
   { id: 'regions', label: '지역 요약', args: () => ['scripts/build-regions.ts'] },
+  { id: 'electric', label: '전기 학원 요약', args: () => ['scripts/build-electric.ts'] },
   { id: 'review', label: '분류 안 됨 검토표', args: () => (existsSync(join(ROOT, 'data/processed/lifelong/programs.json')) ? ['scripts/report-unclassified.ts'] : null), why: '강좌 자료 없음' },
 ];
 

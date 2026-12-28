@@ -103,7 +103,7 @@ const regionStats = JSON.parse(readFileSync(join(root, 'data/processed/region-st
 const guides = [...readFileSync(join(root, 'lib/guides.ts'), 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]);
 const studySrc = readFileSync(join(root, 'lib/study.ts'), 'utf8');
 const studies = [...studySrc.matchAll(/slug: '([a-z0-9-]+)'[\s\S]*?\n    updated: '([\d-]+)'/g)].map((m) => ({ slug: m[1], date: m[2] }));
-const STATIC = ['/', '/student', '/general', '/regions', '/guides', '/study', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/upcoming', '/my', '/my/sync', '/compare', '/search', '/stages', '/schools', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms', '/correction-sent', '/correction-failed'];
+const STATIC = ['/', '/student', '/general', '/general/electric', '/regions', '/guides', '/study', '/news', '/guide', '/lifelong', '/institutions', '/open-lectures', '/connect', '/connect/educators', '/connect/tutors', '/upcoming', '/my', '/my/sync', '/compare', '/search', '/stages', '/schools', '/universities', '/universities/joongang-2026', '/data-policy', '/review-policy', '/about', '/privacy', '/terms', '/correction-sent', '/correction-failed'];
 const univCodes = existsSync(join(root, 'data/processed/universities/index.json')) ? JSON.parse(readFileSync(join(root, 'data/processed/universities/index.json'), 'utf8')).schools.map((u) => u.code) : [];
 const routes = [...STATIC, ...univCodes.map((c) => `/universities/${c}`), ...regionStats.regions.map((r) => `/regions/${r.id}`), ...guides.map((g) => `/guides/${g}`), ...studies.map((x) => `/study/${x.slug}`)];
 
@@ -262,7 +262,7 @@ const guideDates = new Map();
 // 수정일: 안내 글은 글의 갱신일, 지역 화면은 자료 수집일. 근거가 없는 화면은 넣지 않는다
 const regionDate = new Map(regionStats.regions.map((r) => [`/regions/${r.id}`, String(r.fetchedAt).slice(0, 10)]));
 /** 고정 쪽 가운데 내용 날짜가 정해진 것 */
-const pageDates = new Map([['/universities/joongang-2026', '2026-11-29'], ...studies.map((x) => [`/study/${x.slug}`, x.date])]);
+const pageDates = new Map([['/universities/joongang-2026', '2026-11-29'], ['/general/electric', '2026-12-28'], ...studies.map((x) => [`/study/${x.slug}`, x.date])]);
 const lastmodOf = (p) => guideDates.get(p) ?? regionDate.get(p) ?? pageDates.get(p);
 // 사이트맵: 묶음 목록(sitemap.xml) 아래에 고정 화면(sitemap-pages.xml)과 학원 상세(5만 개씩)
 const ACAD_PER = 45000;

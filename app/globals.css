@@ -36,6 +36,7 @@
 
   --t-xs: .8125rem; --t-sm: .875rem; --t-base: .9375rem; --t-ctl: 1rem; --t-md: 1.0625rem;
   --t-h2: 1.375rem; --t-num: 1.625rem; --t-h1: 1.875rem; --t-display: 3.25rem;
+  --hdr-h: 64px;
   --s0: 2px; --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --r-sm: 10px; --r-card: 20px; --r-tile: 20px; --r-pill: 999px;
   --wrap: 1240px;
@@ -49,7 +50,7 @@
 
 /* ───── 2. 기본 ───── */
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-y: scroll; }
+html { -webkit-text-size-adjust: 100%; overflow-y: scroll; scroll-padding-top: var(--hdr-h); } /* 위에 붙는 머리줄만큼 비워 차례로 옮겨 간 제목이 가리지 않게 */
 body { margin: 0; font-family: var(--font); font-size: var(--t-base); line-height: 1.6; color: var(--ink); background: var(--paper); word-break: keep-all; overflow-wrap: break-word; }
 a { color: var(--accent-ink); text-underline-offset: 3px; }
 h1, h2, h3, h4 { margin: 0; color: var(--ink); line-height: 1.25; letter-spacing: -0.025em; text-wrap: balance; }
@@ -92,7 +93,7 @@ main { min-height: 60vh; padding-bottom: var(--s6); }
 .skip-link { position: absolute; left: 12px; top: -48px; z-index: 60; padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
 .skip-link:focus { top: 8px; }
 .hdr { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); }
-.hdr .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 64px; }
+.hdr .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: var(--hdr-h); }
 .logo { display: inline-flex; align-items: center; gap: var(--s2); flex: none; font-size: 1.375rem; line-height: 1; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .logo img { width: 1.1em; height: 1.1em; } /* 지름 = 글자 크기의 1.1배(글자 먹 높이보다 약 15% 크게, 호규상 12/1). .logo line-height:1 이라야 글자 칸이 정수 px가 되어 그림·글자 가운데가 맞는다 */
 .logo small { padding: 0 var(--s2); border: 1px solid var(--rule-2); border-radius: 4px; font-size: var(--t-xs); font-weight: 500; color: var(--ink-3); }
@@ -697,7 +698,7 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
 .prose h2 { margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--rule); }
 .prose ul, .prose ol { padding-left: var(--s4); }
 .prose li { margin: var(--s1) 0; }
-.prose section { scroll-margin-top: var(--s7); }
+.prose section { scroll-margin-top: var(--s4); }
 .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 var(--s0); font-size: .8em; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .frac span { padding: 0 var(--s0); }
 .frac span + span { border-top: 1px solid currentColor; }
@@ -707,6 +708,7 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
 .study-table tbody th { font-weight: 600; white-space: normal; }
 .study-table tr > :first-child { padding-left: 0; white-space: nowrap; }
 .study-table tr > :last-child { padding-right: 0; }
+@media (max-width: 360px) { .study-table :is(th, td) { padding-right: var(--s1); padding-left: var(--s1); } }
 .study .prose ol { padding-left: var(--s5); }
 .study-print { margin: var(--s3) 0 var(--s4); }
 .study-step { margin-top: var(--s4); }
@@ -727,6 +729,12 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
 .unit-map ul { list-style: none; margin: 0; padding: 0; }
 .unit-map li { display: flex; justify-content: space-between; gap: var(--s3); margin: 0; padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); font-size: var(--t-base); line-height: 1.45; }
 .unit-map li span { flex: none; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.prose .area-jump { list-style: none; margin: var(--s3) 0; padding: 0; }
+.prose .area-jump li { margin: 0; }
+.area-list, .area-list + p { margin-top: var(--s4); }
+.prose .name-list { list-style: none; margin: var(--s1) 0 0; padding: 0; }
+.prose .name-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 0 var(--s4); margin: 0; padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); font-size: var(--t-base); line-height: 1.45; }
+.name-list li span { color: var(--ink-2); font-size: var(--t-sm); }
 .unit { padding: var(--s4) 0; }
 .unit + .unit { border-top: 1px solid var(--rule-2); }
 .unit dl > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 var(--s4); }
@@ -1071,6 +1079,9 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
   .study .unit-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .study .unit-map li { padding: var(--s1) 0; }
   .study .study-step { margin-top: var(--s2); }
+  .study .area-list { margin-top: var(--s3); break-inside: auto; }
+  .prose .name-list { columns: 2; column-gap: var(--s6); }
+  .prose .name-list li { grid-template-columns: minmax(0, 1fr); padding: var(--s0) 0; font-size: 9.5pt; break-inside: avoid; }
   .study .print-mast { display: flex; justify-content: space-between; margin: 0 0 var(--s4); padding-bottom: var(--s1); border-bottom: 2px solid var(--ink); font-weight: 700; }
   .study a { color: inherit; text-decoration: none; }
   .study .study-src a[href^="http"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }

@@ -16,8 +16,8 @@ export default function GeneralPage() {
       </header>
       <VocBand>
         <LinkCards items={[
+          { t: '전기 학원과 자격증', d: '응시 자격, 시험 과목, 지역별 전기 학원과 신고 교습비', a: '전기 보기', href: '/general/electric' },
           { t: '직업능력 강좌', d: '자격증·취업·컴퓨터 활용처럼 공공기관이 여는 강좌', a: '강좌 보기', href: '/lifelong?field=vocational' },
-          { t: '국민내일배움카드', d: '국비 직업훈련과 평생교육 강좌의 차이', a: '안내 읽기', href: '/guides/naeil-card-vs-lifelong' },
           { t: '외국어 학원', d: '학생과 직장인이 함께 다니는 어학 학원', a: '지역 고르기', href: '/search?realm=lang' },
           { t: '고시·자격시험 학원', d: '교육청에 인문사회 분야로 등록된 학원', a: '지역 고르기', href: '/search?realm=humanities' },
         ]} />

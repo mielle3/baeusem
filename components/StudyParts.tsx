@@ -12,7 +12,7 @@ export function Fr({ t }: { t: string }) {
 }
 
 /** 전체 또는 문제지만 인쇄 */
-export function PrintButtons() {
+export function PrintButtons({ sheet: sheetLabel = '문제지만 인쇄' }: { sheet?: string }) {
   const run = (sheet: boolean) => {
     const el = document.documentElement;
     if (sheet) el.dataset.print = 'sheet';
@@ -22,7 +22,7 @@ export function PrintButtons() {
   return (
     <p className="row study-print no-print">
       <button type="button" className="btn sm" onClick={() => run(false)}>전체 인쇄</button>
-      <button type="button" className="btn sm" onClick={() => run(true)}>문제지만 인쇄</button>
+      <button type="button" className="btn sm" onClick={() => run(true)}>{sheetLabel}</button>
     </p>
   );
 }
