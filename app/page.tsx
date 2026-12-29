@@ -69,10 +69,11 @@ export default async function Home() {
       {rs && highMath.length > 1 && nm?.[0] && nm[2] && (
         <section className="facts-band" aria-label="공개 자료로 본 숫자">
           <div className="wrap"><div className="facts">
-            <div><p className="facts-k">교습비가 공개된 곳</p><p className="facts-n num"><em>{n(rs.nation.feeDisclosed)}</em>곳</p><p className="small sub">교습소 {n(rs.nation.feeDisclosed - rs.nation.hagwonFeeDisclosed)}곳, 학원 {n(rs.nation.hagwonFeeDisclosed)}곳(시도교육청 공개 파일). 교습비 통계는 교습소 기준입니다.</p></div>
+            <div><p className="facts-k">교습비가 공개된 곳</p><p className="facts-n num"><em>{n(rs.nation.feeDisclosed)}</em>곳</p><p className="small sub">교습소 {n(rs.nation.feeDisclosed - rs.nation.hagwonFeeDisclosed)}곳, 학원 {n(rs.nation.hagwonFeeDisclosed)}곳</p></div>
             <div><p className="facts-k">고등 수학, 지역 간 차이</p><p className="facts-n num"><em>{(highMath[0]!.v / highMath.at(-1)!.v).toFixed(1).replace(/\.0$/, '')}</em>배</p><p className="small sub">{highMath[0]!.name} {man(highMath[0]!.v)} · {highMath.at(-1)!.name} {man(highMath.at(-1)!.v)}</p></div>
-            <div><p className="facts-k">초등→고등 수학 교습비</p><p className="facts-n num"><em>{(nm[2] / nm[0]).toFixed(1)}</em>배</p><p className="small sub">전국 중간값 {man(nm[0])} → {man(nm[2])}</p></div>
-          </div></div>
+            <div><p className="facts-k">고등 수학, 초등과 차이</p><p className="facts-n num"><em>{(nm[2] / nm[0]).toFixed(1)}</em>배</p><p className="small sub">초등 {man(nm[0])} · 고등 {man(nm[2])}</p></div>
+          </div>
+          <p className="ref-note">교습비 통계는 교습소가 신고한 금액의 전국·지역 중간값입니다. 학원 금액은 시도교육청 공개 파일에서 가져왔고 통계에는 넣지 않았습니다.</p></div>
         </section>
       )}
 

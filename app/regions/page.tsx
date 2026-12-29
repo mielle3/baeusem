@@ -21,11 +21,12 @@ export default function RegionsPage() {
         <p className="sub">교육청에 등록된 학원·교습소 전체를 기준으로 계산했습니다. 시·군·구를 선택하면 과목별 교습비 범위(공개 자료에 금액이 실린 교습소 기준)를 볼 수 있습니다.</p>
       </header>
       <dl className="figures">
-        <div><dt>전국 학원·교습소</dt><dd className="num">{s.nation.academies.toLocaleString('ko-KR')}<small>곳</small></dd><dd className="fnote">전체 분야 · 17개 시도교육청</dd></div>
-        <div><dt>교습비 금액 공개</dt><dd className="num">{pct(s.nation.feeDisclosed, s.nation.academies)}</dd><dd className="fnote">{s.nation.feeDisclosed.toLocaleString('ko-KR')}곳 · 나머지는 공개 자료에 금액 없음</dd></div>
-        <div><dt>수학 교습비 중간값</dt><dd className="num">{nat('수학') ? won(nat('수학')!.p50) : '—'}</dd><dd className="fnote">전국 · 교육청 신고 금액</dd></div>
-        <div><dt>영어 교습비 중간값</dt><dd className="num">{nat('영어') ? won(nat('영어')!.p50) : '—'}</dd><dd className="fnote">전국 · 교육청 신고 금액</dd></div>
+        <div><dt>전국 학원·교습소</dt><dd className="num">{s.nation.academies.toLocaleString('ko-KR')}<small>곳</small></dd><dd className="fnote">17개 시도교육청</dd></div>
+        <div><dt>교습비 금액 공개</dt><dd className="num">{pct(s.nation.feeDisclosed, s.nation.academies)}</dd><dd className="fnote">{s.nation.feeDisclosed.toLocaleString('ko-KR')}곳</dd></div>
+        <div><dt>수학 교습비 중간값</dt><dd className="num">{nat('수학') ? won(nat('수학')!.p50) : '—'}</dd><dd className="fnote">교습소 신고 금액</dd></div>
+        <div><dt>영어 교습비 중간값</dt><dd className="num">{nat('영어') ? won(nat('영어')!.p50) : '—'}</dd><dd className="fnote">교습소 신고 금액</dd></div>
       </dl>
+      <p className="ref-note">학원·교습소 수는 모든 분야를 더한 값입니다. 금액 공개에 들지 않은 곳은 공개 자료에 금액이 없는 곳이고, 중간값은 전국 교습소가 교육청에 신고한 금액으로 계산했습니다.</p>
       <OfficeTabs labels={s.offices.map((o) => o.short)}>
       {s.offices.map((o) => (
         <section key={o.office} className="band region-office" aria-labelledby={`o-${o.office}`}>

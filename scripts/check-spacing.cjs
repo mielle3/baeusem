@@ -7,6 +7,7 @@ const { readdirSync, existsSync } = require('node:fs');
 const { join } = require('node:path');
 const { MY } = require('./my-sample.cjs');
 
+const WIDTHS = process.env.WIDTHS ? process.env.WIDTHS.split(',').map(Number) : [375, 1280];
 const base = process.argv[2] || 'http://localhost:8800';
 const out = join(__dirname, '..', 'out');
 const pick = (dir, n) => (existsSync(join(out, dir)) ? readdirSync(join(out, dir)).filter((f) => f.endsWith('.html')).slice(0, n).map((f) => `/${dir}/${f.replace(/\.html$/, '')}`) : []);
@@ -14,9 +15,9 @@ const STATIC = ['/', '/student', '/general', '/general/electric', '/guides?side=
 const routes = process.env.ROUTES ? process.env.ROUTES.split(',') : [...STATIC, ...pick('universities', 3), ...pick('regions', 3), ...pick('guides', 4), '/schools/7010057', '/schools/7004178'];
 
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(base.startsWith('https') && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const hits = new Map();
-  for (const w of [375, 1280]) {
+  for (const w of WIDTHS) {
     const p = await b.newPage({ viewport: { width: w, height: 900 } });
     await p.addInitScript((d) => { if (location.search.includes('tab=')) localStorage.setItem('baeusem:my:v1', d); else localStorage.removeItem('baeusem:my:v1'); }, JSON.stringify(MY)); // /my?tab= 은 기록이 있는 화면으로 본다
     for (const r of routes) {
@@ -68,6 +69,28 @@ const routes = process.env.ROUTES ? process.env.ROUTES.split(',') : [...STATIC, 
             const d = Math.max(Math.abs(A.l - C.l), Math.abs(A.r - C.r));
             if (d > 1) res.push({ rule: `오와 열: ${name(parent)} > ${name(kids[i - 1])} / ${name(kids[i])}`, gap: Math.round(d), text: (kids[i].innerText || '').trim().slice(0, 30).replace(/\s+/g, ' ') });
           }
+        }
+        // 나란한 숫자 칸은 내용 높이가 같아야 한다. 한 칸에만 딸린 설명이 있으면 틀 바깥 참조 글(.ref-note)로 뺀다 (호규상 12/29)
+        for (const g of document.querySelectorAll('main *')) {
+          if (!/grid|flex/.test(getComputedStyle(g).display) || g.closest('table')) continue;
+          const ks = [...g.children].filter((c) => c.offsetHeight);
+          if (ks.length < 2 || !ks.every((c) => c.querySelector('.num, dd') && c.innerText.length < 160 && !c.querySelector('h3, h4, select'))) continue;
+          const m = ks.map((c) => { const rg = document.createRange(); rg.selectNodeContents(c); return { c, t: c.getBoundingClientRect().top, h: rg.getBoundingClientRect().height }; });
+          for (const x of m) { const row = m.filter((y) => Math.abs(y.t - x.t) < 2); const d = Math.max(...row.map((y) => y.h)) - x.h; if (d > 8) { res.push({ rule: `나란한 숫자 칸 높이: ${name(g)}`, gap: Math.round(d), text: x.c.innerText.trim().slice(0, 24).replace(/\s+/g, ' ') }); break; } }
+        }
+        // 오와 열: 한 상자(form) 안에서 옆으로 놓인 칸과 단추는 위아래 끝이 같고, 상자 왼쪽·오른쪽 여백도 같아야 한다 (호규상 12/29 찾기 단추가 12px 떠 있던 일)
+        for (const f of document.querySelectorAll('main form')) {
+          const cs = [...f.querySelectorAll('select, input:not([type=hidden]):not([type=checkbox]):not([type=radio]), button, a.btn')].filter((e) => e.offsetWidth && !e.closest('.sr-only, .checks-inline')).map((e) => ({ e, r: e.getBoundingClientRect() }));
+          if (cs.length < 2) continue;
+          for (const [i, x] of cs.entries()) for (const y of cs.slice(i + 1)) {
+            const over = Math.min(x.r.bottom, y.r.bottom) - Math.max(x.r.top, y.r.top);
+            const d = Math.max(Math.abs(x.r.top - y.r.top), Math.abs(x.r.bottom - y.r.bottom));
+            if (over > 2 && d > 1) res.push({ rule: `오와 열(높이): ${name(f)} > ${name(x.e)} / ${name(y.e)}`, gap: Math.round(d), text: (y.e.innerText || '').trim().slice(0, 20) });
+          }
+          if (!f.matches('.filter-bar')) continue;
+          const box = f.getBoundingClientRect();
+          const d = Math.abs(Math.min(...cs.map((c) => c.r.left)) - box.left - (box.right - Math.max(...cs.map((c) => c.r.right))));
+          if (d > 1.5) res.push({ rule: `오와 열(좌우 여백): ${name(f)}`, gap: Math.round(d), text: '' });
         }
         return res;
       });

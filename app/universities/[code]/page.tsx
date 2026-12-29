@@ -50,7 +50,7 @@ const byCollege = (a: UnivDept, b: UnivDept) => a.college.localeCompare(b.colleg
 
 /** 머리 수치 한 칸. 공시되지 않은 학교는 빈 기호 대신 그렇다고 적는다 */
 function Figure({ name, year, v, unit, note }: { name: string; year?: number | null; v?: number | null; unit: string; note: string }) {
-  if (v == null) return <div><dt>{name}</dt><dd className="fnote">공시된 수치 없음</dd></div>;
+  if (v == null) return <div><dt>{name}</dt><dd className="num">—</dd><dd className="fnote">공시된 수치 없음</dd></div>;
   return <div><dt>{name}{year ? ` (${year})` : ''}</dt><dd className="num">{n(v)}<small>{unit}</small></dd><dd className="fnote">{note}</dd></div>;
 }
 
@@ -116,11 +116,12 @@ export default async function UniversityPage({ params, searchParams }: { params:
         <EntityPhoto img={head} />
       </header>
       <dl className="figures">
-        <Figure name="신입생 충원율" year={u.admission?.year} v={u.admission?.fillRate} unit="%" note={`모집 ${n(u.admission?.recruit)}명 중 입학 ${n(u.admission?.entrants)}명 (정원 내)`} />
-        <Figure name="경쟁률" year={u.admission?.year} v={u.admission?.competition} unit=" : 1" note={`지원자 ${n(u.admission?.applicants)}명 (정원 내)`} />
-        <Figure name="중도탈락률" year={u.dropout?.baseYear} v={u.dropout?.rate} unit="%" note={`재적 ${n(u.dropout?.enrolled)}명 중 ${n(u.dropout?.count)}명`} />
-        <Figure name="재학생 규모" year={u.enrolled?.year} v={u.enrolled?.total} unit="명" note={`재적 학생 (휴학 포함) · 학과 ${u.departments}개`} />
+        <Figure name="신입생 충원율" year={u.admission?.year} v={u.admission?.fillRate} unit="%" note={`모집 ${n(u.admission?.recruit)} · 입학 ${n(u.admission?.entrants)}`} />
+        <Figure name="경쟁률" year={u.admission?.year} v={u.admission?.competition} unit=" : 1" note={`지원자 ${n(u.admission?.applicants)}명`} />
+        <Figure name="중도탈락률" year={u.dropout?.baseYear} v={u.dropout?.rate} unit="%" note={`재적 ${n(u.dropout?.enrolled)} · 탈락 ${n(u.dropout?.count)}`} />
+        <Figure name="재학생 규모" year={u.enrolled?.year} v={u.enrolled?.total} unit="명" note={`학과 ${u.departments}개`} />
       </dl>
+      <p className="ref-note">신입생 충원율과 경쟁률은 정원 내 모집 기준입니다. 재학생 규모에는 휴학생도 들어 있습니다.</p>
 
       {hist && (histRows.length > 0 || hist.prev.length > 0 || hist.homepage) && (
         <section className="band" aria-labelledby="hist-h">

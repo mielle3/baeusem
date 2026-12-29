@@ -29,7 +29,7 @@
   --accent-bright: #3e8e6b; /* 막대·밑줄 같은 그림 요소 */
   --rule: #e3e8e2;
   --rule-2: #cdd6ce;
-  --line-btn: #bfcbc2;
+  --line-btn: #98ab9e;    /* 연두 칸(--band) 위에서도 흰 단추의 높이가 끝까지 보이는 진하기 */
   --ok: #067647; --ok-wash: #e9f8ef;
   --warn: #8a3a0c; --warn-wash: #fdf3ea;
   --danger: #b42318;
@@ -385,6 +385,8 @@ td.n { white-space: nowrap; }
 .figures > div { padding: var(--s3) var(--s4) var(--s3) 0; border-right: 1px solid var(--rule); }
 .figures > div + div { padding-left: var(--s4); }
 .figures > div:last-child { border-right: 0; }
+.figures:has(+ .ref-note) { margin-bottom: var(--s2); }
+.figures + .ref-note { margin: 0 0 var(--s4); padding: 0; }
 .figures dt { font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
 .figures dd { margin: var(--s1) 0 0; font-size: var(--t-num); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 .figures dd small { margin-left: var(--s0); font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
@@ -417,7 +419,8 @@ td.n { white-space: nowrap; }
 .filter-bar .field:first-child { border-left: 0; }
 .filter-bar label { margin: 0; color: var(--accent-ink); font-size: var(--t-sm); font-weight: 600; }
 .filter-bar select, .filter-bar input:not([type='checkbox']) { height: 46px; min-height: 46px; border-color: var(--rule-2); background-color: var(--field); font-weight: 600; }
-.filter-bar .fb-go { align-self: center; height: 46px; min-width: 6.5rem; margin: var(--s2); }
+/* 단추는 이름 줄이 아니라 고르기 칸과 같은 높이에 놓는다: 아래로 붙이고 칸의 안쪽 여백과 같은 바깥 여백 */
+.filter-bar .fb-go { align-self: end; height: 46px; min-width: 6.5rem; margin: 0 var(--s3) var(--s2) var(--s2); }
 .inst-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 3fr) auto; }
 .lect-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) auto; }
 .univ-bar { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr) auto; }
@@ -430,18 +433,18 @@ td.n { white-space: nowrap; }
 .area-pick { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: var(--s2); }
 .area-pick select:disabled { color: var(--ink-3); background-color: var(--field); font-weight: 400; }
 /* 학원 검색: 3칸 눈금 두 줄 + 오른쪽 검색 단추, 추가 조건은 접음 */
-.search-bar { grid-template-columns: repeat(3, minmax(0, 1fr)) 7.5rem; }
-.search-bar > .field:first-child { grid-column: 1 / 4; border-bottom: 1px solid var(--rule); }
+.search-bar { grid-template-columns: repeat(3, minmax(0, 1fr)) 7.75rem; }
+.search-bar > .field:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--rule); }
 .search-bar > .field:first-child .area-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .search-bar > .field:nth-child(2) { grid-column: 1; grid-row: 2; border-left: 0; }
 .search-bar > .field.grow { grid-column: 2 / 4; grid-row: 2; }
-.search-bar > .fb-go { grid-column: 4; grid-row: 1 / 3; }
+.search-bar > .fb-go { grid-column: 4; grid-row: 2; }
 .fb-more { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
 .fb-more summary { padding: var(--s2) var(--s3); color: var(--accent-ink); font-size: var(--t-sm); font-weight: 600; list-style: none; }
 .fb-more summary::-webkit-details-marker { display: none; }
 .fb-more summary::before { content: '+ '; }
 .fb-more[open] summary::before { content: '− '; }
-.fb-more-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 7.5rem; border-top: 1px solid var(--rule); }
+.fb-more-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 7.75rem; border-top: 1px solid var(--rule); }
 .search-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: 0 0 var(--s3); }
 
 /* 지도 */
@@ -581,6 +584,8 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s4); padding: var(--s3) 0; box-shadow: var(--shadow); border-radius: var(--r-tile); background: #fff; }
 .facts > div { min-width: 0; padding: 0 var(--s5); }
 .facts > div + div { border-left: 1px solid var(--rule); }
+/* 틀 안 숫자에 딸린 기준·출처는 틀 바깥 아래에 작은 참조 글로 (COPY_GUIDE 「틀 안과 틀 밖」) */
+.ref-note { margin: var(--s2) 0 0; padding: 0 var(--s5); font-size: var(--t-sm); line-height: 1.6; color: var(--ink-2); }
 .facts-k { margin: 0; font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
 .facts-n { margin: var(--s1) 0; font-size: var(--t-h2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
 .facts-n em { font-style: normal; color: var(--accent-ink); }
@@ -872,10 +877,17 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
   /* 평생교육 조건 8칸: 위 줄 고르기 5칸, 아래 줄 검색어(3칸 너비)·체크·검색 단추 */
   .lifelong-bar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .lifelong-bar > .grow { grid-column: span 3; border-left: 0; }
-  .lifelong-bar > .grow, .lifelong-bar > .checks-inline, .lifelong-bar > .fb-go { border-top: 1px solid var(--rule); }
-  .lifelong-bar > .fb-go { margin-top: var(--s2); }
+  .lifelong-bar > .field:nth-child(-n+5) { border-bottom: 1px solid var(--rule); }
 }
 @media (max-width: 1000px) {
+  /* 숫자 띠: 이름은 왼쪽, 숫자는 오른쪽 끝, 풀이는 아래 줄 — 세 칸의 줄이 같다 */
+  .facts { grid-template-columns: 1fr; padding: 0; }
+  .facts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: baseline; padding: var(--s2) var(--s4); }
+  .facts > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .ref-note { padding: 0 var(--s4); }
+  .facts-k { grid-column: 1; grid-row: 1; }
+  .facts-n { grid-column: 2; grid-row: 1; margin: 0; }
+  .facts > div > .small { grid-column: 1 / -1; }
   .nav a { padding: 0 var(--s2); } /* 태블릿부터 머리말 메뉴가 한 줄에 들어가게 */
   .g3, .grid-list, .upcoming-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kind-keys, .kind-keys.seven { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -883,7 +895,7 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
   .filter-bar, .search-bar, .inst-bar, .lect-bar, .lifelong-bar { grid-template-columns: 1fr; }
   .filter-bar .field, .search-bar > .field:first-child, .search-bar > .field:nth-child(2), .search-bar > .field.grow { grid-column: 1; grid-row: auto; border-left: 0; border-top: 1px solid var(--rule); border-bottom: 0; }
   .filter-bar .field:first-child { border-top: 0; }
-  .filter-bar .fb-go, .search-bar > .fb-go { grid-column: 1; grid-row: auto; height: 46px; margin: var(--s1) var(--s2) var(--s2); }
+  .filter-bar .fb-go, .search-bar > .fb-go { grid-column: 1; grid-row: auto; margin: var(--s1) var(--s3) var(--s2); }
   .checks-inline { flex-direction: row; gap: var(--s4); }
   .fb-more-row { grid-template-columns: 1fr; }
   .fb-more-row .field { border-left: 0; border-top: 1px solid var(--rule); }
@@ -994,13 +1006,6 @@ body:has(.cmp-dock) .ftr { padding-bottom: 6rem; }
   .ask-more > div { grid-template-columns: minmax(0, 1fr); }
   .am-h { line-height: 1.4; }
   .ask-more ul { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
-  /* 숫자 띠: 이름은 왼쪽, 숫자는 오른쪽 끝, 풀이는 아래 줄 — 세 칸의 줄이 같다 */
-  .facts { grid-template-columns: 1fr; padding: 0; }
-  .facts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: baseline; padding: var(--s2) var(--s4); }
-  .facts > div + div { border-left: 0; border-top: 1px solid var(--rule); }
-  .facts-k { grid-column: 1; grid-row: 1; }
-  .facts-n { grid-column: 2; grid-row: 1; margin: 0; }
-  .facts > div > .small { grid-column: 1 / -1; }
   .home .band { margin-top: var(--s3); padding: var(--s4); }
   .stage-key { height: 40px; padding: 0 var(--s3); }
   /* 목록 카드(학원·안내 글): 안쪽 여백과 줄 사이를 줄여 한 화면에 한 장 더 보이게 */

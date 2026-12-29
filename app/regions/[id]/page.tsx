@@ -63,12 +63,15 @@ export default async function RegionPage({ params }: { params: P }) {
         {r.lifelong && r.lifelong.current > 0 ? (
           <div><dt>운영 기간 중인 강좌</dt><dd className="num">{r.lifelong.current.toLocaleString('ko-KR')}<small>개</small></dd><dd className="fnote">무료 {r.lifelong.free.toLocaleString('ko-KR')} · 어르신 대상 {r.lifelong.senior.toLocaleString('ko-KR')}</dd></div>
         ) : r.lifelong && r.lifelong.total > 0 ? (
-          <div><dt>공공 강좌</dt><dd className="num">{r.lifelong.total.toLocaleString('ko-KR')}<small>개 (모두 끝남)</small></dd><dd className="fnote">지금 접수 중인 강좌는 자료에 없습니다. 지난 강좌로 어떤 강좌가 열리는지 볼 수 있습니다.</dd></div>
+          <div><dt>공공 강좌</dt><dd className="num">{r.lifelong.total.toLocaleString('ko-KR')}<small>개</small></dd><dd className="fnote">모두 끝난 강좌</dd></div>
         ) : (
-          <div><dt>공공 강좌 자료</dt><dd className="num">없음</dd><dd className="fnote">전국 평생학습강좌 표준데이터에 이 시·군·구 강좌가 올라와 있지 않습니다. 구청·도서관 누리집에서 확인해 주세요.</dd></div>
+          <div><dt>공공 강좌 자료</dt><dd className="num">없음</dd><dd className="fnote">올라온 강좌 0개</dd></div>
         )}
         <div><dt>교육기관</dt><dd className="num">{Object.values(r.institutions).reduce((a, b) => a + (b ?? 0), 0).toLocaleString('ko-KR')}<small>곳</small></dd><dd className="fnote">도서관 {r.institutions.library ?? 0} · 평생학습관 {r.institutions.lifelong_center ?? 0}</dd></div>
       </dl>
+      {!(r.lifelong && r.lifelong.current > 0) && (
+        <p className="ref-note">{r.lifelong && r.lifelong.total > 0 ? '지금 접수 중인 공공 강좌는 자료에 없습니다. 지난 강좌를 보면 어떤 강좌가 열리는지 알 수 있습니다.' : '전국 평생학습강좌 표준데이터에 이 시·군·구 강좌가 올라와 있지 않습니다. 구청·도서관 누리집에서 확인해 주세요.'}</p>
+      )}
 
       <section className="band" aria-labelledby="fee-h">
         <header className="sec-head"><div><h2 id="fee-h">과목별 신고 교습비</h2><p className="sub small">교습소 기준(학원 금액은 일부 시도 교육청 파일에만 있어 통계에서 뺌) · 적용 기간 미표기 · 30곳 미만 과목은 범위를 보이지 않음</p></div></header>
