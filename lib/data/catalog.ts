@@ -1,4 +1,5 @@
 import { academyDong } from './query';
+import { realmGroupOf, type RealmGroup } from './realms';
 import { searchIn, academyGrades, type SearchQuery } from './query';
 import type { Academy, Dataset, DatasetMeta, GradeBand } from './types';
 
@@ -27,6 +28,8 @@ export interface AreaEntry {
   count: number;
   /** 원천이 보고한 이 교육청의 건수 (전국 수집 요약이 있을 때) */
   sourceTotal: number | null;
+  /** 분야 묶음별 학원 수 (lib/data/realms.ts). 분야만 고르고 지역을 안 고른 화면이 이 수를 보여 준다 */
+  byRealm?: Partial<Record<RealmGroup, number>>;
   zones: ZoneEntry[];
 }
 
@@ -100,7 +103,9 @@ export function buildCatalog(ds: Dataset, totals?: SourceTotals): { catalog: Cat
       zones.push({ zone, count: list.length, shard, dongs: [...dc.entries()].sort(([x], [y]) => x.localeCompare(y, 'ko')) });
       for (const a of list) index.push([a.id, a.name, office, shard, a.address.road ?? '']);
     });
-    areas.push({ office, count: zones.reduce((s, z) => s + z.count, 0), sourceTotal: t.byOffice[office] ?? null, zones });
+    const byRealm: Partial<Record<RealmGroup, number>> = {};
+    for (const list of zm.values()) for (const a of list) { const g = realmGroupOf(a.realm); byRealm[g] = (byRealm[g] ?? 0) + 1; }
+    areas.push({ office, count: zones.reduce((s, z) => s + z.count, 0), sourceTotal: t.byOffice[office] ?? null, byRealm, zones });
   }
   const byGrade: Partial<Record<GradeBand, number>> = {};
   let courses = 0;

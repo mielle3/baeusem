@@ -8,7 +8,7 @@ export const SIDES: Record<Side, { label: string; range: string; href: string }>
 };
 
 const DOOR_LINKS: Record<Side, [string, string][]> = {
-  student: [['학원 찾기', '/search'], ['학교 찾기', '/schools'], ['학습 길잡이', '/study'], ['대학 정보', '/universities']],
+  student: [['학원 찾기', '/search'], ['학교 찾기', '/schools'], ['스터디카페', '/search?realm=reading'], ['대학 정보', '/universities']],
   general: [['직업기술 학원', '/search?realm=vocational'], ['평생교육 강좌', '/lifelong'], ['어르신 강좌', '/lifelong?audience=senior'], ['교육기관 찾기', '/institutions']],
 };
 

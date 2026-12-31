@@ -25,6 +25,10 @@ describe('목록·조각 (catalog)', () => {
     expect(catalog.figures.academies).toBe(sample.academies.length);
   });
 
+  it('지역마다 분야별 수의 합이 그 지역 학원 수와 같다 (분야만 고른 지역 고르기 화면용)', () => {
+    const { catalog } = buildCatalog(sample);
+    for (const a of catalog.areas) expect(Object.values(a.byRealm ?? {}).reduce((s, n) => s + n, 0)).toBe(a.count);
+  });
   it('원천 건수는 표본 메타의 교육청 집계에서 가져온다 (지어내지 않음)', () => {
     const { catalog } = buildCatalog(sample);
     const expected = sample.meta.coverage.filter((c) => c.zone.endsWith('전체')).reduce((s, c) => s + (c.sourceTotal ?? 0), 0);
