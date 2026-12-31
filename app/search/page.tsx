@@ -1,4 +1,4 @@
-import { REALMS } from '@/lib/data/realms';
+import { REALMS, type RealmGroup } from '@/lib/data/realms';
 import Link from 'next/link';
 import { SectionTabs, VOC_SEARCH, searchSide } from '@/components/SectionTabs';
 import { officeShort } from '@/lib/data/offices';
@@ -24,6 +24,11 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
   const locatedShare = results.length ? results.filter((a) => a.location).length / results.length : 1;
   const view = one(sp.view) === 'list' || one(sp.view) === 'map' ? (one(sp.view) as 'list' | 'map') : locatedShare < 0.5 ? 'list' : 'map';
   const ds = getCatalog();
+  /** 분야만 고른 경우 지역 고르기 화면의 수도 그 분야의 수로 센다 */
+  const realm = q.realm as RealmGroup | '';
+  const areaCount = (x: (typeof ds.areas)[number]) => (realm ? x.byRealm?.[realm] ?? 0 : x.count);
+  const pickAreas = ds.areas.filter((x) => areaCount(x) > 0);
+  const realmLabel = REALMS.find((r) => r.id === realm)?.label;
   const keep = (v: 'map' | 'list') => `/search?${new URLSearchParams({ ...Object.fromEntries(Object.entries(q).filter(([, x]) => x && x !== 'all')), view: v })}`;
   return (
     <div className="wrap search-page">
@@ -65,13 +70,13 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
       {needArea ? (
         <div className="empty">
           <p><strong>지역을 골라 주세요.</strong></p>
-          <p className="sub small">전국 {ds.figures.academies.toLocaleString('ko-KR')}곳이 있습니다. 시·도를 고르거나 학원명·주소를 넣어 주세요.</p>
+          <p className="sub small">전국{realmLabel && ` ${realmLabel}`} {pickAreas.reduce((s, x) => s + areaCount(x), 0).toLocaleString('ko-KR')}곳이 있습니다. 시·도를 고르거나 학원명·주소를 넣어 주세요.</p>
           <ul className="area-grid">
-            {ds.areas.map((x) => (
+            {pickAreas.map((x) => (
               <li key={x.office}>
                 <Link href={`/search?${new URLSearchParams(Object.entries({ ...q, fee: q.fee === 'all' ? '' : q.fee, area: x.office, view: 'list' }).filter(([, v]) => v))}`}>
                   <span className="ag-name">{officeShort(x.office)}</span>
-                  <span className="ag-n num">{x.count.toLocaleString('ko-KR')}<small>곳</small></span>
+                  <span className="ag-n num">{areaCount(x).toLocaleString('ko-KR')}<small>곳</small></span>
                 </Link>
               </li>
             ))}

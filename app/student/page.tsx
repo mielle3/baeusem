@@ -3,9 +3,8 @@ import { SectionTabs } from '@/components/SectionTabs';
 import { LifeStageExplorer } from '@/components/LifeStageExplorer';
 import { SchoolBand, explorerAreas } from '@/components/HomeSections';
 import { LinkCards, SIDES, SideGuides, SideTag } from '@/components/SideParts';
-import { STUDIES } from '@/lib/study';
 
-export const metadata: Metadata = { title: '학생: 학원비·학교·학습 길잡이·대학 정보', description: '유아부터 고등학생, 대학 지원까지 학년별 학원 수와 신고 교습비, 학교 일정과 급식, 과목별 학습 길잡이, 대학 충원율과 경쟁률을 찾습니다.' };
+export const metadata: Metadata = { title: '학생: 학원비·학교·대학 정보', description: '유아부터 고등학생, 대학 지원까지 학년별 학원 수와 신고 교습비, 학교 일정과 급식, 과목별 학습 길잡이, 대학 충원율과 경쟁률을 찾습니다.' };
 
 export default function StudentPage() {
   return (
@@ -17,10 +16,6 @@ export default function StudentPage() {
       </header>
       <LifeStageExplorer side="student" areas={explorerAreas()} />
       <SchoolBand />
-      <section className="band on-white" aria-labelledby="std-h">
-        <header className="sec-head"><div><h2 id="std-h">학습 길잡이</h2><p className="sub small">학년마다 무엇을 배우고 어디서 자주 막히는지, 집에서 어떻게 확인하는지 적었습니다.</p></div></header>
-        <LinkCards items={STUDIES.map((x) => ({ t: `${x.grade} ${x.subject}`, d: x.title, a: '읽기', href: `/study/${x.slug}` }))} />
-      </section>
       <section className="band on-green" aria-labelledby="uni-h">
         <header className="sec-head"><div><h2 id="uni-h">대학</h2><p className="sub small">대학알리미 공시로 대학을 비교하고, 정시 일정을 확인합니다.</p></div></header>
         <LinkCards items={[
