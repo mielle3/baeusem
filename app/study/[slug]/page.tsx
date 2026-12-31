@@ -20,7 +20,7 @@ export function generateStaticParams() {
 const UnitLinks = ({ names }: { names: string[] }) => <>{names.map((n, i) => { const h = unitHref(n); return <span key={n}>{i > 0 && ', '}{h ? <Link href={h}>{n}</Link> : n}</span>; })}</>;
 
 /** 단원 하나: 다섯 칸을 늘 같은 순서로 */
-function Unit({ u, n }: { u: StudyUnit; n: number }) {
+function Unit({ u, n, dated }: { u: StudyUnit; n: number; dated: boolean }) {
   return (
     <section id={`u${n}`} className="unit">
       <h3>{n}. {u.name}</h3>
@@ -28,7 +28,7 @@ function Unit({ u, n }: { u: StudyUnit; n: number }) {
         <div><dt>배우는 것</dt><dd><Fr t={u.learn} /></dd></div>
         <div><dt>막히는 곳</dt><dd><Fr t={u.stuck} /></dd></div>
         <div><dt>공부하는 법</dt><dd><Fr t={u.how} />{u.fig && <StudyFig {...u.fig} />}</dd></div>
-        <div><dt>학교 평가</dt><dd>{u.when}. {u.test}</dd></div>
+        <div><dt>{dated ? '학교 평가' : '확인할 것'}</dt><dd>{dated && `${u.when}. `}{u.test}</dd></div>
         <div><dt>앞 단원</dt><dd><UnitLinks names={u.prev} /></dd></div>
         <div><dt>다음 단원</dt><dd><UnitLinks names={u.next} /></dd></div>
       </dl>
@@ -43,6 +43,7 @@ export default async function StudyArticle({ params }: { params: P }) {
   const sections = s.sections ?? [];
   const units = s.units ?? [];
   const terms = [...new Set(units.map((u) => u.term))];
+  const dated = s.unitPlan?.dated ?? true;
   const review = s.sheet.review ?? units.map((u, i) => ({ nums: `${i + 1}번`, where: `${u.name}. 막히면 ${u.prev.join(', ')}` }));
   const toc = [
     ...sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h })),
@@ -64,7 +65,7 @@ export default async function StudyArticle({ params }: { params: P }) {
           </header>
           {units.length > 0 && (
             <section>
-              <h2>단원과 평가 시기</h2>
+              <h2>{dated ? '단원과 평가 시기' : '단원과 수업 시간'}</h2>
               <div className="unit-map">
                 {terms.map((t) => (
                   <div key={t}>
@@ -73,13 +74,13 @@ export default async function StudyArticle({ params }: { params: P }) {
                   </div>
                 ))}
               </div>
-              <p className="small sub">경기도교육청 예시 자료를 따랐습니다. 학교와 교과서에 따라 순서와 시기가 다를 수 있습니다.</p>
+              {s.unitPlan && <p className="small sub">{s.unitPlan.note}</p>}
             </section>
           )}
           {terms.map((t) => (
             <section key={t} className="term">
               <h2>{t}</h2>
-              {units.map((u, i) => u.term === t && <Unit key={u.name} u={u} n={i + 1} />)}
+              {units.map((u, i) => u.term === t && <Unit key={u.name} u={u} n={i + 1} dated={dated} />)}
             </section>
           ))}
           {sections.map((x, i) => (
