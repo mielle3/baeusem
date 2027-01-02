@@ -19,7 +19,7 @@
  *
  * 키는 환경 변수로만 받고 원문·로그·오류 메시지에 쓰지 않는다.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NeisRow } from '../lib/data/neis';
 import { NORMALIZATION_VERSION } from '../lib/data/neis';
@@ -211,10 +211,14 @@ async function main() {
   const realm = flag('--all-realms') ? null : (arg('--realm') ?? '입시.검정 및 보습');
   const onlySummary = flag('--summarize-only');
   const date = arg('--date') ?? kstNow().slice(0, 10);
-  const rawDir = join(ROOT, 'data/raw/nationwide', date + (realm ? '' : '-all-realms'));
-  mkdirSync(rawDir, { recursive: true });
+  const name = date + (realm ? '' : '-all-realms');
+  const rawDir = join(ROOT, 'data/raw/nationwide', name);
 
   if (!onlySummary) {
+    // 받는 동안은 data/raw/nationwide 밖(nationwide-partial)에 둔다. 17곳을 다 받아야 날짜 폴더로 옮기고 요약을 만든다.
+    // 전에는 실패해도 빈 날짜 폴더와 학원 0곳 요약을 만들어, '마지막 것만 남기기'가 멀쩡한 지난 자료를 지우고 빈 자료가 캐시에 올라갔다(2027-01-02 나이스 중단)
+    const workDir = join(ROOT, 'data/raw/nationwide-partial', name);
+    mkdirSync(workDir, { recursive: true });
     const key = process.env.NEIS_API_KEY;
     if (!key) {
       console.error('NEIS_API_KEY가 없습니다. open.neis.go.kr 인증키를 환경 변수로 넣어 주세요.');
@@ -223,7 +227,7 @@ async function main() {
     const wanted = (arg('--offices') ?? OFFICES.map((o) => o.code).join(',')).split(',').map((s) => s.trim()).filter(Boolean);
     const failures: string[] = [];
     for (const code of wanted) {
-      const out = join(rawDir, `${code}.json`);
+      const out = join(workDir, `${code}.json`);
       if (!flag('--refresh') && existsSync(out) && JSON.parse(readFileSync(out, 'utf8')).meta.complete) {
         console.log(`  ${code} 이미 받음 (건너뜀)`);
         continue;
@@ -238,7 +242,13 @@ async function main() {
         if (e instanceof StopError) break;
       }
     }
-    if (failures.length) console.error(`실패 ${failures.length}건 — 다시 실행하면 받은 교육청은 건너뛰고 이어서 받습니다.\n` + failures.join('\n'));
+    if (failures.length) {
+      console.error(`실패 ${failures.length}건 — 다시 실행하면 받은 교육청은 건너뛰고 이어서 받습니다. 지난 자료는 그대로 둡니다.\n` + failures.join('\n'));
+      process.exit(1);
+    }
+    mkdirSync(rawDir, { recursive: true });
+    for (const f of readdirSync(workDir)) renameSync(join(workDir, f), join(rawDir, f));
+    rmSync(workDir, { recursive: true, force: true });
   }
 
   const s = summarize(date, rawDir, realm);
