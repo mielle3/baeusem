@@ -25,7 +25,7 @@ export default function StudentPage() {
           { t: '교육 소식', d: '교육부 발표와 입시·학교 보도', a: '소식 보기', href: '/news' },
         ]} />
       </section>
-      <SideGuides side="student" slugs={['read-tuition', 'refund-rules', 'first-consult', 'first-hagwon-elementary', 'middle-school-naesin', 'high-school-courses', 'grade-fee', 'hagwon-hours-by-region']} />
+      <SideGuides side="student" slugs={['new-semester-2027', 'read-tuition', 'refund-rules', 'first-consult', 'first-hagwon-elementary', 'middle-school-naesin', 'high-school-courses', 'grade-fee']} />
     </div>
   );
 }
