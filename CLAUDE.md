@@ -15,7 +15,8 @@
 - 일의 순서는 합리적인 순서로 정해 바로 진행한다. "무엇부터 할까요"를 묻지 않는다(호규상 11/29 "자꾸 내게 묻지 말 것. 기억해").
 - 땜질하지 않고 원인부터 고친다(허브 COMMON_RULES 11번, 호규상 11/29): 원인을 세 줄 안으로 적고 원인 자리에서 고친다. 덮는 규칙·인라인 스타일·같은 처리 여러 곳 넣기 금지, 고친 뒤 같은 원인이 닿는 곳과 재발 점검까지.
 - 빌드 `node preview/build-site.mjs` → `out/`. 배포 `OPERATOR_NAME='김도현' bash preview/release.sh` 후 커밋·푸시하고 실제 사이트에서 확인한다.
-- 배포 전 확인: `python3 scripts/check-korean.py out`(한국어 문장 부호·날짜·AI 투, `pip install kiwipiepy beautifulsoup4`)·`node scripts/check-clipping.cjs`·`node scripts/check-antipatterns.cjs`(굵은 강조선·겹친 카드·대비·제목 단계·반복 틀, 12/26)·`node scripts/check-spacing.cjs`(오와 열: 쌓인 단추 줄 좌우 끝 포함)(미리보기 서버 `node scripts/preview-server.cjs $PWD/out 8800`), `npm test`, `npx tsc --noEmit -p .`.
+- 배포 전 확인: `python3 scripts/check-korean.py out`(한국어 문장 부호·날짜·AI 투, `pip install kiwipiepy beautifulsoup4`)·`python3 scripts/check-humanize.py out`(안내 글 AI 말투 게이트: risk_band low, 문장 꼴 소제목 0)·`node scripts/check-clipping.cjs`·`node scripts/check-antipatterns.cjs`(굵은 강조선·겹친 카드·대비·제목 단계·반복 틀, 12/26)·`node scripts/check-spacing.cjs`(오와 열: 쌓인 단추 줄 좌우 끝 포함)(미리보기 서버 `node scripts/preview-server.cjs $PWD/out 8800`), `npm test`, `npx tsc --noEmit -p .`.
+- 글쓰기 순서(허브 지시 2027-01-02, 호규상 "글 좀 잘 쓰자. AI스러움을 제거하기 위한 모든 플러그인 등 방안을 네게 제안했잖아."): 새 안내 글·글감은 초안(사실·짜임) → `/humanize-korean` → `detect` 재진단 → 위 점검. 도구는 허브 `tools/humanize`에서 `.claude/`에 설치(허브 판이 바뀌면 README 명령을 `--force`로 다시).
 - 간격은 눈금(`--s0`~`--s7`)과 관계 원칙만 쓴다(`docs/COPY_GUIDE.md` 「간격」). 눈금 밖 값은 시험이 막는다.
 - 오와 열(줄·크기 맞춤)을 호규상이 가장 민감하게 본다: 나란히 놓인 것은 픽셀로 재서 맞추고, 글자 옆 그림은 글자 먹 높이에 맞춘다. 말하기 전에 먼저 맞춘다(`docs/COPY_GUIDE.md` 「오와 열」).
 - 디자인·문구 규칙: `docs/COPY_GUIDE.md`(색 3가지 이내, Pretendard만, 원래 CSS 규칙을 고치고 덮어쓰기 층을 만들지 않음).
