@@ -16,6 +16,7 @@ const Joongang2026 = () => import('@/app/universities/joongang-2026/page') as Pr
 const OpenLectures = () => import('@/app/open-lectures/page') as Promise<Mod>;
 const Regions = () => import('@/app/regions/page') as Promise<Mod>;
 const Region = () => import('@/app/regions/[id]/page') as Promise<Mod>;
+const Streets = () => import('@/app/regions/streets/page') as Promise<Mod>;
 const Guides = () => import('@/app/guides/page') as Promise<Mod>;
 const News = () => import('@/app/news/page') as Promise<Mod>;
 const GuideArticle = () => import('@/app/guides/[slug]/page') as Promise<Mod>;
@@ -48,7 +49,7 @@ export interface Meta {
 }
 
 const STATIC: Record<string, Load> = {
-  '/': Home, '/student': Student, '/general': General, '/general/electric': Electric, '/regions': Regions, '/news': News, '/connect/educators': Educators, '/connect/tutors': Tutors,
+  '/': Home, '/student': Student, '/general': General, '/general/electric': Electric, '/regions': Regions, '/regions/streets': Streets, '/news': News, '/connect/educators': Educators, '/connect/tutors': Tutors,
   '/my/sync': Sync, '/upcoming': Upcoming, '/compare': Compare, '/my': My, '/guide': Guide, '/stages': Stages,
   '/data-policy': DataPolicy, '/review-policy': ReviewPolicy, '/about': About, '/privacy': Privacy, '/terms': Terms,
   '/universities/joongang-2026': Joongang2026,

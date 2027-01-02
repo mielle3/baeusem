@@ -10,6 +10,8 @@ import { KIND_LABEL, type InstitutionKind } from '@/lib/data/sources-lifelong';
 import type { GradeBand } from '@/lib/data/types';
 import { GRADE_FEE_GRADES, GRADE_FEE_SUBJECTS, type GradeFeeStat } from '@/lib/data/regions';
 import { Ad } from '@/components/Ad';
+import { StreetTable } from '@/components/StreetTable';
+import { STREET_MIN } from '@/lib/data/regions';
 
 /** 시·도별 교습비 비교 안내 글 (지역 상세 → 같은 시·도 전체 비교로 이어 보기) */
 const PROVINCE_GUIDE: Record<string, [string, string]> = {
@@ -95,6 +97,15 @@ export default async function RegionPage({ params }: { params: P }) {
           <Link className="btn" href={`/search?${new URLSearchParams({ area, fee: 'disclosed', view: 'list' })}`}>교습비 적힌 곳만</Link>
         </p>
       </section>
+
+      {r.streets && r.streets.length > 0 && (
+        <section className="band" aria-labelledby="street-h">
+          <header className="sec-head"><div><h2 id="street-h">{r.zone} 학원가</h2><p className="sub small">학원·교습소가 {STREET_MIN}곳 이상 모인 동네 · 도로명 주소의 동 기준</p></div></header>
+          <StreetTable caption={`${r.zone} 학원가`} rows={r.streets.map((x) => ({ ...x, label: x.dong, area }))} />
+          <p className="ref-note">수학 교습비 중간값은 그 동네 교습소가 교육청에 신고한 수학 과정 금액의 가운데 값입니다. 적용 기간(1개월·4주 등)이 섞여 있고, 신고한 교습소가 10곳보다 적으면 비워 둡니다.</p>
+          <p className="row go-row"><Link className="btn" href="/regions/streets">전국 학원가 순위</Link></p>
+        </section>
+      )}
 
       {hasGradeFee && (
         <section className="band" aria-labelledby="gfee-h">

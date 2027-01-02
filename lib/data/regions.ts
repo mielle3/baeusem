@@ -2,6 +2,8 @@ import type { Academy, GradeBand, Subject } from './types';
 import type { Institution, Program } from './lifelong';
 import type { InstitutionKind } from './sources-lifelong';
 import { officeShort } from './offices';
+import { academyDong } from './query';
+import { realmGroupOf } from './realms';
 
 /**
  * 시군구 요약: 받은 원천 자료로 직접 계산한 수치만 담는다 (지어낸 수치 없음).
@@ -79,8 +81,26 @@ export interface RegionStat {
   /** 교습비가 적힌 학원 중 과정 수가 많은 순 상위 (원천 이름·금액 그대로는 상세에서) */
   lifelong: { current: number; free: number; senior: number; total: number } | null;
   institutions: Partial<Record<InstitutionKind, number>>;
+  /** 학원가: 학원·교습소가 많은 읍·면·동 순 (STREET_MIN 곳 이상, 상위 STREET_TOP곳) */
+  streets?: StreetStat[];
   fetchedAt: string;
 }
+
+/** 읍·면·동 하나의 학원가 모습. 과목별 곳 수는 교육청마다 과정 정보가 고르지 않아 넣지 않는다(2027-01-02 인천·광주는 수학 과정이 있는 곳이 적게 잡힘) */
+export interface StreetStat {
+  dong: string;
+  academies: number;
+  /** 입시·보습 분야(lib/data/realms.ts tutoring) */
+  tutoring: number;
+  /** 수학 교습비(교습소 신고 금액) 범위. STREET_FEE_MIN곳 미만이면 null */
+  mathFee: FeeRange | null;
+}
+/** 전국 학원가 순위 한 줄 */
+export interface NationStreet extends StreetStat { regionId: string; regionShort: string; zone: string }
+export const STREET_MIN = 20;
+export const STREET_TOP = 10;
+export const STREET_FEE_MIN = 10;
+export const NATION_STREET_TOP = 50;
 
 export interface NationStat {
   academies: number;
@@ -101,6 +121,8 @@ export interface RegionStats {
   nation: NationStat;
   offices: { office: string; short: string; academies: number; feeDisclosed: number; gradeFees: GradeFeeStat[]; artFees: ArtFeeStat[]; zones: { id: string; zone: string; academies: number }[] }[];
   regions: RegionStat[];
+  /** 전국에서 학원·교습소가 많은 읍·면·동 (NATION_STREET_TOP곳) */
+  streets?: NationStreet[];
 }
 
 const SUBJECT_ORDER: Subject[] = ['수학', '영어', '국어·논술', '과학', '사회', '코딩', '예체능', '기타'];
@@ -169,6 +191,32 @@ export function artFeeStats(list: Academy[]): ArtFeeStat[] {
   });
 }
 
+/** 읍·면·동별 학원가 모습. 주소에서 동을 뽑은 곳만 센다(lib/data/query.ts academyDong) */
+export function streetStats(list: Academy[]): StreetStat[] {
+  const byDong = new Map<string, Academy[]>();
+  for (const a of list) {
+    const d = academyDong(a);
+    if (d) (byDong.get(d) ?? byDong.set(d, []).get(d)!).push(a);
+  }
+  return [...byDong.entries()]
+    .filter(([, l]) => l.length >= STREET_MIN)
+    .sort(([x, a], [y, b]) => b.length - a.length || x.localeCompare(y, 'ko'))
+    .map(([dong, l]) => {
+      const per: number[] = [];
+      for (const a of feePool(l)) {
+        const amts = a.courses.filter((c) => c.subject === '수학' && c.fee.amount != null && c.fee.amount > 0).map((c) => c.fee.amount!).sort((x, y) => x - y);
+        if (amts.length) per.push(quantile(amts, 0.5));
+      }
+      per.sort((x, y) => x - y);
+      return {
+        dong,
+        academies: l.length,
+        tutoring: l.filter((a) => realmGroupOf(a.realm) === 'tutoring').length,
+        mathFee: per.length >= STREET_FEE_MIN ? { academies: per.length, p25: quantile(per, 0.25), p50: quantile(per, 0.5), p75: quantile(per, 0.75) } : null,
+      };
+    });
+}
+
 const disclosed = (a: Academy) => a.courses.some((c) => c.fee.amount != null);
 /** 교습비 통계는 교습소 기준(NEIS에 모든 시도 교습소 금액이 있음). 학원 금액은 일부 시도 교육청 파일에만 있어 통계에 섞지 않는다 */
 const feePool = (list: Academy[]) => list.filter((a) => a.kind === '교습소');
@@ -213,6 +261,7 @@ export function buildRegionStats(input: { academies: Academy[]; fetchedAt: strin
       grades,
       lifelong: ps ? { total: ps.length, current: ps.filter(current).length, free: ps.filter((p) => current(p) && p.fee === 0).length, senior: ps.filter((p) => current(p) && p.audiences.includes('senior')).length } : null,
       institutions: inst,
+      streets: streetStats(list),
       fetchedAt: input.fetchedAt,
     });
   }
@@ -227,6 +276,10 @@ export function buildRegionStats(input: { academies: Academy[]; fetchedAt: strin
     sources: { academies: 'NEIS 교육정보 개방포털 학원교습소정보 (인증키 전체 수집)', programs: programs ? '전국평생학습강좌표준데이터' : null, institutions: institutions ? '평생교육기관·도서관·노인대학 등 (data/processed/institutions.json)' : null },
     nation: { academies: academies.length, hagwon: academies.filter((a) => a.kind === '학원').length, gyoseupso: academies.filter((a) => a.kind === '교습소').length, feeDisclosed: academies.filter(disclosed).length, hagwonFeeDisclosed: academies.filter((a) => a.kind === '학원' && disclosed(a)).length, subjects: subjectStats(feePool(academies)), gradeFees: gradeFeeStats(feePool(academies)), artFees: artFeeStats(feePool(academies)) },
     offices,
-    regions,
+    regions: regions.map((r) => ({ ...r, streets: r.streets?.slice(0, STREET_TOP) })),
+    streets: regions
+      .flatMap((r) => (r.streets ?? []).map((x) => ({ ...x, regionId: r.id, regionShort: r.regionShort, zone: r.zone })))
+      .sort((a, b) => b.academies - a.academies || a.dong.localeCompare(b.dong, 'ko'))
+      .slice(0, NATION_STREET_TOP),
   };
 }

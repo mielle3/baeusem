@@ -27,6 +27,7 @@ export default function RegionsPage() {
         <div><dt>영어 교습비 중간값</dt><dd className="num">{nat('영어') ? won(nat('영어')!.p50) : '—'}</dd><dd className="fnote">교습소 신고 금액</dd></div>
       </dl>
       <p className="ref-note">학원·교습소 수는 모든 분야를 더한 값입니다. 금액 공개에 들지 않은 곳은 공개 자료에 금액이 없는 곳이고, 중간값은 전국 교습소가 교육청에 신고한 금액으로 계산했습니다.</p>
+      <p className="row go-row"><Link className="btn primary" href="/regions/streets">전국 학원가 순위</Link></p>
       <OfficeTabs labels={s.offices.map((o) => o.short)}>
       {s.offices.map((o) => (
         <section key={o.office} className="band region-office" aria-labelledby={`o-${o.office}`}>

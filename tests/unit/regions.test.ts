@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildRegionStats, FEE_MIN_ACADEMIES, gradeFeeStats, quantile, subjectStats } from '@/lib/data/regions';
+import { buildRegionStats, FEE_MIN_ACADEMIES, gradeFeeStats, quantile, STREET_MIN, streetStats, subjectStats } from '@/lib/data/regions';
 import { regionSentences } from '@/lib/region-text';
 import type { Academy, Dataset } from '@/lib/data/types';
 
@@ -53,5 +53,25 @@ describe('지역 요약 계산', () => {
     const r = s.regions[0]!;
     const text = regionSentences(r, s).join(' ');
     expect(text).toContain(`${r.academies.toLocaleString('ko-KR')}곳`);
+  });
+});
+
+describe('학원가(동네별) 계산', () => {
+  const at = (i: number, dong: string, kind: '학원' | '교습소', realm: string, amount: number | null): Academy => ({
+    ...withFee, id: `s${dong}${i}`, kind, realm, address: { ...withFee.address, road: `서울특별시 강남구 선릉로 ${i}`, detail: `(${dong})` },
+    courses: [{ ...withFee.courses[0]!, subject: '수학', fee: { ...withFee.courses[0]!.fee, amount } }],
+  });
+  it('STREET_MIN곳 넘는 동만, 많은 순으로, 교습비는 교습소 10곳부터', () => {
+    const list = [
+      ...Array.from({ length: 25 }, (_, i) => at(i, '대치동', i < 12 ? '교습소' : '학원', i < 20 ? '입시.검정 및 보습' : '예능(대)', 300000 + i * 1000)),
+      ...Array.from({ length: 22 }, (_, i) => at(i, '역삼동', i < 5 ? '교습소' : '학원', '입시.검정 및 보습', 200000)),
+      ...Array.from({ length: STREET_MIN - 1 }, (_, i) => at(i, '개포동', '학원', '입시.검정 및 보습', null)),
+    ];
+    const st = streetStats(list);
+    expect(st.map((x) => x.dong)).toEqual(['대치동', '역삼동']);
+    expect(st[0]!.academies).toBe(25);
+    expect(st[0]!.tutoring).toBe(20);
+    expect(st[0]!.mathFee!.academies).toBe(12); // 학원 금액은 섞지 않음
+    expect(st[1]!.mathFee).toBeNull(); // 교습소 5곳뿐
   });
 });
