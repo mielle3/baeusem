@@ -1,6 +1,7 @@
 .preview/
 # 전국 수집 원문·정규화 전체 (수십 MB, 커밋하지 않음). 요약 파일만 커밋
 data/raw/nationwide/
+data/raw/nationwide-partial/
 data/processed/nationwide/
 data/processed/catalog-nationwide/
 data/raw/lifelong/
